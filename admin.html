@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MTStore — Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230047bb'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='white' font-family='serif' font-weight='900' font-size='26'%3EMT%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   MTStore v2 — Ultra-Premium Sky & Cloud Glassmorphism Design System
+   Palet: Biru Safir, Sky Frost & Putih Porselen
+   ========================================================================== */
+
+:root {
+  --sapphire-900: #06214f;
+  --sapphire-800: #0a3378;
+  --sapphire-700: #0047bb;
+  --sky-600: #0b6be0;
+  --sky-500: #1e88ff;
+  --sky-300: #8ec5ff;
+  --sky-100: #e8f3ff;
+  --sky-50: #f5faff;
+  --text-main: #0b1930;
+  --text-muted: #4b5d78;
+  --text-soft: #6c7f99;
+  --glass-bg: rgba(255, 255, 255, 0.80);
+  --glass-border: rgba(190, 220, 255, 0.82);
+  --shadow-ambient: 0 22px 54px -26px rgba(10, 62, 148, 0.24);
+  --shadow-card: 0 10px 30px -14px rgba(10, 48, 110, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-card-hover: 0 22px 44px -18px rgba(11, 107, 224, 0.28), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-btn: 0 12px 26px -10px rgba(0, 71, 187, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(ellipse 85% 48% at 10% -8%, rgba(162, 212, 255, 0.72), transparent 60%),
+    radial-gradient(ellipse 75% 45% at 92% 2%, rgba(198, 229, 255, 0.78), transparent 56%),
+    radial-gradient(ellipse 60% 40% at 50% 45%, rgba(235, 245, 255, 0.6), transparent 70%),
+    linear-gradient(180deg, #ebf4ff 0%, #f7fbff 42%, #ffffff 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle architectural sky-dot texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(14, 116, 232, 0.065) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Premium Glassmorphism */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(186, 218, 255, 0.8);
+  box-shadow: 0 10px 34px -20px rgba(0, 62, 156, 0.25);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(246, 251, 255, 0.82) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-ambient), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.soft-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 252, 255, 0.94) 100%);
+  border: 1px solid rgba(206, 227, 255, 0.92);
+  border-radius: 1.35rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.soft-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 65%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.soft-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(132, 188, 255, 0.95);
+}
+
+.soft-card:hover::after {
+  transform: translateX(110%);
+}
+
+/* Luxury Sky Hero Banner */
+.hero-cloud {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(168, 224, 255, 0.52), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(100, 181, 255, 0.35), transparent 45%),
+    linear-gradient(132deg, #062b6e 0%, #004cc7 42%, #1884f7 82%, #67c1ff 100%);
+  box-shadow: 0 28px 60px -24px rgba(0, 62, 168, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-cloud::before,
+.hero-cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.hero-cloud::before {
+  width: 420px;
+  height: 420px;
+  top: -190px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 70%);
+  filter: blur(8px);
+  animation: cloudFloat 11s ease-in-out infinite;
+}
+
+.hero-cloud::after {
+  width: 280px;
+  height: 280px;
+  bottom: -135px;
+  left: -55px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02) 70%);
+  filter: blur(8px);
+  animation: cloudFloat 14s ease-in-out infinite reverse;
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-12px) translateX(10px); }
+}
+
+.cloud-svg-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+/* Luxury Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #0047bb 0%, #0e74e8 55%, #2a95ff 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1.5px);
+  box-shadow: 0 16px 30px -12px rgba(0, 71, 187, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.btn-primary:active {
+  transform: scale(0.975);
+}
+
+.btn-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 248, 255, 0.92) 100%);
+  color: #16335e;
+  border: 1px solid rgba(196, 220, 255, 0.95);
+  box-shadow: 0 4px 14px -8px rgba(0, 62, 156, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: #edf5ff;
+  border-color: #84baff;
+  color: #0047bb;
+  transform: translateY(-1px);
+}
+
+/* Tab & Category pills */
+.pill-tab {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(202, 224, 255, 0.95);
+  color: #334866;
+  box-shadow: 0 4px 12px -8px rgba(10, 62, 148, 0.12);
+  transition: all 0.2s ease;
+}
+
+.pill-tab:hover {
+  border-color: #7eb7ff;
+  color: #0047bb;
+  background: #eff6ff;
+}
+
+.pill-tab.active {
+  background: linear-gradient(135deg, #0047bb 0%, #1580f5 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(0, 71, 187, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Luxury Announcement Strip */
+.announce-strip {
+  background: linear-gradient(90deg, #06214f 0%, #0047bb 35%, #0e74e8 50%, #0047bb 65%, #06214f 100%);
+  color: #f8fbff;
+  letter-spacing: 0.015em;
+}
+
+/* Admin Premium Console Styles */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .admin-shell {
+    grid-template-columns: 252px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 249, 255, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(190, 220, 255, 0.9);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-ambient), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3a4f6d;
+  transition: all 0.18s ease;
+}
+
+.admin-nav-btn:hover {
+  background: #edf5ff;
+  color: #0047bb;
+}
+
+.admin-nav-btn.active {
+  background: linear-gradient(135deg, #0047bb 0%, #1580f5 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 20px -10px rgba(0, 71, 187, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ffffff 0%, #f3f9ff 100%);
+  border: 1px solid rgba(196, 222, 255, 0.95);
+  border-radius: 1.35rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(30, 136, 255, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Scrollbar clean */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth reveal */
+.fade-in {
+  animation: fadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.drawer-in {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Mobile bottom nav */
+.bottom-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-top: 1px solid rgba(191, 219, 254, 0.85);
+  box-shadow: 0 -10px 30px -16px rgba(0, 62, 156, 0.2);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 5.5rem;
+  }
+}
+
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Admin Top Bar -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-700 to-sky-500 text-white flex items-center justify-center shadow-sm">
+          <i class="fas fa-shield-halved"></i>
+        </div>
+        <div>
+          <div class="text-sm font-extrabold text-slate-900">MTStore Admin Console</div>
+          <div class="text-[10px] font-semibold text-sky-700">Proteksi Supabase Auth &amp; RLS</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="btn-ghost px-3 py-2 rounded-xl text-xs font-bold">
+          <i class="fas fa-store mr-1"></i>Toko
+        </a>
+        <button id="adminLogoutBtn" onclick="signOutAdmin()" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gate Screen -->
+  <main id="adminGate" class="flex-1 flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-md space-y-5 fade-in">
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-blue-700 flex items-center justify-center text-2xl mx-auto mb-3">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h1 class="text-xl font-extrabold text-slate-900">Login Admin MTStore</h1>
+        <p class="text-xs text-slate-500 mt-1">
+          Masuk dengan akun Supabase yang memiliki akses <strong>role = admin</strong>.
+        </p>
+      </div>
+
+      <div id="adminLoginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+
+      <form id="adminLoginForm" onsubmit="return loginAdminSupabase(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Admin</label>
+          <input name="email" type="email" required placeholder="email admin kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input name="password" type="password" required minlength="6" placeholder="Password akun Supabase" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <button id="adminSubmitBtn" type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">
+          <i class="fas fa-right-to-bracket mr-1.5"></i>Masuk Admin Console
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <main id="appMain" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
+  <div id="toast" class="hidden"></div>
+
+  <script>window.__MTSTORE_BOOTSTRAP_DATA__ = {"updatedAt": 1797601918224, "logoUrl": "", "announcementText": "Official Digital Subscription Catalog", "storeStatusMode": "open", "products": [{"id": "custom-1793633001409-478", "category": "design", "brand": "Alight Motion", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Tahun", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633580329-396", "category": "design", "brand": "Alight Motion", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Tahun", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli"}, {"id": "custom-1793633701580-110", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 1500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invit"}, {"id": "custom-1793633753589-241", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Indplan", "duration": "1 Bulan", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633773762-495", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "famhead", "duration": "1 Bulan", "price": 5500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633825300-765", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633847273-335", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "3 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633858978-503", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633891625-393", "category": "utility", "brand": "CamScanner", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 14000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633914990-460", "category": "utility", "brand": "CamScanner", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634022720-395", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro member", "duration": "1 Bulan", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite email pembeli"}, {"id": "custom-1793634058139-807", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro member", "duration": "3 Bulan", "price": 1500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite akun pembeli"}, {"id": "custom-1793634088639-867", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "lifetime edu", "duration": "Lifetime", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite akun pembeli"}, {"id": "custom-1793634155112-93", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro famhead", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bisa invite member"}, {"id": "custom-1793634197883-687", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 17000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634209477-186", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 27000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634225094-892", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 3500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634234315-949", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634262393-232", "category": "ai-edu", "brand": "ChatGPT", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "go sharing", "duration": "1 Bulan", "price": 9500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634276239-938", "category": "ai-edu", "brand": "ChatGPT", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "plus sharing", "duration": "1 Bulan", "price": 25000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634313432-239", "category": "streaming", "brand": "Catchplay+", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634351698-116", "category": "design", "brand": "Dazzcam", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "Lifetime", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634367647-934", "category": "streaming", "brand": "Disney", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing 3u", "duration": "1 Bulan", "price": 22000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634379800-998", "category": "streaming", "brand": "Disney", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing 6u", "duration": "1 Bulan", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634488294-649", "category": "ai-edu", "brand": "Duolingo", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 2500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual (plan super)"}, {"id": "custom-1793634537834-181", "category": "ai-edu", "brand": "Duolingo", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invite email"}, {"id": "custom-1793634598302-678", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan pro via invite email"}, {"id": "custom-1793634616554-228", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan plus via invite email"}, {"id": "custom-1793634646088-393", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "18 bulan", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan pro via invite email"}, {"id": "custom-1793634692352-297", "category": "utility", "brand": "Getcontact", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "cek", "duration": "-", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "send nomor yang mau di cek ke admin"}, {"id": "custom-1793634716980-792", "category": "utility", "brand": "Getcontact", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "nomor pembeli"}, {"id": "custom-1793634771885-579", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "7 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634796984-515", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "14 hari", "price": 6000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634815491-56", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual renew 2x"}, {"id": "custom-1793634851134-757", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 2500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invite email"}, {"id": "custom-1793634897885-582", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bebas pilih plan (famhead/indplan)"}, {"id": "custom-1793634917587-723", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "jaspay-bawa gmail trial sendiri bebas pilih plan"}, {"id": "custom-1793634949503-657", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634960221-647", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "3 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634971839-280", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635018095-83", "category": "design", "brand": "Wink", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private andro", "duration": "7 Hari", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635036908-278", "category": "design", "brand": "Wink", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private ios", "duration": "7 Hari", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635062468-240", "category": "streaming", "brand": "WeTV", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635074332-478", "category": "streaming", "brand": "WeTV", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 25000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635105668-961", "category": "ai-edu", "brand": "Wattpad", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635119620-153", "category": "ai-edu", "brand": "Wattpad", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635148238-415", "category": "design", "brand": "VSCO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 12500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635187718-288", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "3 Bulan", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635202718-991", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Tahun", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635212098-172", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "Lifetime", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635244264-921", "category": "streaming", "brand": "Viki", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635307195-215", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing mobile", "duration": "1 Bulan", "price": 19500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635322725-524", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing alldev", "duration": "1 Bulan", "price": 22500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635342935-405", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private mobile", "duration": "1 Bulan", "price": 33000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635353938-594", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private alldev", "duration": "1 Bulan", "price": 39000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635461540-247", "category": "ai-edu", "brand": "Grammarly", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635469901-275", "category": "ai-edu", "brand": "Grammarly", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 23000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635506461-192", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Bulan", "price": 6500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635524020-513", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing ultimate", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635538923-319", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private std", "duration": "1 Bulan", "price": 23000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635559192-138", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private ultimate", "duration": "1 Bulan", "price": 42000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635587158-839", "category": "design", "brand": "Ibis Paint", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635622405-664", "category": "design", "brand": "Ibis Paint", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635663186-620", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635682423-410", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "3 Bulan", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635698458-306", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Tahun", "price": 19000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635728437-574", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing prem", "duration": "1 Bulan", "price": 6000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635772385-767", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private std", "duration": "1 Bulan", "price": 27500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635805705-885", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private prem", "duration": "1 Bulan", "price": 30500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636006175-994", "category": "design", "brand": "Lightroom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636051475-348", "category": "streaming", "brand": "Loklok", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing basic", "duration": "1 Bulan", "price": 16000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636065975-607", "category": "streaming", "brand": "Loklok", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing alldev", "duration": "1 Bulan", "price": 18500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636113390-888", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip", "duration": "7 Hari", "price": 3500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636136291-234", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip+", "duration": "7 Hari", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636160799-406", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip", "duration": "1 Bulan", "price": 16000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636184475-524", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private vip", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636195792-986", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private vip+", "duration": "7 Hari", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636274910-837", "category": "utility", "brand": "MS365", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite email"}, {"id": "custom-1793636292358-702", "category": "utility", "brand": "MS365", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "famhead", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636351848-664", "category": "streaming", "brand": "Sushiroll", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636391893-596", "category": "streaming", "brand": "Stremio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 15000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636429074-688", "category": "utility", "brand": "Strava", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636442941-328", "category": "utility", "brand": "Strava", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 6000, "stock": "Ready Stock", "warranty": "No Garansi", "desc": "akun penjual"}, {"id": "custom-1793636501400-659", "category": "music", "brand": "Spotify", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Indplan", "duration": "1 Bulan", "price": 16500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual/akun pembeli harga sama"}, {"id": "custom-1793636524115-76", "category": "music", "brand": "Spotify", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 18500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual/akun pembeli harga sama"}, {"id": "custom-1793636565399-68", "category": "ai-edu", "brand": "Scribd", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636573755-262", "category": "ai-edu", "brand": "Scribd", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636626230-406", "category": "design", "brand": "Remini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun andro", "price": 15000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636683826-508", "category": "design", "brand": "Remini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private web", "duration": "2 minggu", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636712493-881", "category": "ai-edu", "brand": "Quillbot", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636724965-970", "category": "ai-edu", "brand": "Quillbot", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 30000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636748226-424", "category": "streaming", "brand": "Prime", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636756162-121", "category": "streaming", "brand": "Prime", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636790448-616", "category": "design", "brand": "Polarr", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636839422-850", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing gold pro", "duration": "1 Bulan", "price": 10500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636855381-208", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "7 Hari", "price": 6500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636876473-4", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636914431-477", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Sharing 1P1U", "duration": "1 Bulan", "price": 27000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636928691-628", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Sharing 1P2U", "duration": "1 Bulan", "price": 22000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636948538-730", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Semi Private", "duration": "1 Bulan", "price": 32000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bisa log 2 device"}, {"id": "custom-1793636996029-127", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 145000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "Akun pembeli"}, {"id": "custom-1794641074378-0", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "1 Bulan", "price": 20000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641094917-331", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641104253-560", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "3 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641117870-374", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "1 Hari", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}], "snkList": []};</script>
+<script>
+/**
+ * MTStore — Konfigurasi Publik Frontend (100% Payment Manual via WhatsApp)
+ *
+ * KEAMANAN:
+ * - Hanya berisi URL proyek & Publishable Key (aman di browser dengan RLS aktif).
+ * - JANGAN pernah menaruh Secret key / service_role key atau password di file ini.
+ */
+window.MTSTORE_CONFIG = {
+  STORE_NAME: "MTStore",
+  STORE_TAGLINE: "Toko Digital, Bioskop, Kopi & Voucher",
+  DOMAIN: "https://tokomt.my.id",
+  WA_ADMIN_NUMBER: "6287792338250",
+
+  SUPABASE_URL: "https://ovptwblkxygfqfzrlore.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_ODYuEi6_jPdXzFfKT4m1Ww_Zr8co2Fp",
+
+  WORKER_API_URL: "",
+
+  OPERATING_HOURS: {
+    mode: "auto",
+    openHour: 8,
+    closeHour: 22,
+    closedDay: 1
+  }
+};
+
+</script>
+<script>
+/* ==========================================================================
+   MTStore v2 — Modular Storefront & Admin Application
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const CFG = window.MTSTORE_CONFIG || {};
+  const WA_NUMBER = CFG.WA_ADMIN_NUMBER || "6287792338250";
+
+  const STORAGE_KEYS = {
+    CART: "mtstore_v2_cart",
+    ORDERS: "mtstore_v2_orders",
+    COFFEE: "mtstore_v2_coffee",
+    VOUCHERS: "mtstore_v2_vouchers",
+    DIGITAL_OVERRIDE: "mtstore_v2_digital_override",
+    SETTINGS: "mtstore_v2_settings",
+    BANNERS: "mtstore_v2_banners",
+    USERS: "mtstore_v2_preview_users",
+    SESSION: "mtstore_v2_session",
+  };
+
+  const SUB_CATEGORIES = [
+    { key: "all", label: "Semua", icon: "fa-border-all" },
+    { key: "streaming", label: "Streaming", icon: "fa-tv" },
+    { key: "design", label: "Desain & Edit", icon: "fa-wand-magic-sparkles" },
+    { key: "ai-edu", label: "AI & Edukasi", icon: "fa-brain" },
+    { key: "music", label: "Musik", icon: "fa-music" },
+    { key: "utility", label: "Utilitas", icon: "fa-toolbox" },
+  ];
+
+  const ORDER_STATUS_META = {
+    awaiting_admin_verification: { label: "Menunggu Verifikasi Admin", cls: "bg-amber-50 text-amber-700 border border-amber-200", icon: "fa-clock" },
+    price_confirmed: { label: "Harga & Kursi Dikonfirmasi", cls: "bg-sky-50 text-sky-700 border border-sky-200", icon: "fa-circle-check" },
+    pending_payment: { label: "Menunggu Pembayaran", cls: "bg-blue-50 text-blue-700 border border-blue-200", icon: "fa-wallet" },
+    paid_verified: { label: "Pembayaran Terverifikasi", cls: "bg-emerald-50 text-emerald-700 border border-emerald-200", icon: "fa-shield-check" },
+    processing: { label: "Sedang Diproses", cls: "bg-indigo-50 text-indigo-700 border border-indigo-200", icon: "fa-gear fa-spin" },
+    completed: { label: "Selesai", cls: "bg-emerald-100 text-emerald-800 border border-emerald-300", icon: "fa-check-double" },
+    cancelled: { label: "Dibatalkan", cls: "bg-rose-50 text-rose-700 border border-rose-200", icon: "fa-ban" },
+  };
+
+  const BRAND_COLORS = {
+    netflix: "from-rose-600 to-red-700",
+    spotify: "from-emerald-500 to-green-600",
+    canva: "from-sky-500 to-indigo-600",
+    capcut: "from-slate-800 to-slate-900",
+    chatgpt: "from-teal-600 to-emerald-700",
+    gemini: "from-blue-600 to-indigo-600",
+    youtube: "from-red-500 to-rose-600",
+    disney: "from-blue-800 to-indigo-900",
+    prime: "from-sky-600 to-blue-700",
+    hbo: "from-purple-700 to-indigo-900",
+    duolingo: "from-lime-500 to-green-600",
+    ms365: "from-blue-600 to-sky-500",
+    zoom: "from-blue-500 to-blue-700",
+  };
+
+  const state = {
+    view: "home", // home | digital | bioskop | coffee | voucher | track | account | admin
+    subCategory: "all",
+    searchQuery: "",
+    expandedBrands: new Set(),
+    digitalProducts: [],
+    coffeeItems: [],
+    voucherItems: [],
+    cart: [],
+    orders: [],
+    banners: [],
+    settings: {
+      announcementText: "Official Digital Subscription Catalog",
+      storeStatusMode: "auto",
+      heroBadge: "MTStore Cloud v2",
+      heroTitle: "Semua Kebutuhan Digital, Tiket & Kopi di Satu Tempat",
+      heroSubtitle: "Belanja aplikasi premium, pesan tiket bioskop dengan konfirmasi admin, voucher digital, hingga Jasdor Coffee dengan tampilan bersih dan proses aman.",
+    },
+    currentUser: null,
+    heroSlide: 0,
+    trackTab: "active",
+    trackQuery: "",
+    adminTab: "overview", // overview | orders | cinema | products | coffee | banners | customers
+    productManagerFilter: "digital",
+    adminOrderSearch: "",
+    adminOrderStatusFilter: "all",
+    adminProductSearch: "",
+    editingProduct: null,
+    activeCoffeeDraft: null,
+    selectedProduct: null,
+    supabaseClient: null,
+  };
+
+  // ---------- Utility Helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const formatRupiah = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
+
+  const readJson = (key, fallback) => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const writeJson = (key, val) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {}
+  };
+
+  function generateOrderNumber() {
+    const d = new Date();
+    const ymd = d.toISOString().slice(0, 10).replace(/-/g, "");
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let code = "";
+    for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return `MTS-${ymd}-${code}`;
+  }
+
+  let toastTimer = null;
+  function showToast(msg, type = "success") {
+    const el = $("toast");
+    if (!el) return;
+    const palette = {
+      success: "bg-slate-900 text-white border-sky-400/30",
+      error: "bg-rose-600 text-white border-rose-300",
+      info: "bg-sky-700 text-white border-sky-300",
+    };
+    el.className = `fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[120] px-4 py-2.5 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-200 ${palette[type] || palette.success}`;
+    const icon = type === "error" ? "fa-circle-exclamation" : type === "info" ? "fa-circle-info" : "fa-circle-check";
+    el.innerHTML = `<i class="fas ${icon}"></i><span>${esc(msg)}</span>`;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+  }
+
+  function getBrandGradient(brand) {
+    const k = String(brand || "").toLowerCase();
+    for (const [name, grad] of Object.entries(BRAND_COLORS)) {
+      if (k.includes(name)) return grad;
+    }
+    return "from-sky-500 to-blue-700";
+  }
+
+  function getBrandInitials(brand) {
+    const words = String(brand || "MT").trim().split(/\s+/);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    return words[0].slice(0, 2).toUpperCase();
+  }
+
+  function getStatusMeta(status) {
+    return ORDER_STATUS_META[status] || { label: status, cls: "bg-slate-100 text-slate-700 border border-slate-200", icon: "fa-circle" };
+  }
+
+  function isBackendConnected() {
+    return Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
+  }
+
+  function isWorkerConnected() {
+    return Boolean(CFG.WORKER_API_URL);
+  }
+
+  function isAdminUser() {
+    return Boolean(state.currentUser && state.currentUser.role === "admin");
+  }
+
+  // ---------- Operating Hours WIB ----------
+  function renderStoreStatusBadge() {
+    const el = $("liveStoreBadge");
+    if (!el) return;
+    const mode = state.settings.storeStatusMode || CFG.OPERATING_HOURS?.mode || "auto";
+
+    if (mode === "open") {
+      el.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Buka`;
+      return;
+    }
+    if (mode === "slow") {
+      el.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200";
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Slow Respon`;
+      return;
+    }
+    if (mode === "closed") {
+      el.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200";
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Tutup`;
+      return;
+    }
+
+    const now = new Date();
+    const wib = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 7 * 3600000);
+    const day = wib.getDay();
+    const hour = wib.getHours();
+    const openH = CFG.OPERATING_HOURS?.openHour ?? 8;
+    const closeH = CFG.OPERATING_HOURS?.closeHour ?? 22;
+    const closedDay = CFG.OPERATING_HOURS?.closedDay ?? 1;
+
+    if (day === closedDay) {
+      el.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200";
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Libur (Senin)`;
+    } else if (hour >= openH && hour < closeH) {
+      el.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Buka`;
+    } else {
+      el.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200";
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Tutup (08.00)`;
+    }
+  }
+
+  // ---------- Initial Data Load ----------
+  async function loadInitialData() {
+    state.cart = readJson(STORAGE_KEYS.CART, []);
+    state.orders = readJson(STORAGE_KEYS.ORDERS, []);
+    state.session = readJson(STORAGE_KEYS.SESSION, null);
+    state.currentUser = state.session || null;
+
+    const savedSettings = readJson(STORAGE_KEYS.SETTINGS, null);
+    if (savedSettings) state.settings = { ...state.settings, ...savedSettings };
+
+    const savedBanners = readJson(STORAGE_KEYS.BANNERS, null);
+    state.banners = savedBanners || [
+      {
+        id: "b-1",
+        badge: "Layanan Resmi",
+        title: "Langganan Digital Bergaransi",
+        subtitle: "105 paket dari 42 brand populer siap dipesan dengan proses cepat.",
+        cta: "Lihat Katalog",
+        target: "digital",
+        active: true,
+      },
+      {
+        id: "b-2",
+        badge: "Manual Admin",
+        title: "Pesan Tiket Bioskop Tanpa Ribet",
+        subtitle: "Pilih kota, film & jadwal — admin cek kursi & konfirmasi harga sebelum bayar.",
+        cta: "Ajukan Tiket",
+        target: "bioskop",
+        active: true,
+      },
+    ];
+
+    // 1. Digital Products: cek inline bootstrap (mode preview standalone) -> fetch data/store_data.json
+    const localDigital = readJson(STORAGE_KEYS.DIGITAL_OVERRIDE, null);
+    if (localDigital && Array.isArray(localDigital)) {
+      state.digitalProducts = localDigital;
+    } else if (window.__MTSTORE_BOOTSTRAP_DATA__?.products) {
+      state.digitalProducts = window.__MTSTORE_BOOTSTRAP_DATA__.products;
+      if (window.__MTSTORE_BOOTSTRAP_DATA__.announcementText && !savedSettings) {
+        state.settings.announcementText = window.__MTSTORE_BOOTSTRAP_DATA__.announcementText;
+      }
+      if (window.__MTSTORE_BOOTSTRAP_DATA__.storeStatusMode && !savedSettings) {
+        state.settings.storeStatusMode = window.__MTSTORE_BOOTSTRAP_DATA__.storeStatusMode;
+      }
+    } else {
+      try {
+        const res = await fetch("data/store_data.json?v=" + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          state.digitalProducts = json.products || [];
+          if (json.announcementText && !savedSettings) state.settings.announcementText = json.announcementText;
+          if (json.storeStatusMode && !savedSettings) state.settings.storeStatusMode = json.storeStatusMode;
+        }
+      } catch (e) {
+        console.warn("Gagal memuat data/store_data.json:", e);
+      }
+    }
+
+    // 2. Coffee Menu (kosong by default kecuali admin menambah)
+    const localCoffee = readJson(STORAGE_KEYS.COFFEE, null);
+    if (localCoffee && Array.isArray(localCoffee)) {
+      state.coffeeItems = localCoffee;
+    } else {
+      try {
+        const res = await fetch("data/coffee_menu.json?v=" + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          state.coffeeItems = Array.isArray(json.items) ? json.items : [];
+        }
+      } catch {}
+    }
+
+    // 3. Vouchers (kosong by default kecuali admin menambah)
+    const localVouchers = readJson(STORAGE_KEYS.VOUCHERS, null);
+    if (localVouchers && Array.isArray(localVouchers)) {
+      state.voucherItems = localVouchers;
+    } else {
+      try {
+        const res = await fetch("data/vouchers.json?v=" + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          state.voucherItems = Array.isArray(json.items) ? json.items : [];
+        }
+      } catch {}
+    }
+  }
+
+  // ---------- Navigation ----------
+  function navigate(view) {
+    if (view === "admin" && !isAdminUser()) {
+      state.view = "home";
+      renderApp();
+      return;
+    }
+    state.view = view;
+    if (view !== "digital") state.subCategory = "all";
+    renderApp();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateHeaderAndNav() {
+    const ann = $("announceText");
+    if (ann) ann.textContent = state.settings.announcementText || "Official Digital Subscription Catalog";
+
+    renderStoreStatusBadge();
+
+    const totalQty = state.cart.reduce((s, it) => s + it.qty, 0);
+    const totalPrice = state.cart.reduce((s, it) => s + it.unitPrice * it.qty, 0);
+    ["headerCartCount", "mobileCartCount"].forEach((id) => {
+      const el = $(id);
+      if (el) el.textContent = totalQty;
+    });
+
+    const floatBar = $("floatingCartBar");
+    if (floatBar) {
+      if (totalQty > 0 && state.view !== "admin") {
+        floatBar.classList.remove("hidden");
+        $("floatingCartInfo").textContent = `${totalQty} item • ${formatRupiah(totalPrice)}`;
+      } else {
+        floatBar.classList.add("hidden");
+      }
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((btn) => {
+      const active = btn.getAttribute("data-nav") === state.view;
+      btn.classList.toggle("text-blue-700", active);
+      btn.classList.toggle("bg-blue-50/90", active && btn.classList.contains("nav-desktop"));
+      btn.classList.toggle("font-bold", active);
+      btn.classList.toggle("text-slate-600", !active);
+    });
+
+    const accLabel = $("headerAccountLabel");
+    if (accLabel) {
+      accLabel.textContent = state.currentUser ? state.currentUser.name.split(" ")[0] : "Akun";
+    }
+  }
+
+  // ---------- Product Grouping ----------
+  function groupDigitalByBrand(list) {
+    const map = new Map();
+    list.forEach((p) => {
+      const key = String(p.brand || "Lainnya").trim();
+      if (!map.has(key)) {
+        map.set(key, { brand: key, category: p.category || "utility", items: [], minPrice: p.price });
+      }
+      const g = map.get(key);
+      g.items.push(p);
+      if (p.price < g.minPrice) g.minPrice = p.price;
+    });
+    return Array.from(map.values()).sort((a, b) => a.brand.localeCompare(b.brand));
+  }
+
+  function getFilteredDigital() {
+    const q = state.searchQuery.trim().toLowerCase();
+    return state.digitalProducts.filter((p) => {
+      const matchCat = state.subCategory === "all" || p.category === state.subCategory;
+      const matchQ =
+        !q ||
+        `${p.brand} ${p.name} ${p.duration} ${p.desc} ${p.category}`.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+  }
+
+  // ---------- Views ----------
+  function renderHomeView() {
+    const brandsCount = new Set(state.digitalProducts.map((p) => p.brand)).size;
+    const featuredBrands = ["Netflix", "Canva", "ChatGPT", "Spotify", "Disney", "Gemini", "CapCut", "YouTube"];
+    const featured = featuredBrands
+      .map((bName) => {
+        const items = state.digitalProducts.filter((p) => (p.brand || "").toLowerCase() === bName.toLowerCase());
+        if (!items.length) return null;
+        return { brand: bName, count: items.length, minPrice: Math.min(...items.map((x) => x.price)), category: items[0].category };
+      })
+      .filter(Boolean);
+
+    const slides = [
+      {
+        badge: "MTStore Cloud • Payment Manual Aman",
+        title: state.settings.heroTitle,
+        subtitle: state.settings.heroSubtitle,
+        ctaText: `Jelajahi ${state.digitalProducts.length} Produk Digital`,
+        ctaView: "digital",
+        secText: "Pesan Tiket Bioskop",
+        secView: "bioskop",
+      },
+      {
+        badge: "Konfirmasi Manual Admin",
+        title: "Pesan Tiket Bioskop, Voucher & Jasdor Coffee",
+        subtitle: "Pilih jadwal atau produk favoritmu, konfirmasi ke WhatsApp admin, lalu bayar manual lewat QRIS atau Transfer/E-Wallet.",
+        ctaText: "Ajukan Tiket Bioskop",
+        ctaView: "bioskop",
+        secText: "Cara Order",
+        secView: "__guide__",
+      },
+    ];
+    const s = slides[state.heroSlide % slides.length];
+
+    return `
+      <!-- Promo Slider Hero (ala alur storefront modern) -->
+      <section class="hero-cloud rounded-3xl p-6 sm:p-9 text-white mb-5 fade-in">
+        <div class="relative z-10 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/18 backdrop-blur-md border border-white/25 text-[11px] font-bold tracking-wide mb-3">
+            <i class="fas fa-cloud"></i>
+            <span>${esc(s.badge)}</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2.5">
+            ${esc(s.title)}
+          </h1>
+          <p class="text-xs sm:text-base text-sky-50/95 leading-relaxed mb-5">
+            ${esc(s.subtitle)}
+          </p>
+
+          <!-- Search Bar -->
+          <form onsubmit="MT.submitSearch(event)" class="flex items-center gap-2 bg-white/95 rounded-2xl p-1.5 shadow-xl max-w-xl mb-4">
+            <i class="fas fa-magnifying-glass text-sky-600 pl-3"></i>
+            <input id="heroSearchInput" type="text" value="${esc(state.searchQuery)}" placeholder="Cari Netflix, Canva, ChatGPT, atau layanan..." class="w-full bg-transparent text-slate-800 placeholder:text-slate-400 text-sm py-2 focus:outline-none">
+            <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shrink-0">Cari</button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="MT.navigate('${s.ctaView}')" class="bg-white text-blue-700 hover:bg-sky-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md transition">
+              ${esc(s.ctaText)}
+            </button>
+            <button onclick="${s.secView === "__guide__" ? "MT.openGuideModal()" : `MT.navigate('${s.secView}')`}" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold backdrop-blur-md transition">
+              ${esc(s.secText)}
+            </button>
+          </div>
+
+          <!-- Slider Dots -->
+          <div class="flex items-center gap-2 mt-5">
+            ${slides.map((_, idx) => `
+              <button onclick="MT.setHeroSlide(${idx})" class="h-2 rounded-full transition-all ${idx === (state.heroSlide % slides.length) ? "w-7 bg-white" : "w-2 bg-white/45 hover:bg-white/75"}" aria-label="Slide ${idx + 1}"></button>
+            `).join("")}
+          </div>
+        </div>
+
+        <svg class="cloud-svg-bottom" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 95C120 55 240 110 380 82C520 54 620 22 760 55C900 88 1020 28 1180 58C1300 80 1380 65 1440 50V120H0V95Z" fill="rgba(255,255,255,0.22)"/>
+          <path d="M0 105C180 78 320 115 480 92C640 69 780 98 960 76C1140 54 1280 96 1440 82V120H0V105Z" fill="rgba(248,251,255,0.5)"/>
+        </svg>
+      </section>
+
+      <!-- Quick Info Strip (ala PromoHolicc trust bar) -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <button onclick="MT.openGuideModal()" class="glass-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-blue-300 transition">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i class="fab fa-whatsapp text-lg"></i></div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-slate-900">Pesan Mudah via WA</div>
+            <div class="text-[11px] text-slate-500 truncate">Konfirmasi &amp; bayar manual aman</div>
+          </div>
+        </button>
+        <button onclick="MT.navigate('track')" class="glass-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-blue-300 transition">
+          <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i class="fas fa-receipt"></i></div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-slate-900">Lacak Status Pesanan</div>
+            <div class="text-[11px] text-slate-500 truncate">Pakai Order ID atau Nomor WA</div>
+          </div>
+        </button>
+        <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fas fa-shield-check"></i></div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-slate-900">Semua Bayar Manual</div>
+            <div class="text-[11px] text-slate-500 truncate">QRIS / Transfer diverifikasi admin</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kategori Utama -->
+      <section class="mb-7">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Pilih Layanan</h2>
+          <button onclick="MT.navigate('digital')" class="text-xs font-bold text-blue-700 hover:underline">${brandsCount} Brand Aktif</button>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 mb-3">
+          <button onclick="MT.navigate('digital')" class="pill-tab active px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap">Semua Layanan</button>
+          <button onclick="MT.navigate('coffee')" class="pill-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap"><i class="fas fa-mug-hot mr-1"></i>Jasdor Coffee</button>
+          <button onclick="MT.navigate('bioskop')" class="pill-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap"><i class="fas fa-film mr-1"></i>Bioskop Manual</button>
+          <button onclick="MT.navigate('voucher')" class="pill-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap"><i class="fas fa-ticket mr-1"></i>Voucher</button>
+          <button onclick="MT.navigate('digital')" class="pill-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap"><i class="fas fa-crown mr-1"></i>Premium App</button>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button onclick="MT.navigate('digital')" class="soft-card p-4 text-left group">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition"><i class="fas fa-layer-group"></i></div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${state.digitalProducts.length}</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Digital</h3>
+            <p class="text-[11px] text-slate-500 mt-1">Streaming, desain, AI, musik &amp; utilitas.</p>
+          </button>
+
+          <button onclick="MT.navigate('bioskop')" class="soft-card p-4 text-left group">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition"><i class="fas fa-film"></i></div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">Manual</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Bioskop</h3>
+            <p class="text-[11px] text-slate-500 mt-1">Cek kursi &amp; harga dikonfirmasi admin.</p>
+          </button>
+
+          <button onclick="MT.navigate('coffee')" class="soft-card p-4 text-left group">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-600 to-cyan-500 text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition"><i class="fas fa-mug-hot"></i></div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">${state.coffeeItems.length > 0 ? state.coffeeItems.length + " menu" : "Segera"}</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Jasdor Coffee</h3>
+            <p class="text-[11px] text-slate-500 mt-1">${state.coffeeItems.length > 0 ? "Pilih menu & variasi favorit." : "Daftar menu sedang disiapkan."}</p>
+          </button>
+
+          <button onclick="MT.navigate('voucher')" class="soft-card p-4 text-left group">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition"><i class="fas fa-ticket"></i></div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">${state.voucherItems.length > 0 ? state.voucherItems.length + " item" : "Segera"}</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Voucher</h3>
+            <p class="text-[11px] text-slate-500 mt-1">${state.voucherItems.length > 0 ? "Voucher digital siap pakai." : "Katalog segera hadir."}</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Brand Favorit Grid (ala PromoHolicc) -->
+      <section class="mb-8">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Brand Favorit</h2>
+          <button onclick="MT.navigate('digital')" class="text-xs font-bold text-blue-700 hover:underline">Lihat semua <i class="fas fa-arrow-right ml-1"></i></button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          ${featured.map((f) => `
+            <button onclick="MT.openBrandInDigital('${esc(f.brand)}')" class="soft-card p-4 text-left flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${getBrandGradient(f.brand)} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                  ${esc(getBrandInitials(f.brand))}
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Ready</span>
+              </div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-900 text-sm truncate">${esc(f.brand)}</div>
+                <div class="text-[11px] text-slate-500">${f.count} paket tersedia</div>
+                <div class="text-xs font-extrabold text-blue-700 tabular-nums mt-1">Mulai ${formatRupiah(f.minPrice)}</div>
+              </div>
+            </button>
+          `).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderDigitalView() {
+    const filtered = getFilteredDigital();
+    const groups = groupDigitalByBrand(filtered);
+
+    return `
+      <div class="fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900">Katalog Produk Digital</h1>
+            <p class="text-sm text-slate-600">Seluruh ${state.digitalProducts.length} paket asli MTStore dipertahankan tanpa perubahan harga.</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <i class="fas fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
+            <input type="text" value="${esc(state.searchQuery)}" oninput="MT.setSearch(this.value)" placeholder="Cari brand atau paket..." class="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            ${state.searchQuery ? `<button onclick="MT.setSearch('')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"><i class="fas fa-xmark"></i></button>` : ""}
+          </div>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-5">
+          ${SUB_CATEGORIES.map((c) => `
+            <button onclick="MT.setSubCategory('${c.key}')" class="pill-tab px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 ${state.subCategory === c.key ? "active" : ""}">
+              <i class="fas ${c.icon}"></i>${esc(c.label)}
+            </button>
+          `).join("")}
+        </div>
+
+        ${groups.length === 0 ? `
+          <div class="glass-card rounded-3xl p-10 text-center">
+            <i class="fas fa-box-open text-4xl text-sky-300 mb-3"></i>
+            <h3 class="font-bold text-slate-800">Produk tidak ditemukan</h3>
+            <p class="text-xs text-slate-500 mt-1">Coba kata kunci lain atau pilih kategori Semua.</p>
+            <button onclick="MT.setSearch('');MT.setSubCategory('all')" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold mt-4">Reset Filter</button>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${groups.map((g) => {
+              const isOpen = state.expandedBrands.has(g.brand) || state.searchQuery.trim().length > 0;
+              const shown = isOpen ? g.items : g.items.slice(0, 3);
+              return `
+                <article class="soft-card p-4 sm:p-5 flex flex-col">
+                  <div class="flex items-center justify-between gap-3 mb-3.5">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${getBrandGradient(g.brand)} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                        ${esc(getBrandInitials(g.brand))}
+                      </div>
+                      <div class="min-w-0">
+                        <h3 class="font-extrabold text-slate-900 text-base truncate">${esc(g.brand)}</h3>
+                        <p class="text-[11px] text-slate-500">${g.items.length} paket • Mulai <span class="font-bold text-blue-700 tabular-nums">${formatRupiah(g.minPrice)}</span></p>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-100">${esc(g.category)}</span>
+                  </div>
+
+                  <div class="space-y-2 flex-1">
+                    ${shown.map((p) => `
+                      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50/90 hover:bg-sky-50/70 border border-slate-100 transition">
+                        <button onclick="MT.openProductDetail('${esc(p.id)}')" class="text-left min-w-0 flex-1">
+                          <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">${esc(p.name)}</div>
+                          <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-0.5">
+                            <span>${esc(p.duration || "-")}</span>
+                            <span>•</span>
+                            <span class="${p.warranty === "Bergaransi" ? "text-emerald-600 font-semibold" : "text-amber-600 font-semibold"}">${esc(p.warranty || "Cek deskripsi")}</span>
+                          </div>
+                        </button>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <span class="text-xs sm:text-sm font-extrabold text-blue-700 tabular-nums">${formatRupiah(p.price)}</span>
+                          <button onclick="MT.addDigitalToCart('${esc(p.id)}')" class="btn-primary w-8 h-8 rounded-xl flex items-center justify-center text-xs" title="Tambah ke keranjang">
+                            <i class="fas fa-plus"></i>
+                          </button>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  ${g.items.length > 3 && !state.searchQuery.trim() ? `
+                    <button onclick="MT.toggleBrand('${esc(g.brand)}')" class="mt-3 text-xs font-bold text-blue-700 hover:text-blue-900 py-1.5 rounded-xl bg-sky-50/80 hover:bg-sky-100/80 transition">
+                      ${isOpen ? `<i class="fas fa-chevron-up mr-1"></i>Tutup varian` : `<i class="fas fa-chevron-down mr-1"></i>Lihat ${g.items.length - 3} paket lainnya`}
+                    </button>
+                  ` : ""}
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function renderBioskopView() {
+    const today = new Date().toISOString().slice(0, 10);
+    return `
+      <div class="max-w-3xl mx-auto fade-in">
+        <div class="hero-cloud rounded-3xl p-6 sm:p-8 text-white mb-6">
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold mb-3">
+              <i class="fas fa-user-check"></i> Sistem Pemesanan Manual Admin
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Pesan Tiket Bioskop</h1>
+            <p class="text-sm text-sky-50 mt-2 leading-relaxed">
+              Isi permintaan jadwal menontonmu di bawah ini. Admin akan mengecek ketersediaan kursi & total harga terlebih dahulu sebelum kamu diminta membayar.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 flex items-start gap-3 text-xs sm:text-sm text-amber-800">
+          <i class="fas fa-circle-info mt-0.5 text-amber-600"></i>
+          <div>
+            <strong>Penting:</strong> Ketersediaan kursi dan harga final <strong>belum dijanjikan</strong> saat formulir dikirim. Status pesanan akan masuk sebagai <em>Menunggu Verifikasi Admin</em>.
+          </div>
+        </div>
+
+        <form onsubmit="MT.submitCinemaOrder(event)" class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+          <h2 class="font-extrabold text-slate-900 text-base border-b border-blue-100 pb-3">Detail Film & Jadwal</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Kota *</label>
+              <input name="city" list="mtCityList" required placeholder="Pilih atau ketik kota (mis: Surabaya, Kediri)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+              <datalist id="mtCityList">
+                <option value="Surabaya"></option><option value="Malang"></option><option value="Kediri"></option>
+                <option value="Tulungagung"></option><option value="Blitar"></option><option value="Sidoarjo"></option>
+                <option value="Jakarta"></option><option value="Bandung"></option><option value="Yogyakarta"></option>
+                <option value="Semarang"></option><option value="Denpasar"></option><option value="Medan"></option>
+              </datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Lokasi Bioskop *</label>
+              <input name="cinema_location" list="mtCinemaList" required placeholder="Contoh: CGV / XXI / Cinepolis Mall..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+              <datalist id="mtCinemaList">
+                <option value="CGV"></option><option value="Cinema XXI"></option><option value="Cinepolis"></option>
+                <option value="NSC"></option><option value="Platinum Cineplex"></option>
+              </datalist>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Film *</label>
+              <input name="movie_title" required placeholder="Masukkan judul film yang diinginkan" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Tayang *</label>
+              <input name="show_date" type="date" min="${today}" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Jam / Jadwal Tayang *</label>
+              <input name="show_time" type="time" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Jumlah Tiket *</label>
+              <input name="ticket_qty" type="number" min="1" max="20" value="1" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Preferensi Kursi (Opsional)</label>
+              <input name="seat_preference" placeholder="Contoh: Baris F–G tengah" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+          </div>
+
+          <h2 class="font-extrabold text-slate-900 text-base border-b border-blue-100 pb-3 pt-2">Data Pemesan</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap *</label>
+              <input name="customer_name" required value="${esc(state.currentUser?.name || "")}" placeholder="Nama kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp *</label>
+              <input name="customer_whatsapp" required value="${esc(state.currentUser?.whatsapp || "")}" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Tambahan</label>
+            <textarea name="customer_note" rows="3" placeholder="Tulis jika ada permintaan khusus (misal alternatif jam tayang bila penuh)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-3.5 rounded-2xl text-sm font-extrabold">
+            <i class="fas fa-paper-plane mr-2"></i>Kirim Permintaan Tiket ke Admin
+          </button>
+        </form>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6 mt-6">
+          <h3 class="font-extrabold text-slate-900 text-sm mb-3">Alur Pemesanan Bioskop Manual</h3>
+          <ol class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-600">
+            <li><span class="font-bold text-blue-700">1.</span> Pelanggan kirim jadwal & tiket</li>
+            <li><span class="font-bold text-blue-700">2.</span> Status: Menunggu verifikasi admin</li>
+            <li><span class="font-bold text-blue-700">3.</span> Admin cek kursi & jadwal</li>
+            <li><span class="font-bold text-blue-700">4.</span> Admin konfirmasi harga final</li>
+            <li><span class="font-bold text-blue-700">5.</span> Pelanggan bayar & diverifikasi</li>
+            <li><span class="font-bold text-blue-700">6.</span> Admin kirim tiket / kode QR</li>
+          </ol>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCoffeeView() {
+    return `
+      <div class="fade-in">
+        <div class="hero-cloud rounded-3xl p-6 sm:p-8 text-white mb-6">
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold mb-3">
+              <i class="fas fa-mug-hot"></i> Jasdor Coffee
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Katalog Menu Jasdor Coffee</h1>
+            <p class="text-sm text-sky-50 mt-2">Pilih menu favoritmu lengkap dengan opsi ukuran atau topping jika tersedia.</p>
+          </div>
+        </div>
+
+        ${state.coffeeItems.length === 0 ? `
+          <div class="glass-card rounded-3xl p-10 text-center">
+            <div class="w-16 h-16 rounded-3xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mx-auto mb-4">
+              <i class="fas fa-mug-hot"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg">Menu Jasdor Coffee Sedang Disiapkan</h3>
+            <p class="text-sm text-slate-600 max-w-md mx-auto mt-2">
+              Daftar menu Jasdor Coffee sedang diperbarui. Silakan hubungi kami lewat WhatsApp untuk menanyakan ketersediaan menu terbaru.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2.5 mt-5">
+              <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin MTStore, saya ingin menanyakan menu Jasdor Coffee yang tersedia.")}" target="_blank" class="btn-ghost px-4 py-2.5 rounded-xl text-xs font-bold">
+                <i class="fab fa-whatsapp mr-1.5 text-emerald-600"></i>Tanya Admin via WA
+              </a>
+            </div>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.coffeeItems.map((c) => `
+              <article class="soft-card overflow-hidden flex flex-col">
+                ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" class="w-full h-44 object-cover bg-sky-50">` : `
+                  <div class="w-full h-40 bg-gradient-to-br from-sky-100 to-blue-100 flex items-center justify-center text-sky-500 text-4xl">
+                    <i class="fas fa-mug-hot"></i>
+                  </div>
+                `}
+                <div class="p-4 flex-1 flex flex-col">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-extrabold text-slate-900">${esc(c.name)}</h3>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${esc(c.stock || "Ready")}</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1 flex-1">${esc(c.description || "Menu Jasdor Coffee")}</p>
+                  <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+                    <span class="font-extrabold text-blue-700 tabular-nums">${formatRupiah(c.price)}</span>
+                    <button onclick="MT.openCoffeeModal('${esc(c.id)}')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold">
+                      <i class="fas fa-plus mr-1"></i>Tambah
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function renderVoucherView() {
+    return `
+      <div class="fade-in">
+        <div class="hero-cloud rounded-3xl p-6 sm:p-8 text-white mb-6">
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold mb-3">
+              <i class="fas fa-ticket"></i> Voucher Digital
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Katalog Voucher Digital</h1>
+            <p class="text-sm text-sky-50 mt-2">Temukan voucher digital resmi dengan detail stok & harga transparan.</p>
+          </div>
+        </div>
+
+        ${state.voucherItems.length === 0 ? `
+          <div class="glass-card rounded-3xl p-10 text-center">
+            <div class="w-16 h-16 rounded-3xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mx-auto mb-4">
+              <i class="fas fa-ticket"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg">Katalog Voucher Siap Diisi</h3>
+            <p class="text-sm text-slate-600 max-w-md mx-auto mt-2">
+              Daftar voucher digital sedang diperbarui. Hubungi kami lewat WhatsApp untuk mengecek ketersediaan voucher terbaru.
+            </p>
+            <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin MTStore, saya ingin menanyakan ketersediaan voucher digital.")}" target="_blank" class="inline-flex items-center btn-primary px-4 py-2.5 rounded-xl text-xs font-bold mt-5">
+              <i class="fab fa-whatsapp mr-1.5"></i>Tanya Ketersediaan via WA
+            </a>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.voucherItems.map((v) => `
+              <article class="soft-card p-5 flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">${esc(v.brand || "Voucher")}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${esc(v.stock || "Ready Stock")}</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-base">${esc(v.name)}</h3>
+                <p class="text-xs text-slate-500 mt-1 flex-1">${esc(v.description || "")}</p>
+                <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+                  <span class="font-extrabold text-blue-700 tabular-nums">${formatRupiah(v.price)}</span>
+                  <button onclick="MT.addVoucherToCart('${esc(v.id)}')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold">
+                    <i class="fas fa-plus mr-1"></i>Tambah
+                  </button>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function renderTrackView() {
+    const q = (state.trackQuery || "").trim().toLowerCase();
+    const normQ = q.replace(/\D/g, "");
+    const matched = q
+      ? state.orders.filter((o) => {
+          const idMatch = o.order_number.toLowerCase().includes(q);
+          const waDigits = String(o.customer_whatsapp || "").replace(/\D/g, "");
+          const waMatch = normQ.length >= 6 && waDigits.includes(normQ);
+          return idMatch || waMatch;
+        })
+      : state.orders;
+
+    const activeOrders = matched.filter((o) => !["completed", "cancelled"].includes(o.order_status)).slice().reverse();
+    const historyOrders = matched.filter((o) => ["completed", "cancelled"].includes(o.order_status)).slice().reverse();
+    const shown = state.trackTab === "history" ? historyOrders : activeOrders;
+
+    return `
+      <div class="max-w-3xl mx-auto fade-in">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 mb-5">
+          <h1 class="text-2xl font-extrabold text-slate-900">Lacak Pesanan</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">Cari memakai <strong>Nomor WhatsApp</strong> saat checkout atau <strong>Order ID (MTS-...)</strong>.</p>
+          <form onsubmit="MT.trackOrder(event)" class="flex gap-2">
+            <input id="trackOrderInput" value="${esc(state.trackQuery)}" placeholder="Contoh: MTS-... atau 08xxxxxxxxxx" class="flex-1 px-4 py-3 rounded-2xl bg-white border border-blue-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <button type="submit" class="btn-primary px-5 py-3 rounded-2xl text-sm font-bold shrink-0">Cari</button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <button onclick="MT.setTrackTab('active')" class="pill-tab py-2.5 rounded-2xl text-xs font-bold ${state.trackTab === "active" ? "active" : ""}">
+            Pesanan Aktif (${activeOrders.length})
+          </button>
+          <button onclick="MT.setTrackTab('history')" class="pill-tab py-2.5 rounded-2xl text-xs font-bold ${state.trackTab === "history" ? "active" : ""}">
+            Riwayat Pesanan (${historyOrders.length})
+          </button>
+        </div>
+
+        <div id="trackResultBox" class="space-y-4">
+          ${shown.length ? shown.map((o) => renderOrderCardDetail(o)).join("") : `
+            <div class="glass-card rounded-3xl p-8 text-center text-xs sm:text-sm text-slate-500">
+              <i class="fas fa-receipt text-3xl text-sky-200 mb-2"></i>
+              <div>${q ? `Tidak ada pesanan yang cocok untuk "${esc(state.trackQuery)}".` : "Belum ada pesanan pada tab ini."}</div>
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderOrderCardDetail(o) {
+    const st = getStatusMeta(o.order_status);
+    return `
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-3">
+          <div>
+            <div class="text-xs text-slate-500">Nomor Pesanan</div>
+            <div class="text-lg font-extrabold text-slate-900 tabular-nums">${esc(o.order_number)}</div>
+          </div>
+          <span class="status-badge ${st.cls}"><i class="fas ${st.icon}"></i>${esc(st.label)}</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div><span class="text-slate-500">Pemesan:</span> <strong class="text-slate-800">${esc(o.customer_name)}</strong></div>
+          <div><span class="text-slate-500">WhatsApp:</span> <strong class="text-slate-800">${esc(o.customer_whatsapp)}</strong></div>
+          <div><span class="text-slate-500">Metode Bayar:</span> <strong class="text-slate-800">${o.payment_method === "manual_transfer" ? "Transfer / E-Wallet Manual (WA)" : "QRIS Manual (WA)"}</strong></div>
+          <div><span class="text-slate-500">Total:</span> <strong class="text-blue-700 tabular-nums">${o.order_type === "cinema" && o.total_amount === 0 ? "Menunggu konfirmasi admin" : formatRupiah(o.total_amount)}</strong></div>
+        </div>
+
+        ${o.cinema ? `
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs space-y-1">
+            <div class="font-extrabold text-sky-900 mb-1"><i class="fas fa-film mr-1"></i>Detail Permintaan Bioskop</div>
+            <div>Film: <strong>${esc(o.cinema.movie_title)}</strong></div>
+            <div>Lokasi: <strong>${esc(o.cinema.cinema_location)} (${esc(o.cinema.city)})</strong></div>
+            <div>Jadwal: <strong>${esc(o.cinema.show_date)} • ${esc(o.cinema.show_time)} WIB</strong></div>
+            <div>Jumlah Tiket: <strong>${esc(o.cinema.ticket_qty)}</strong> ${o.cinema.seat_preference ? `• Kursi: ${esc(o.cinema.seat_preference)}` : ""}</div>
+            ${o.cinema.ticket_delivery_info ? `<div class="mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold"><i class="fas fa-qrcode mr-1"></i>Info Tiket/QR: ${esc(o.cinema.ticket_delivery_info)}</div>` : ""}
+          </div>
+        ` : `
+          <div class="space-y-1.5">
+            ${(o.items || []).map((it) => `
+              <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-white border border-slate-100">
+                <div><strong>${esc(it.brand ? it.brand + " — " : "")}${esc(it.name)}</strong> <span class="text-slate-500">(${it.qty}x)</span></div>
+                <span class="font-bold text-slate-800 tabular-nums">${formatRupiah(it.unitPrice * it.qty)}</span>
+              </div>
+            `).join("")}
+          </div>
+        `}
+
+        ${o.admin_note ? `
+          <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
+            <strong><i class="fas fa-message mr-1"></i>Catatan Admin:</strong> ${esc(o.admin_note)}
+          </div>
+        ` : ""}
+
+        <div>
+          <h4 class="font-bold text-slate-900 text-xs mb-2">Riwayat Status</h4>
+          <div class="space-y-2 border-l-2 border-sky-200 pl-3.5">
+            ${(o.history || []).map((h) => `
+              <div class="text-xs">
+                <div class="font-bold text-slate-800">${esc(getStatusMeta(h.to_status).label)}</div>
+                <div class="text-slate-500">${esc(h.note || "")} • ${new Date(h.created_at).toLocaleString("id-ID")}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAccountView() {
+    if (state.currentUser) {
+      const myOrders = state.orders.filter((o) => o.customer_email === state.currentUser.email || o.customer_whatsapp === state.currentUser.whatsapp);
+      return `
+        <div class="max-w-3xl mx-auto fade-in space-y-6">
+          <div class="glass-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-white font-extrabold text-xl flex items-center justify-center">
+                ${esc((state.currentUser.name || "U")[0].toUpperCase())}
+              </div>
+              <div>
+                <h1 class="text-xl font-extrabold text-slate-900">${esc(state.currentUser.name)}</h1>
+                <p class="text-xs text-slate-500">${esc(state.currentUser.email)} • ${esc(state.currentUser.whatsapp || "-")}</p>
+                <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">
+                  ${isBackendConnected() ? "Terhubung Supabase" : "Mode Preview Lokal"}
+                </span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="MT.logout()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Keluar</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6">
+            <h2 class="font-extrabold text-slate-900 text-base mb-4">Riwayat Pesanan Saya (${myOrders.length})</h2>
+            ${myOrders.length === 0 ? `<p class="text-xs text-slate-500">Belum ada pesanan yang tercatat untuk akun ini.</p>` : `
+              <div class="space-y-3">
+                ${myOrders.slice().reverse().map((o) => renderOrderCardDetail(o)).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="max-w-md mx-auto fade-in">
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="text-center mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-blue-700 flex items-center justify-center text-xl mx-auto mb-3"><i class="fas fa-user"></i></div>
+            <h1 class="text-xl font-extrabold text-slate-900">Akun Pelanggan</h1>
+            <p class="text-xs text-slate-500 mt-1">
+              ${isBackendConnected() ? "Login aman menggunakan Supabase Auth." : "Mode Preview Lokal: autentikasi produksi aktif otomatis setelah Supabase dikonfigurasi. Password tidak disimpan dalam teks biasa."}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 bg-sky-50 p-1 rounded-xl mb-5">
+            <button id="authTabLogin" onclick="MT.switchAuthForm('login')" class="py-2 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm">Masuk</button>
+            <button id="authTabRegister" onclick="MT.switchAuthForm('register')" class="py-2 rounded-lg text-xs font-bold text-slate-600">Daftar</button>
+          </div>
+
+          <form id="loginForm" onsubmit="MT.handleLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+              <input name="email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+              <input name="password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">Masuk ke Akun</button>
+          </form>
+
+          <form id="registerForm" onsubmit="MT.handleRegister(event)" class="space-y-3 hidden">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+              <input name="name" required placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp</label>
+              <input name="whatsapp" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+              <input name="email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+              <input name="password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">Buat Akun</button>
+          </form>
+
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- Admin Dashboard (Executive Console) ----------
+  function renderAdminView() {
+    if (!isAdminUser()) {
+      return renderHomeView();
+    }
+    const cinemaOrders = state.orders.filter((o) => o.order_type === "cinema");
+    const paidTotal = state.orders.filter((o) => o.payment_status === "verified" || o.order_status === "completed").reduce((s, o) => s + Number(o.total_amount || 0), 0);
+    const pendingCount = state.orders.filter((o) => ["awaiting_admin_verification", "pending_payment"].includes(o.order_status)).length;
+    const totalProducts = state.digitalProducts.length + state.coffeeItems.length + state.voucherItems.length;
+    const users = readJson(STORAGE_KEYS.USERS, []);
+
+    const tabs = [
+      { key: "overview", label: "Ringkasan", icon: "fa-chart-line", badge: "" },
+      { key: "orders", label: "Semua Pesanan", icon: "fa-receipt", badge: state.orders.length },
+      { key: "cinema", label: "Bioskop Manual", icon: "fa-film", badge: cinemaOrders.length },
+      { key: "products", label: "Produk & Stok", icon: "fa-boxes-stacked", badge: state.digitalProducts.length + state.voucherItems.length },
+      { key: "coffee", label: "Jasdor Coffee", icon: "fa-mug-hot", badge: state.coffeeItems.length },
+      { key: "banners", label: "Banner & Toko", icon: "fa-sliders", badge: "" },
+      { key: "customers", label: "Pelanggan", icon: "fa-users", badge: users.length },
+    ];
+
+    return `
+      <div class="admin-shell fade-in">
+        <!-- Sidebar (Desktop) -->
+        <aside class="admin-sidebar p-4 hidden lg:flex flex-col gap-5 sticky top-20">
+          <div class="flex items-center gap-3 px-2 pt-1 pb-3 border-b border-blue-100">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-800 via-blue-600 to-sky-400 text-white flex items-center justify-center shadow-md shrink-0">
+              <i class="fas fa-crown text-sm"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-slate-900 truncate">MTStore Owner</div>
+              <div class="text-[10px] font-bold text-sky-700 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Console v2
+              </div>
+            </div>
+          </div>
+
+          <nav class="space-y-1">
+            ${tabs.map((t) => `
+              <button onclick="MT.setAdminTab('${t.key}')" class="admin-nav-btn ${state.adminTab === t.key ? "active" : ""}">
+                <span class="flex items-center gap-2.5"><i class="fas ${t.icon} w-4 text-center"></i>${esc(t.label)}</span>
+                ${t.badge !== "" ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${state.adminTab === t.key ? "bg-white/25 text-white" : "bg-sky-100 text-blue-700"}">${t.badge}</span>` : ""}
+              </button>
+            `).join("")}
+          </nav>
+
+          <div class="pt-3 border-t border-blue-100 space-y-2 mt-auto">
+            <button onclick="MT.exportJson('digital')" class="btn-ghost w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fas fa-download"></i>Export store_data.json
+            </button>
+            <button onclick="MT.exportJson('coffee')" class="btn-ghost w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fas fa-mug-hot"></i>Export coffee_menu.json
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="space-y-5 min-w-0">
+          <!-- Executive Banner -->
+          <div class="hero-cloud rounded-3xl p-5 sm:p-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="relative z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 border border-white/25 text-[10px] font-bold tracking-wide mb-2">
+                <i class="fas fa-shield-halved"></i>
+                ${isBackendConnected() ? "Supabase Auth & RLS Aktif" : "Mode Preview Lokal • Payment Manual Penuh"}
+              </span>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Executive Admin Console</h1>
+              <p class="text-xs sm:text-sm text-sky-50/90 mt-1">Pusat kendali pesanan, tiket bioskop manual, katalog digital, Jasdor Coffee &amp; voucher.</p>
+            </div>
+            <div class="relative z-10 flex flex-wrap gap-2">
+              <button onclick="MT.exportJson('digital')" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-3.5 py-2 rounded-xl text-xs font-bold backdrop-blur-md transition">
+                <i class="fas fa-file-export mr-1.5"></i>Export JSON
+              </button>
+              <a href="index.html" class="bg-white text-blue-800 hover:bg-sky-50 px-3.5 py-2 rounded-xl text-xs font-bold shadow-md transition">
+                <i class="fas fa-store mr-1.5"></i>Lihat Toko
+              </a>
+            </div>
+          </div>
+
+          <!-- Mobile Tab Pills -->
+          <div class="flex lg:hidden gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${tabs.map((t) => `
+              <button onclick="MT.setAdminTab('${t.key}')" class="pill-tab px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 ${state.adminTab === t.key ? "active" : ""}">
+                <i class="fas ${t.icon}"></i>${esc(t.label)}
+              </button>
+            `).join("")}
+          </div>
+
+          ${state.adminTab === "overview" ? `
+            <!-- KPI Row -->
+            <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+              <div class="kpi-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-bold text-slate-500">Omzet Terverifikasi</span>
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 text-white flex items-center justify-center shadow-sm"><i class="fas fa-wallet text-xs"></i></div>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-blue-800 tabular-nums tracking-tight">${formatRupiah(paidTotal)}</div>
+                <div class="text-[11px] text-emerald-600 font-semibold mt-1">Verifikasi manual admin</div>
+              </div>
+              <div class="kpi-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-bold text-slate-500">Total Pesanan</span>
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-sm"><i class="fas fa-receipt text-xs"></i></div>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">${state.orders.length}</div>
+                <div class="text-[11px] text-slate-500 font-semibold mt-1">${cinemaOrders.length} permintaan bioskop</div>
+              </div>
+              <div class="kpi-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-bold text-slate-500">Perlu Tindakan</span>
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-400 text-white flex items-center justify-center shadow-sm"><i class="fas fa-clock text-xs"></i></div>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-600 tabular-nums">${pendingCount}</div>
+                <div class="text-[11px] text-amber-700 font-semibold mt-1">Menunggu cek &amp; konfirmasi</div>
+              </div>
+              <div class="kpi-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-bold text-slate-500">Produk Aktif</span>
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 text-white flex items-center justify-center shadow-sm"><i class="fas fa-cubes text-xs"></i></div>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">${totalProducts}</div>
+                <div class="text-[11px] text-slate-500 font-semibold mt-1">${state.digitalProducts.length} digital • ${state.coffeeItems.length} kopi</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              <!-- Quick Actions -->
+              <div class="glass-card rounded-3xl p-5 space-y-3">
+                <div class="font-extrabold text-slate-900 text-sm">Aksi Cepat</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button onclick="MT.setAdminTab('cinema')" class="soft-card p-3.5 text-left">
+                    <i class="fas fa-film text-blue-600 mb-1.5 block text-base"></i>
+                    <div class="text-xs font-extrabold text-slate-900">Verifikasi Bioskop</div>
+                    <div class="text-[11px] text-slate-500">${cinemaOrders.length} permintaan</div>
+                  </button>
+                  <button onclick="MT.setAdminTab('coffee')" class="soft-card p-3.5 text-left">
+                    <i class="fas fa-mug-hot text-sky-600 mb-1.5 block text-base"></i>
+                    <div class="text-xs font-extrabold text-slate-900">Menu Jasdor Coffee</div>
+                    <div class="text-[11px] text-slate-500">${state.coffeeItems.length} menu aktif</div>
+                  </button>
+                  <button onclick="MT.setAdminTab('products')" class="soft-card p-3.5 text-left">
+                    <i class="fas fa-tags text-indigo-600 mb-1.5 block text-base"></i>
+                    <div class="text-xs font-extrabold text-slate-900">Atur Harga &amp; Stok</div>
+                    <div class="text-[11px] text-slate-500">${state.digitalProducts.length} produk digital</div>
+                  </button>
+                  <button onclick="MT.setAdminTab('banners')" class="soft-card p-3.5 text-left">
+                    <i class="fas fa-bullhorn text-emerald-600 mb-1.5 block text-base"></i>
+                    <div class="text-xs font-extrabold text-slate-900">Banner &amp; Status</div>
+                    <div class="text-[11px] text-slate-500">Mode: ${esc(state.settings.storeStatusMode)}</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- System Status -->
+              <div class="glass-card rounded-3xl p-5 space-y-2.5 text-xs text-slate-600">
+                <div class="font-extrabold text-slate-900 text-sm mb-1">Status Sistem &amp; Keamanan</div>
+                <div class="flex items-center justify-between py-2 border-b border-blue-100/80"><span class="font-semibold text-slate-700">Katalog Digital Asli</span><span class="status-badge bg-emerald-50 text-emerald-700 border border-emerald-200">${state.digitalProducts.length} Produk Utuh</span></div>
+                <div class="flex items-center justify-between py-2 border-b border-blue-100/80"><span class="font-semibold text-slate-700">Metode Pembayaran</span><span class="status-badge bg-sky-50 text-sky-700 border border-sky-200">100% Manual WA</span></div>
+                <div class="flex items-center justify-between py-2 border-b border-blue-100/80"><span class="font-semibold text-slate-700">Akses Admin Publik</span><span class="status-badge bg-emerald-50 text-emerald-700 border border-emerald-200">Disembunyikan</span></div>
+                <div class="flex items-center justify-between py-2"><span class="font-semibold text-slate-700">Supabase &amp; RLS</span><span class="status-badge ${isBackendConnected() ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200"}">${isBackendConnected() ? "Terhubung" : "Menunggu Setup"}</span></div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.adminTab === "orders" ? renderAdminOrdersPanel(state.orders) : ""}
+          ${state.adminTab === "cinema" ? renderAdminOrdersPanel(cinemaOrders, true) : ""}
+          ${state.adminTab === "products" ? renderAdminProductsPanel() : ""}
+          ${state.adminTab === "coffee" ? renderAdminCoffeePanel() : ""}
+          ${state.adminTab === "banners" ? renderAdminBannersPanel() : ""}
+          ${state.adminTab === "customers" ? `
+            <div class="glass-card rounded-3xl p-6">
+              <h3 class="font-extrabold text-slate-900 mb-3">Daftar Pelanggan (${users.length})</h3>
+              ${users.length === 0 ? `<p class="text-xs text-slate-500">Belum ada pelanggan terdaftar di mode preview lokal.</p>` : `
+                <div class="space-y-2.5">
+                  ${users.map((u) => `
+                    <div class="soft-card p-3.5 flex items-center justify-between text-xs">
+                      <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 text-white font-extrabold flex items-center justify-center">${esc((u.name || "U")[0].toUpperCase())}</div>
+                        <div><strong class="text-slate-900 block">${esc(u.name)}</strong><span class="text-slate-500">${esc(u.email)} • ${esc(u.whatsapp)}</span></div>
+                      </div>
+                      <span class="status-badge bg-sky-50 text-sky-700 border border-sky-200">Customer</span>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAdminOrdersPanel(list, cinemaOnly = false) {
+    const q = (state.adminOrderSearch || "").trim().toLowerCase();
+    const sf = state.adminOrderStatusFilter || "all";
+    const filtered = list.filter((o) => {
+      const matchS = sf === "all" || o.order_status === sf;
+      const matchQ = !q || `${o.order_number} ${o.customer_name} ${o.customer_whatsapp} ${o.cinema?.movie_title || ""}`.toLowerCase().includes(q);
+      return matchS && matchQ;
+    });
+
+    const filterBar = `
+      <div class="glass-card rounded-2xl p-3.5 flex flex-col sm:flex-row gap-2.5 mb-4">
+        <input type="text" value="${esc(state.adminOrderSearch)}" oninput="MT.setAdminOrderSearch(this.value)" placeholder="Cari Order ID, nama, WA, atau judul film..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-blue-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <select onchange="MT.setAdminOrderStatusFilter(this.value)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold">
+          <option value="all" ${sf === "all" ? "selected" : ""}>Semua Status (${list.length})</option>
+          ${Object.entries(ORDER_STATUS_META).map(([k, v]) => `<option value="${k}" ${sf === k ? "selected" : ""}>${esc(v.label)}</option>`).join("")}
+        </select>
+      </div>
+    `;
+
+    if (!filtered.length) {
+      return `${filterBar}<div class="glass-card rounded-3xl p-8 text-center text-xs text-slate-500">${cinemaOnly ? "Belum ada permintaan tiket bioskop yang cocok." : "Belum ada pesanan yang cocok."}</div>`;
+    }
+    return `
+      ${filterBar}
+      <div class="space-y-4">
+        ${filtered.slice().reverse().map((o) => {
+          const st = getStatusMeta(o.order_status);
+          return `
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-slate-900 tabular-nums">${esc(o.order_number)}</span>
+                  <span class="text-xs text-slate-500 ml-2">${esc(o.customer_name)} • ${esc(o.customer_whatsapp)}</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="status-badge ${st.cls}"><i class="fas ${st.icon}"></i>${esc(st.label)}</span>
+                  <button type="button" onclick="MT.adminReplyWA('${esc(o.order_number)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                    <i class="fab fa-whatsapp mr-1"></i>Kirim Balasan WA
+                  </button>
+                </div>
+              </div>
+
+              ${o.cinema ? `
+                <div class="text-xs p-3 rounded-xl bg-sky-50 border border-sky-200">
+                  <strong>${esc(o.cinema.movie_title)}</strong> — ${esc(o.cinema.cinema_location)} (${esc(o.cinema.city)}) • ${esc(o.cinema.show_date)} ${esc(o.cinema.show_time)} WIB • ${esc(o.cinema.ticket_qty)} tiket
+                  ${o.cinema.seat_preference ? `• Kursi: ${esc(o.cinema.seat_preference)}` : ""}
+                </div>
+              ` : `
+                <div class="text-xs text-slate-600">${(o.items || []).map((i) => `${esc(i.brand ? i.brand + " " : "")}${esc(i.name)} (${i.qty}x)`).join(", ")}</div>
+              `}
+
+              <form onsubmit="MT.adminUpdateOrder(event, '${esc(o.order_number)}')" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-blue-100">
+                <select name="order_status" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold">
+                  ${Object.entries(ORDER_STATUS_META).map(([k, v]) => `<option value="${k}" ${o.order_status === k ? "selected" : ""}>${esc(v.label)}</option>`).join("")}
+                </select>
+                <input name="total_amount" type="number" min="0" value="${o.total_amount || 0}" placeholder="Total Rp" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+                <input name="admin_note" value="${esc(o.admin_note || "")}" placeholder="Catatan untuk pelanggan" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+                ${o.cinema ? `<input name="ticket_delivery_info" value="${esc(o.cinema.ticket_delivery_info || "")}" placeholder="Kode Booking / Link Tiket QR" class="px-3 py-2 rounded-xl bg-white border border-emerald-200 text-xs">` : `<div class="hidden lg:block"></div>`}
+                <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold sm:col-span-2 lg:col-span-4">Simpan Perubahan Status</button>
+              </form>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderAdminProductsPanel() {
+    const f = state.productManagerFilter;
+    const rawList = f === "voucher" ? state.voucherItems : state.digitalProducts;
+    const q = (state.adminProductSearch || "").trim().toLowerCase();
+    const list = q ? rawList.filter((p) => `${p.brand} ${p.name} ${p.duration} ${p.category}`.toLowerCase().includes(q)) : rawList;
+
+    return `
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button onclick="MT.setProductFilter('digital')" class="pill-tab px-3.5 py-2 rounded-xl text-xs font-bold ${f === "digital" ? "active" : ""}">Digital (${state.digitalProducts.length})</button>
+            <button onclick="MT.setProductFilter('voucher')" class="pill-tab px-3.5 py-2 rounded-xl text-xs font-bold ${f === "voucher" ? "active" : ""}">Voucher (${state.voucherItems.length})</button>
+          </div>
+          <input type="text" value="${esc(state.adminProductSearch)}" oninput="MT.setAdminProductSearch(this.value)" placeholder="Cari brand atau paket..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-blue-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <form onsubmit="MT.adminAddProduct(event, '${f}')" class="glass-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input name="brand" required placeholder="Brand (mis: Netflix / Google Play)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          <input name="name" required placeholder="Nama Paket / Voucher" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          <input name="price" type="number" min="0" required placeholder="Harga (Rp)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          ${f === "digital" ? `
+            <select name="category" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+              <option value="streaming">Streaming</option>
+              <option value="design">Design</option>
+              <option value="ai-edu">AI &amp; Edu</option>
+              <option value="music">Music</option>
+              <option value="utility">Utility</option>
+            </select>
+            <input name="duration" placeholder="Durasi (mis: 1 Bulan)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          ` : `
+            <input name="stock_qty" type="number" min="0" value="1" placeholder="Stok" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+            <input name="description" placeholder="Deskripsi singkat voucher" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          `}
+          <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold"><i class="fas fa-plus mr-1"></i>Tambah Produk</button>
+        </form>
+
+        <div class="glass-card rounded-2xl p-4 overflow-x-auto">
+          <div class="text-[11px] font-semibold text-slate-500 mb-2">Menampilkan ${list.length} dari ${rawList.length} produk</div>
+          <table class="w-full text-xs text-left">
+            <thead>
+              <tr class="text-slate-500 border-b border-blue-100">
+                <th class="py-2 pr-3">Brand</th>
+                <th class="py-2 pr-3">Paket</th>
+                <th class="py-2 pr-3">Harga (Rp)</th>
+                <th class="py-2 pr-3">Stok</th>
+                <th class="py-2 pr-3">Garansi</th>
+                <th class="py-2 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-blue-50">
+              ${list.length === 0 ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">Tidak ada produk yang cocok.</td></tr>` : list.map((p) => `
+                <tr>
+                  <td class="py-2 pr-3 font-bold text-slate-800 whitespace-nowrap">${esc(p.brand || "-")}</td>
+                  <td class="py-2 pr-3 min-w-[140px]">${esc(p.name)} <span class="text-slate-400">${esc(p.duration || "")}</span></td>
+                  <td class="py-2 pr-3">
+                    <input type="number" min="0" value="${p.price}" onchange="MT.adminInlineEditProduct('${f}', '${esc(p.id)}', 'price', this.value)" class="w-24 px-2 py-1 rounded-lg bg-white border border-blue-200 font-bold text-blue-700 tabular-nums">
+                  </td>
+                  <td class="py-2 pr-3">
+                    <select onchange="MT.adminInlineEditProduct('${f}', '${esc(p.id)}', 'stock', this.value)" class="px-2 py-1 rounded-lg bg-white border border-blue-200 text-[11px] font-semibold">
+                      <option value="Ready Stock" ${(p.stock || "Ready Stock") === "Ready Stock" ? "selected" : ""}>Ready Stock</option>
+                      <option value="Habis" ${p.stock === "Habis" ? "selected" : ""}>Habis</option>
+                    </select>
+                  </td>
+                  <td class="py-2 pr-3">
+                    <select onchange="MT.adminInlineEditProduct('${f}', '${esc(p.id)}', 'warranty', this.value)" class="px-2 py-1 rounded-lg bg-white border border-blue-200 text-[11px]">
+                      <option value="Bergaransi" ${(p.warranty || "Bergaransi") === "Bergaransi" ? "selected" : ""}>Bergaransi</option>
+                      <option value="No Garansi" ${p.warranty === "No Garansi" ? "selected" : ""}>No Garansi</option>
+                    </select>
+                  </td>
+                  <td class="py-2 text-right whitespace-nowrap">
+                    <button onclick="MT.adminDeleteProduct('${f}', '${esc(p.id)}')" class="text-rose-600 hover:underline font-bold">Hapus</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAdminCoffeePanel() {
+    return `
+      <div class="space-y-4">
+        <div class="flex justify-end">
+          <button onclick="MT.exportJson('coffee')" class="btn-ghost px-3 py-2 rounded-xl text-xs font-bold"><i class="fas fa-download mr-1"></i>Export coffee_menu.json</button>
+        </div>
+        <form onsubmit="MT.adminAddCoffee(event)" class="glass-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input name="name" required placeholder="Nama Menu Kopi" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          <input name="price" type="number" min="0" required placeholder="Harga Dasar (Rp)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          <input name="image_url" placeholder="URL Foto Produk (opsional)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          <input name="sizes" placeholder="Variasi ukuran (mis: Regular:0, Large:5000)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          <textarea name="description" rows="2" placeholder="Deskripsi menu" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs"></textarea>
+          <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold sm:col-span-2"><i class="fas fa-plus mr-1"></i>Tambah Menu Jasdor Coffee</button>
+        </form>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${state.coffeeItems.length === 0 ? `<div class="glass-card rounded-2xl p-6 text-xs text-slate-500 sm:col-span-2 text-center">Belum ada menu Jasdor Coffee yang ditambahkan.</div>` : state.coffeeItems.map((c) => `
+            <div class="soft-card p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-slate-900 text-sm">${esc(c.name)}</div>
+                <div class="text-xs text-blue-700 font-bold">${formatRupiah(c.price)}</div>
+              </div>
+              <button onclick="MT.adminDeleteCoffee('${esc(c.id)}')" class="text-rose-600 text-xs font-bold hover:underline">Hapus</button>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAdminBannersPanel() {
+    return `
+      <form onsubmit="MT.adminSaveSettings(event)" class="glass-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-extrabold text-slate-900">Pengaturan Banner, Pengumuman & Status Toko</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Teks Pengumuman Atas</label>
+            <input name="announcementText" value="${esc(state.settings.announcementText)}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Hero Banner</label>
+            <input name="heroTitle" value="${esc(state.settings.heroTitle)}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status Operasional Toko</label>
+            <select name="storeStatusMode" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm">
+              <option value="auto" ${state.settings.storeStatusMode === "auto" ? "selected" : ""}>Otomatis WIB (08.00–22.00, Libur Senin)</option>
+              <option value="open" ${state.settings.storeStatusMode === "open" ? "selected" : ""}>Paksa Buka</option>
+              <option value="slow" ${state.settings.storeStatusMode === "slow" ? "selected" : ""}>Slow Respon</option>
+              <option value="closed" ${state.settings.storeStatusMode === "closed" ? "selected" : ""}>Tutup Sementara</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Simpan Pengaturan</button>
+      </form>
+    `;
+  }
+
+  // ---------- Main Render ----------
+  function renderApp() {
+    const main = $("appMain");
+    if (!main) return;
+    switch (state.view) {
+      case "digital": main.innerHTML = renderDigitalView(); break;
+      case "bioskop": main.innerHTML = renderBioskopView(); break;
+      case "coffee": main.innerHTML = renderCoffeeView(); break;
+      case "voucher": main.innerHTML = renderVoucherView(); break;
+      case "track": main.innerHTML = renderTrackView(); break;
+      case "account": main.innerHTML = renderAccountView(); break;
+      case "admin": main.innerHTML = renderAdminView(); break;
+      default: main.innerHTML = renderHomeView();
+    }
+    updateHeaderAndNav();
+  }
+
+  // ---------- Cart Drawer ----------
+  function openCart() {
+    $("cartDrawer").classList.remove("hidden");
+    renderCartItems();
+  }
+
+  function closeCart() {
+    $("cartDrawer").classList.add("hidden");
+  }
+
+  function renderCartItems() {
+    const box = $("cartItemsContainer");
+    const totalEl = $("cartSubtotal");
+    if (!box) return;
+
+    if (!state.cart.length) {
+      box.innerHTML = `
+        <div class="text-center py-12 text-slate-400">
+          <i class="fas fa-cart-shopping text-4xl mb-3 text-sky-200"></i>
+          <p class="text-sm font-semibold text-slate-600">Keranjang belanja masih kosong</p>
+          <p class="text-xs mt-1">Pilih produk digital, voucher, atau kopi dulu ya.</p>
+        </div>
+      `;
+      if (totalEl) totalEl.textContent = formatRupiah(0);
+      return;
+    }
+
+    const total = state.cart.reduce((s, it) => s + it.unitPrice * it.qty, 0);
+    if (totalEl) totalEl.textContent = formatRupiah(total);
+
+    box.innerHTML = state.cart.map((it) => `
+      <div class="flex items-start justify-between gap-3 p-3 rounded-2xl bg-sky-50/60 border border-blue-100">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-extrabold text-slate-900 truncate">${esc(it.brand ? it.brand + " — " : "")}${esc(it.name)}</div>
+          <div class="text-[11px] text-slate-500">${esc(it.duration || "-")}${it.note ? ` • ${esc(it.note)}` : ""}</div>
+          <div class="text-xs font-extrabold text-blue-700 mt-1 tabular-nums">${formatRupiah(it.unitPrice * it.qty)}</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="MT.updateCartQty('${esc(it.cartKey)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-blue-200 text-xs font-bold">−</button>
+          <span class="w-6 text-center text-xs font-bold tabular-nums">${it.qty}</span>
+          <button onclick="MT.updateCartQty('${esc(it.cartKey)}', 1)" class="w-7 h-7 rounded-lg bg-white border border-blue-200 text-xs font-bold">+</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function addItemToCart(item) {
+    const existing = state.cart.find((c) => c.cartKey === item.cartKey);
+    if (existing) existing.qty += 1;
+    else state.cart.push({ ...item, qty: 1 });
+    writeJson(STORAGE_KEYS.CART, state.cart);
+    updateHeaderAndNav();
+    showToast(`${item.brand ? item.brand + " " : ""}${item.name} masuk keranjang`);
+  }
+
+  // ---------- Public API on window.MT ----------
+  window.MT = {
+    navigate,
+    openCart,
+    closeCart,
+    setSubCategory(cat) {
+      state.subCategory = cat;
+      renderApp();
+    },
+    setSearch(q) {
+      state.searchQuery = q;
+      if (state.view === "digital") renderApp();
+    },
+    submitSearch(e) {
+      e.preventDefault();
+      const val = $("heroSearchInput")?.value || "";
+      state.searchQuery = val;
+      state.subCategory = "all";
+      navigate("digital");
+    },
+    openBrandInDigital(brand) {
+      state.searchQuery = brand;
+      state.subCategory = "all";
+      state.expandedBrands.add(brand);
+      navigate("digital");
+    },
+    toggleBrand(brand) {
+      if (state.expandedBrands.has(brand)) state.expandedBrands.delete(brand);
+      else state.expandedBrands.add(brand);
+      renderApp();
+    },
+    openProductDetail(id) {
+      const p = state.digitalProducts.find((x) => x.id === id);
+      if (!p) return;
+      state.selectedProduct = p;
+      const modal = $("productModal");
+      $("productModalBody").innerHTML = `
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${getBrandGradient(p.brand)} text-white font-extrabold flex items-center justify-center">
+            ${esc(getBrandInitials(p.brand))}
+          </div>
+          <div>
+            <div class="text-xs font-bold text-sky-700 uppercase">${esc(p.brand)}</div>
+            <h3 class="text-lg font-extrabold text-slate-900">${esc(p.name)}</h3>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+          <div class="p-3 rounded-xl bg-sky-50"><span class="text-slate-500 block">Durasi</span><strong>${esc(p.duration || "-")}</strong></div>
+          <div class="p-3 rounded-xl bg-sky-50"><span class="text-slate-500 block">Garansi</span><strong>${esc(p.warranty || "-")}</strong></div>
+          <div class="p-3 rounded-xl bg-sky-50"><span class="text-slate-500 block">Stok</span><strong class="text-emerald-700">${esc(p.stock || "Ready Stock")}</strong></div>
+          <div class="p-3 rounded-xl bg-sky-50"><span class="text-slate-500 block">Harga</span><strong class="text-blue-700 tabular-nums">${formatRupiah(p.price)}</strong></div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${esc(p.desc || "Hubungi admin jika membutuhkan detail tambahan mengenai paket ini.")}</p>
+        <button onclick="MT.addDigitalToCart('${esc(p.id)}');MT.closeProductModal()" class="btn-primary w-full py-3 rounded-2xl text-sm font-bold">
+          <i class="fas fa-cart-plus mr-2"></i>Tambah ke Keranjang
+        </button>
+      `;
+      modal.classList.remove("hidden");
+    },
+    closeProductModal() {
+      $("productModal").classList.add("hidden");
+    },
+    addDigitalToCart(id) {
+      const p = state.digitalProducts.find((x) => x.id === id);
+      if (!p) return;
+      addItemToCart({ cartKey: `digital:${p.id}`, id: p.id, type: "digital", brand: p.brand, name: p.name, duration: p.duration, unitPrice: p.price });
+    },
+    addCoffeeToCart(id) {
+      const c = state.coffeeItems.find((x) => x.id === id);
+      if (!c) return;
+      addItemToCart({ cartKey: `coffee:${c.id}`, id: c.id, type: "coffee", brand: "Jasdor Coffee", name: c.name, duration: "Regular", unitPrice: c.price });
+    },
+    addVoucherToCart(id) {
+      const v = state.voucherItems.find((x) => x.id === id);
+      if (!v) return;
+      addItemToCart({ cartKey: `voucher:${v.id}`, id: v.id, type: "voucher", brand: v.brand || "Voucher", name: v.name, duration: "Voucher Digital", unitPrice: v.price });
+    },
+    updateCartQty(key, delta) {
+      const idx = state.cart.findIndex((c) => c.cartKey === key);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      writeJson(STORAGE_KEYS.CART, state.cart);
+      renderCartItems();
+      updateHeaderAndNav();
+    },
+    submitCheckout(e) {
+      e.preventDefault();
+      if (!state.cart.length) return showToast("Keranjang masih kosong", "error");
+      const fd = new FormData(e.target);
+      const name = String(fd.get("customer_name") || "").trim();
+      const wa = String(fd.get("customer_whatsapp") || "").trim();
+      const note = String(fd.get("customer_note") || "").trim();
+      const payment = String(fd.get("payment_method") || "qris_wa");
+
+
+
+      const total = state.cart.reduce((s, it) => s + it.unitPrice * it.qty, 0);
+      const order = {
+        order_number: generateOrderNumber(),
+        order_type: "catalog",
+        customer_name: name,
+        customer_email: state.currentUser?.email || "",
+        customer_whatsapp: wa,
+        customer_note: note,
+        items: state.cart.slice(),
+        total_amount: total,
+        payment_method: payment,
+        payment_status: "unpaid",
+        order_status: "pending_payment",
+        admin_note: "",
+        created_at: new Date().toISOString(),
+        history: [{ to_status: "pending_payment", note: "Pesanan dibuat, menunggu pembayaran.", created_at: new Date().toISOString() }],
+      };
+
+      state.orders.push(order);
+      writeJson(STORAGE_KEYS.ORDERS, state.orders);
+      state.cart = [];
+      writeJson(STORAGE_KEYS.CART, []);
+      closeCart();
+      renderApp();
+
+      const lines = order.items.map((it, i) => `${i + 1}. ${it.brand ? it.brand + " — " : ""}${it.name} (${it.qty}x) = ${formatRupiah(it.unitPrice * it.qty)}`).join("\n");
+      const waText = `Halo Admin MTStore!\n\nPesanan Baru: *${order.order_number}*\nNama: ${name}\n\n${lines}\n\n*Total: ${formatRupiah(total)}*\nMetode: ${payment === 'manual_transfer' ? 'Transfer / E-Wallet Manual' : 'QRIS Manual via WhatsApp'}${note ? `\nCatatan: ${note}` : ""}\n\nMohon konfirmasi total & kirim instruksi pembayaran manualnya. Terima kasih!`;
+      showToast(`Pesanan ${order.order_number} berhasil dibuat`);
+      this.openOrderSuccess(order, waText);
+    },
+    submitCinemaOrder(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const cinema = {
+        city: String(fd.get("city") || "").trim(),
+        cinema_location: String(fd.get("cinema_location") || "").trim(),
+        movie_title: String(fd.get("movie_title") || "").trim(),
+        show_date: String(fd.get("show_date") || "").trim(),
+        show_time: String(fd.get("show_time") || "").trim(),
+        ticket_qty: Number(fd.get("ticket_qty") || 1),
+        seat_preference: String(fd.get("seat_preference") || "").trim(),
+        availability_confirmed: false,
+        ticket_delivery_info: "",
+      };
+      const order = {
+        order_number: generateOrderNumber(),
+        order_type: "cinema",
+        customer_name: String(fd.get("customer_name") || "").trim(),
+        customer_email: state.currentUser?.email || "",
+        customer_whatsapp: String(fd.get("customer_whatsapp") || "").trim(),
+        customer_note: String(fd.get("customer_note") || "").trim(),
+        items: [],
+        cinema,
+        total_amount: 0,
+        payment_method: "qris_wa",
+        payment_status: "unpaid",
+        order_status: "awaiting_admin_verification",
+        admin_note: "Permintaan diterima. Admin akan mengecek jadwal, kursi, dan total harga terlebih dahulu.",
+        created_at: new Date().toISOString(),
+        history: [{ to_status: "awaiting_admin_verification", note: "Permintaan tiket bioskop dikirim pelanggan.", created_at: new Date().toISOString() }],
+      };
+      state.orders.push(order);
+      writeJson(STORAGE_KEYS.ORDERS, state.orders);
+      const waText = `Halo Admin MTStore!\n\nPermintaan Tiket Bioskop Manual:\n*${order.order_number}*\nNama: ${order.customer_name}\nFilm: ${cinema.movie_title}\nLokasi: ${cinema.cinema_location} (${cinema.city})\nJadwal: ${cinema.show_date} • ${cinema.show_time} WIB\nJumlah: ${cinema.ticket_qty} tiket${cinema.seat_preference ? `\nKursi: ${cinema.seat_preference}` : ""}${order.customer_note ? `\nCatatan: ${order.customer_note}` : ""}\n\nMohon cek ketersediaan kursi & konfirmasi total harga. Terima kasih!`;
+      showToast(`Permintaan ${order.order_number} berhasil dibuat!`);
+      this.openOrderSuccess(order, waText);
+    },
+    setHeroSlide(idx) {
+      state.heroSlide = idx;
+      renderApp();
+    },
+    setTrackTab(tab) {
+      state.trackTab = tab;
+      renderApp();
+    },
+    openGuideModal() {
+      const m = $("guideModal");
+      if (m) m.classList.remove("hidden");
+    },
+    closeGuideModal() {
+      const m = $("guideModal");
+      if (m) m.classList.add("hidden");
+    },
+    openOrderTrack(code) {
+      state.trackQuery = code;
+      state.trackTab = "active";
+      state.view = "track";
+      renderApp();
+    },
+    trackOrder(e) {
+      e.preventDefault();
+      state.trackQuery = ($("trackOrderInput")?.value || "").trim();
+      renderApp();
+    },
+    switchAuthForm(tab) {
+      $("loginForm").classList.toggle("hidden", tab !== "login");
+      $("registerForm").classList.toggle("hidden", tab !== "register");
+      $("authTabLogin").className = `py-2 rounded-lg text-xs font-bold ${tab === "login" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600"}`;
+      $("authTabRegister").className = `py-2 rounded-lg text-xs font-bold ${tab === "register" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600"}`;
+    },
+    handleRegister(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = String(fd.get("email") || "").trim().toLowerCase();
+      const name = String(fd.get("name") || "").trim();
+      const whatsapp = String(fd.get("whatsapp") || "").trim();
+      const users = readJson(STORAGE_KEYS.USERS, []);
+      if (users.some((u) => u.email === email)) return showToast("Email sudah terdaftar di preview ini", "error");
+      // Jangan pernah menyimpan password plaintext di localStorage!
+      const user = { id: "u-" + Date.now(), name, email, whatsapp, role: "customer", created_at: new Date().toISOString() };
+      users.push(user);
+      writeJson(STORAGE_KEYS.USERS, users);
+      state.currentUser = user;
+      writeJson(STORAGE_KEYS.SESSION, user);
+      showToast("Akun preview berhasil dibuat");
+      renderApp();
+    },
+    handleLogin(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = String(fd.get("email") || "").trim().toLowerCase();
+      const users = readJson(STORAGE_KEYS.USERS, []);
+      const found = users.find((u) => u.email === email);
+      if (!found) return showToast("Akun belum terdaftar. Silakan tab Daftar.", "error");
+      state.currentUser = found;
+      writeJson(STORAGE_KEYS.SESSION, found);
+      showToast(`Selamat datang kembali, ${found.name}`);
+      renderApp();
+    },
+    logout() {
+      state.currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      showToast("Berhasil keluar");
+      if (document.getElementById("adminGate")) {
+        document.getElementById("adminGate").classList.remove("hidden");
+        document.getElementById("appMain").classList.add("hidden");
+        document.getElementById("adminLogoutBtn").classList.add("hidden");
+        return;
+      }
+      renderApp();
+    },
+    openAdminConsolePreview() {
+      if (!document.getElementById("adminGate")) return;
+      state.currentUser = {
+        id: "preview-owner",
+        name: "Owner MTStore",
+        email: "owner@tokomt.my.id",
+        whatsapp: WA_NUMBER,
+        role: "admin",
+      };
+      writeJson(STORAGE_KEYS.SESSION, state.currentUser);
+      document.getElementById("adminGate").classList.add("hidden");
+      document.getElementById("appMain").classList.remove("hidden");
+      document.getElementById("adminLogoutBtn").classList.remove("hidden");
+      state.view = "admin";
+      renderApp();
+    },
+    // Admin helpers
+    setAdminTab(tab) {
+      state.adminTab = tab;
+      renderApp();
+    },
+    setProductFilter(f) {
+      state.productManagerFilter = f;
+      renderApp();
+    },
+    adminUpdateOrder(e, orderNumber) {
+      e.preventDefault();
+      const o = state.orders.find((x) => x.order_number === orderNumber);
+      if (!o) return;
+      const fd = new FormData(e.target);
+      const newStatus = String(fd.get("order_status") || o.order_status);
+      const newTotal = Number(fd.get("total_amount") || 0);
+      const note = String(fd.get("admin_note") || "").trim();
+      o.order_status = newStatus;
+      o.total_amount = newTotal;
+      o.admin_note = note;
+      if (newStatus === "paid_verified" || newStatus === "completed") o.payment_status = "verified";
+      if (o.cinema && fd.has("ticket_delivery_info")) {
+        o.cinema.ticket_delivery_info = String(fd.get("ticket_delivery_info") || "").trim();
+        o.cinema.availability_confirmed = ["price_confirmed", "paid_verified", "processing", "completed"].includes(newStatus);
+      }
+      o.history.push({ to_status: newStatus, note: note || "Diperbarui admin", created_at: new Date().toISOString() });
+      writeJson(STORAGE_KEYS.ORDERS, state.orders);
+      showToast(`Pesanan ${orderNumber} diperbarui`);
+      renderApp();
+    },
+    adminAddProduct(e, type) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (type === "voucher") {
+        const item = {
+          id: "voucher-" + Date.now(),
+          category: "voucher",
+          brand: String(fd.get("brand") || "").trim(),
+          name: String(fd.get("name") || "").trim(),
+          description: String(fd.get("description") || "").trim(),
+          price: Number(fd.get("price") || 0),
+          stock_qty: Number(fd.get("stock_qty") || 0),
+          stock: Number(fd.get("stock_qty") || 0) > 0 ? "Ready Stock" : "Habis",
+        };
+        state.voucherItems.unshift(item);
+        writeJson(STORAGE_KEYS.VOUCHERS, state.voucherItems);
+      } else {
+        const item = {
+          id: "custom-" + Date.now(),
+          category: String(fd.get("category") || "utility"),
+          brand: String(fd.get("brand") || "").trim(),
+          brandClass: "brand-general",
+          brandIcon: "fas fa-cube",
+          name: String(fd.get("name") || "").trim(),
+          duration: String(fd.get("duration") || "-").trim(),
+          price: Number(fd.get("price") || 0),
+          stock: "Ready Stock",
+          warranty: "Bergaransi",
+          desc: "",
+        };
+        state.digitalProducts.unshift(item);
+        writeJson(STORAGE_KEYS.DIGITAL_OVERRIDE, state.digitalProducts);
+      }
+      showToast("Produk berhasil ditambahkan");
+      renderApp();
+    },
+    adminDeleteProduct(type, id) {
+      if (type === "voucher") {
+        state.voucherItems = state.voucherItems.filter((x) => x.id !== id);
+        writeJson(STORAGE_KEYS.VOUCHERS, state.voucherItems);
+      } else {
+        state.digitalProducts = state.digitalProducts.filter((x) => x.id !== id);
+        writeJson(STORAGE_KEYS.DIGITAL_OVERRIDE, state.digitalProducts);
+      }
+      showToast("Produk dihapus");
+      renderApp();
+    },
+    adminAddCoffee(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const sizesRaw = String(fd.get("sizes") || "").trim();
+      const sizes = sizesRaw ? sizesRaw.split(",").map((s) => {
+        const [label, delta] = s.split(":");
+        return { label: (label || "").trim(), price_delta: Number(delta || 0) };
+      }).filter((x) => x.label) : [];
+      state.coffeeItems.unshift({
+        id: "coffee-" + Date.now(),
+        category: "coffee",
+        name: String(fd.get("name") || "").trim(),
+        price: Number(fd.get("price") || 0),
+        image_url: String(fd.get("image_url") || "").trim(),
+        description: String(fd.get("description") || "").trim(),
+        sizes,
+        stock: "Ready Stock",
+      });
+      writeJson(STORAGE_KEYS.COFFEE, state.coffeeItems);
+      showToast("Menu Jasdor Coffee ditambahkan");
+      renderApp();
+    },
+    adminDeleteCoffee(id) {
+      state.coffeeItems = state.coffeeItems.filter((x) => x.id !== id);
+      writeJson(STORAGE_KEYS.COFFEE, state.coffeeItems);
+      showToast("Menu Jasdor Coffee dihapus");
+      renderApp();
+    },
+    adminSaveSettings(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.settings.announcementText = String(fd.get("announcementText") || "").trim();
+      state.settings.heroTitle = String(fd.get("heroTitle") || "").trim();
+      state.settings.storeStatusMode = String(fd.get("storeStatusMode") || "auto");
+      writeJson(STORAGE_KEYS.SETTINGS, state.settings);
+      showToast("Pengaturan toko disimpan");
+      renderApp();
+    },
+    exportJson(which) {
+      const payload =
+        which === "coffee"
+          ? { updatedAt: Date.now(), storeName: "Jasdor Coffee", items: state.coffeeItems }
+          : { updatedAt: Date.now(), announcementText: state.settings.announcementText, storeStatusMode: state.settings.storeStatusMode, products: state.digitalProducts };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = which === "coffee" ? "coffee_menu.json" : "store_data.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    },
+  };
+
+
+  // Attach Final Release helpers onto window.MT
+  Object.assign(window.MT, {
+    openSnkModal() { $("snkModal")?.classList.remove("hidden"); },
+    closeSnkModal() { $("snkModal")?.classList.add("hidden"); },
+    closeOrderSuccess() { $("orderSuccessModal")?.classList.add("hidden"); },
+    copyText(txt, label) {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast(`${label || "Teks"} disalin`);
+    },
+    openOrderSuccess(order, waText) {
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
+      const isCinema = order.order_type === "cinema";
+      $("orderSuccessBody").innerHTML = `
+        <div class="text-center mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-3">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">${isCinema ? "Permintaan Tiket Terkirim!" : "Pesanan Berhasil Dibuat!"}</h3>
+          <p class="text-xs text-slate-500 mt-1">${isCinema ? "Admin akan mengecek kursi & mengonfirmasi harga sebelum kamu membayar." : "Lanjutkan konfirmasi ke WhatsApp admin untuk instruksi pembayaran manual."}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-sky-50 border border-blue-200 space-y-2 text-xs mb-4">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500">Order ID</span>
+            <button onclick="MT.copyText('${esc(order.order_number)}', 'Order ID')" class="font-extrabold text-slate-900 tabular-nums hover:text-blue-700">${esc(order.order_number)} <i class="fas fa-copy ml-1 text-sky-600"></i></button>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500">Total Bayar</span>
+            <button onclick="MT.copyText('${order.total_amount}', 'Nominal')" class="font-extrabold text-blue-700 tabular-nums">${isCinema && order.total_amount === 0 ? "Menunggu Konfirmasi" : formatRupiah(order.total_amount)} ${isCinema ? "" : '<i class="fas fa-copy ml-1 text-sky-600"></i>'}</button>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500">Pembayaran</span>
+            <span class="font-bold text-slate-800">${order.payment_method === "manual_transfer" ? "Transfer / E-Wallet Manual" : "QRIS Manual (WA)"}</span>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <a href="${waUrl}" target="_blank" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2 transition">
+            <i class="fab fa-whatsapp text-base"></i>Konfirmasi ke WhatsApp
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="MT.closeOrderSuccess();MT.openOrderTrack('${esc(order.order_number)}')" class="btn-ghost py-2.5 rounded-xl text-xs font-bold">Lacak Pesanan</button>
+            <button onclick="MT.closeOrderSuccess();MT.navigate('home')" class="btn-primary py-2.5 rounded-xl text-xs font-bold">Order Lagi</button>
+          </div>
+        </div>
+      `;
+      $("orderSuccessModal")?.classList.remove("hidden");
+    },
+    openCoffeeModal(id) {
+      const c = state.coffeeItems.find((x) => x.id === id);
+      if (!c) return;
+      const sizes = Array.isArray(c.sizes) && c.sizes.length ? c.sizes : [{ label: "Regular", price_delta: 0 }];
+      const toppings = Array.isArray(c.toppings) ? c.toppings : [];
+      state.activeCoffeeDraft = { item: c, size: sizes[0], toppings: [], qty: 1, note: "" };
+      $("coffeeModalBody").innerHTML = `
+        <h3 class="text-lg font-extrabold text-slate-900 mb-0.5">${esc(c.name)}</h3>
+        <p class="text-xs text-slate-500 mb-4">${esc(c.description || "Jasdor Coffee")}</p>
+        <form onsubmit="MT.confirmCoffeeToCart(event)" class="space-y-4">
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-2">Ukuran</div>
+            <div class="grid grid-cols-2 gap-2">
+              ${sizes.map((s, idx) => `
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-blue-200 bg-sky-50/40 text-xs cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="radio" name="size_idx" value="${idx}" ${idx === 0 ? "checked" : ""}><strong>${esc(s.label)}</strong></span>
+                  <span class="text-blue-700 font-bold">${s.price_delta > 0 ? "+" + formatRupiah(s.price_delta) : "Dasar"}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+          ${toppings.length ? `
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-2">Topping (Opsional)</div>
+            <div class="space-y-1.5">
+              ${toppings.map((t, idx) => `
+                <label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-blue-100 text-xs cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" name="topping_idx" value="${idx}">${esc(t.label)}</span>
+                  <span class="text-blue-700 font-bold">+${formatRupiah(t.price_delta || 0)}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>` : ""}
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Catatan (Es / Gula / Permintaan)</label>
+            <input name="note" placeholder="Contoh: Less ice, less sugar" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-blue-100">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-600">Qty:</span>
+              <input name="qty" type="number" min="1" max="50" value="1" class="w-16 px-2.5 py-1.5 rounded-xl border border-blue-200 text-xs font-bold text-center">
+            </div>
+            <button type="submit" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-extrabold">Tambah ke Keranjang</button>
+          </div>
+        </form>
+      `;
+      $("coffeeModal")?.classList.remove("hidden");
+    },
+    closeCoffeeModal() { $("coffeeModal")?.classList.add("hidden"); },
+    confirmCoffeeToCart(e) {
+      e.preventDefault();
+      const draft = state.activeCoffeeDraft;
+      if (!draft) return;
+      const c = draft.item;
+      const fd = new FormData(e.target);
+      const sizes = Array.isArray(c.sizes) && c.sizes.length ? c.sizes : [{ label: "Regular", price_delta: 0 }];
+      const chosenSize = sizes[Number(fd.get("size_idx") || 0)] || sizes[0];
+      const toppingIdxs = fd.getAll("topping_idx").map(Number);
+      const chosenToppings = (Array.isArray(c.toppings) ? c.toppings : []).filter((_, idx) => toppingIdxs.includes(idx));
+      const note = String(fd.get("note") || "").trim();
+      const qty = Math.max(1, Number(fd.get("qty") || 1));
+      const delta = Number(chosenSize.price_delta || 0) + chosenToppings.reduce((s, t) => s + Number(t.price_delta || 0), 0);
+      const labelDesc = chosenSize.label + (chosenToppings.length ? " + " + chosenToppings.map((t) => t.label).join(", ") : "");
+      const cartKey = `coffee:${c.id}:${labelDesc}:${note}`;
+      const existing = state.cart.find((x) => x.cartKey === cartKey);
+      if (existing) existing.qty += qty;
+      else state.cart.push({ cartKey, id: c.id, type: "coffee", brand: "Jasdor Coffee", name: c.name, duration: labelDesc, note, unitPrice: c.price + delta, qty });
+      writeJson(STORAGE_KEYS.CART, state.cart);
+      updateHeaderAndNav();
+      this.closeCoffeeModal();
+      showToast(`${c.name} (${qty}x) masuk keranjang`);
+    },
+    setAdminOrderSearch(val) { state.adminOrderSearch = val; renderApp(); },
+    setAdminOrderStatusFilter(val) { state.adminOrderStatusFilter = val; renderApp(); },
+    setAdminProductSearch(val) { state.adminProductSearch = val; renderApp(); },
+    adminInlineEditProduct(type, id, field, value) {
+      const list = type === "voucher" ? state.voucherItems : state.digitalProducts;
+      const item = list.find((p) => p.id === id);
+      if (!item) return;
+      item[field] = field === "price" ? Math.max(0, Number(value || 0)) : value;
+      writeJson(type === "voucher" ? STORAGE_KEYS.VOUCHERS : STORAGE_KEYS.DIGITAL_OVERRIDE, list);
+      showToast(`${item.brand ? item.brand + " " : ""}${item.name} diperbarui`);
+    },
+    adminReplyWA(orderNumber) {
+      const o = state.orders.find((x) => x.order_number === orderNumber);
+      if (!o) return;
+      const wa = String(o.customer_whatsapp || "").replace(/\D/g, "");
+      const normWa = wa.startsWith("0") ? "62" + wa.slice(1) : wa;
+      const st = getStatusMeta(o.order_status).label;
+      let msg = `Halo ${o.customer_name}, update pesanan *${o.order_number}* dari MTStore:\n• Status: *${st}*`;
+      if (o.total_amount > 0) msg += `\n• Total: *${formatRupiah(o.total_amount)}*`;
+      if (o.admin_note) msg += `\n• Catatan: ${o.admin_note}`;
+      if (o.cinema?.ticket_delivery_info) msg += `\n• Info Tiket/QR: ${o.cinema.ticket_delivery_info}`;
+      msg += `\n\nTerima kasih sudah memesan di MTStore!`;
+      window.open(`https://wa.me/${normWa}?text=${encodeURIComponent(msg)}`, "_blank");
+    },
+  });
+
+  // Boot
+  document.addEventListener("DOMContentLoaded", async () => {
+    await loadInitialData();
+    renderApp();
+  });
+})();
+
+</script>
+  <script>
+    const sbCfg = window.MTSTORE_CONFIG || {};
+    const sbClient = (window.supabase && sbCfg.SUPABASE_URL && sbCfg.SUPABASE_ANON_KEY)
+      ? window.supabase.createClient(sbCfg.SUPABASE_URL, sbCfg.SUPABASE_ANON_KEY)
+      : null;
+
+    function showAdminErr(msg) {
+      const box = document.getElementById("adminLoginError");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function unlockAdminUI(profile) {
+      localStorage.setItem("mtstore_v2_session", JSON.stringify({
+        id: profile.id,
+        name: profile.full_name || "Admin MTStore",
+        email: profile.email,
+        whatsapp: profile.whatsapp || sbCfg.WA_ADMIN_NUMBER || "",
+        role: "admin",
+      }));
+      document.getElementById("adminGate").classList.add("hidden");
+      document.getElementById("appMain").classList.remove("hidden");
+      document.getElementById("adminLogoutBtn").classList.remove("hidden");
+      if (window.MT && window.MT.openAdminConsolePreview) {
+        window.MT.openAdminConsolePreview();
+      }
+    }
+
+    async function verifyRoleAndUnlock(user) {
+      const { data: profile, error } = await sbClient
+        .from("profiles")
+        .select("id, email, full_name, whatsapp, role")
+        .eq("id", user.id)
+        .single();
+
+      if (error || !profile || profile.role !== "admin") {
+        await sbClient.auth.signOut();
+        showAdminErr("Akses ditolak. Akun ini belum diset sebagai admin di Supabase (tabel profiles.role = 'admin').");
+        return false;
+      }
+      unlockAdminUI(profile);
+      return true;
+    }
+
+    async function loginAdminSupabase(e) {
+      e.preventDefault();
+      document.getElementById("adminLoginError").classList.add("hidden");
+      if (!sbClient) {
+        showAdminErr("Library Supabase belum termuat. Periksa koneksi internet.");
+        return false;
+      }
+      const btn = document.getElementById("adminSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Memverifikasi...";
+
+      try {
+        const fd = new FormData(e.target);
+        const email = String(fd.get("email") || "").trim();
+        const password = String(fd.get("password") || "");
+        const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error || !data.user) {
+          showAdminErr(error ? error.message : "Email atau password salah.");
+        } else {
+          await verifyRoleAndUnlock(data.user);
+        }
+      } catch (err) {
+        showAdminErr("Gagal terhubung ke Supabase.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-right-to-bracket mr-1.5"></i>Masuk Admin Console';
+      }
+      return false;
+    }
+
+    async function signOutAdmin() {
+      if (sbClient) await sbClient.auth.signOut();
+      if (window.MT && window.MT.logout) window.MT.logout();
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      if (!sbClient) return;
+      const { data } = await sbClient.auth.getSession();
+      if (data && data.session && data.session.user) {
+        await verifyRoleAndUnlock(data.session.user);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+/* ==========================================================================
+   MTStore v2 — Ultra-Premium Sky & Cloud Glassmorphism Design System
+   Palet: Biru Safir, Sky Frost & Putih Porselen
+   ========================================================================== */
+
+:root {
+  --sapphire-900: #06214f;
+  --sapphire-800: #0a3378;
+  --sapphire-700: #0047bb;
+  --sky-600: #0b6be0;
+  --sky-500: #1e88ff;
+  --sky-300: #8ec5ff;
+  --sky-100: #e8f3ff;
+  --sky-50: #f5faff;
+  --text-main: #0b1930;
+  --text-muted: #4b5d78;
+  --text-soft: #6c7f99;
+  --glass-bg: rgba(255, 255, 255, 0.80);
+  --glass-border: rgba(190, 220, 255, 0.82);
+  --shadow-ambient: 0 22px 54px -26px rgba(10, 62, 148, 0.24);
+  --shadow-card: 0 10px 30px -14px rgba(10, 48, 110, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-card-hover: 0 22px 44px -18px rgba(11, 107, 224, 0.28), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-btn: 0 12px 26px -10px rgba(0, 71, 187, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(ellipse 85% 48% at 10% -8%, rgba(162, 212, 255, 0.72), transparent 60%),
+    radial-gradient(ellipse 75% 45% at 92% 2%, rgba(198, 229, 255, 0.78), transparent 56%),
+    radial-gradient(ellipse 60% 40% at 50% 45%, rgba(235, 245, 255, 0.6), transparent 70%),
+    linear-gradient(180deg, #ebf4ff 0%, #f7fbff 42%, #ffffff 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle architectural sky-dot texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(14, 116, 232, 0.065) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Premium Glassmorphism */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(186, 218, 255, 0.8);
+  box-shadow: 0 10px 34px -20px rgba(0, 62, 156, 0.25);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(246, 251, 255, 0.82) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-ambient), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.soft-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 252, 255, 0.94) 100%);
+  border: 1px solid rgba(206, 227, 255, 0.92);
+  border-radius: 1.35rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.soft-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 65%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.soft-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(132, 188, 255, 0.95);
+}
+
+.soft-card:hover::after {
+  transform: translateX(110%);
+}
+
+/* Luxury Sky Hero Banner */
+.hero-cloud {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(168, 224, 255, 0.52), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(100, 181, 255, 0.35), transparent 45%),
+    linear-gradient(132deg, #062b6e 0%, #004cc7 42%, #1884f7 82%, #67c1ff 100%);
+  box-shadow: 0 28px 60px -24px rgba(0, 62, 168, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-cloud::before,
+.hero-cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.hero-cloud::before {
+  width: 420px;
+  height: 420px;
+  top: -190px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 70%);
+  filter: blur(8px);
+  animation: cloudFloat 11s ease-in-out infinite;
+}
+
+.hero-cloud::after {
+  width: 280px;
+  height: 280px;
+  bottom: -135px;
+  left: -55px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02) 70%);
+  filter: blur(8px);
+  animation: cloudFloat 14s ease-in-out infinite reverse;
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-12px) translateX(10px); }
+}
+
+.cloud-svg-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+/* Luxury Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #0047bb 0%, #0e74e8 55%, #2a95ff 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1.5px);
+  box-shadow: 0 16px 30px -12px rgba(0, 71, 187, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.btn-primary:active {
+  transform: scale(0.975);
+}
+
+.btn-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 248, 255, 0.92) 100%);
+  color: #16335e;
+  border: 1px solid rgba(196, 220, 255, 0.95);
+  box-shadow: 0 4px 14px -8px rgba(0, 62, 156, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: #edf5ff;
+  border-color: #84baff;
+  color: #0047bb;
+  transform: translateY(-1px);
+}
+
+/* Tab & Category pills */
+.pill-tab {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(202, 224, 255, 0.95);
+  color: #334866;
+  box-shadow: 0 4px 12px -8px rgba(10, 62, 148, 0.12);
+  transition: all 0.2s ease;
+}
+
+.pill-tab:hover {
+  border-color: #7eb7ff;
+  color: #0047bb;
+  background: #eff6ff;
+}
+
+.pill-tab.active {
+  background: linear-gradient(135deg, #0047bb 0%, #1580f5 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(0, 71, 187, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Luxury Announcement Strip */
+.announce-strip {
+  background: linear-gradient(90deg, #06214f 0%, #0047bb 35%, #0e74e8 50%, #0047bb 65%, #06214f 100%);
+  color: #f8fbff;
+  letter-spacing: 0.015em;
+}
+
+/* Admin Premium Console Styles */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .admin-shell {
+    grid-template-columns: 252px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 249, 255, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(190, 220, 255, 0.9);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-ambient), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3a4f6d;
+  transition: all 0.18s ease;
+}
+
+.admin-nav-btn:hover {
+  background: #edf5ff;
+  color: #0047bb;
+}
+
+.admin-nav-btn.active {
+  background: linear-gradient(135deg, #0047bb 0%, #1580f5 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 20px -10px rgba(0, 71, 187, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ffffff 0%, #f3f9ff 100%);
+  border: 1px solid rgba(196, 222, 255, 0.95);
+  border-radius: 1.35rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(30, 136, 255, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Scrollbar clean */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth reveal */
+.fade-in {
+  animation: fadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.drawer-in {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Mobile bottom nav */
+.bottom-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-top: 1px solid rgba(191, 219, 254, 0.85);
+  box-shadow: 0 -10px 30px -16px rgba(0, 62, 156, 0.2);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 5.5rem;
+  }
+}
