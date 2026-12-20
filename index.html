@@ -2499,6 +2499,9 @@
         ${(() => {
           let lastId = "";
           try { lastId = localStorage.getItem("mtstore_last_order_id_v1") || ""; } catch {}
+          if (!lastId && state.orders && state.orders.length > 0) {
+            lastId = state.orders[0].order_number || "";
+          }
           if (!lastId) return "";
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px;padding:8px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12px;">
             <span style="color:var(--ink-2);">Order terakhir: <b style="color:var(--accent);">${esc(lastId)}</b></span>
@@ -2837,17 +2840,32 @@
     async function syncOrder(orderObj) {
       const sb = getSb();
       if (!sb) return;
+      const payCode = String(orderObj.payment || "").toLowerCase().includes("transfer") ? "manual_transfer" : "qris_wa";
+      const mappedItems = Array.isArray(orderObj.items) ? orderObj.items.map(i => ({
+        id: i.id ? String(i.id) : "",
+        name: i.title || i.name || "Item",
+        brand: i.brand || "",
+        duration: i.duration || "-",
+        note: i.detail || i.note || "",
+        unitPrice: Number(i.price || 0),
+        qty: Number(i.qty || 1),
+      })) : [];
       try {
-        await sb.rpc("create_order_public", {
+        const { error } = await sb.rpc("create_order_public", {
           p_order_number: orderObj.order_number,
+          p_order_type: orderObj.order_type || "catalog",
           p_customer_name: orderObj.buyer_name || "",
-          p_whatsapp: orderObj.whatsapp || "",
-          p_payment_method: orderObj.payment || "QRIS Manual via WhatsApp",
-          p_notes: orderObj.summary || "",
+          p_customer_whatsapp: orderObj.whatsapp || "",
+          p_customer_note: orderObj.summary || "",
+          p_payment_method: payCode,
           p_total_amount: Number(orderObj.total || 0),
-          p_items: orderObj.items || [],
+          p_items: mappedItems,
+          p_cinema: orderObj.cinema_payload || null,
         });
-      } catch {}
+        if (error) { console.warn("syncOrder error:", error.message); toast("Sync admin: " + error.message); }
+      } catch (err) {
+        console.warn("syncOrder exception:", err);
+      }
     }
 
     window.MT = {
@@ -3237,15 +3255,27 @@
         const orderNo = "BIO-" + Date.now().toString().slice(-6);
         const orderObj = {
           order_number: orderNo,
+          order_type: "cinema",
           buyer_name: name,
           whatsapp: wa,
-          summary: `Bioskop: ${movie} · ${cinema} · ${showtime}`,
+          summary: `Bioskop: ${movie} · ${cinema} · ${showtime} · ${seats}`,
           status: "awaiting_admin_verification",
           total: 0,
           created_at: new Date().toISOString(),
+          cinema_payload: {
+            city: cinema,
+            cinema_location: cinema,
+            movie_title: movie,
+            show_date: null,
+            show_time: showtime,
+            ticket_qty: 1,
+            seat_preference: seats,
+            note: note
+          }
         };
         state.orders.unshift(orderObj);
         writeJSON(KEY_ORDERS, state.orders);
+        syncOrder(orderObj);
         const msg = [
           `Halo Admin MTStore, saya mau cek tiket bioskop:`,
           `Order ID: ${orderNo}`,
@@ -3281,7 +3311,24 @@
         if (sb && res.length === 0) {
           try {
             const { data } = await sb.rpc("track_order_public", { p_order_number: raw.toUpperCase() });
-            if (Array.isArray(data) && data.length) res = data;
+            if (Array.isArray(data) && data.length) {
+              res = data.map(o => ({
+                ...o,
+                status: o.order_status || o.status || "pending_payment",
+                total: (o.total_amount !== undefined && o.total_amount !== null) ? Number(o.total_amount) : Number(o.total || 0),
+                summary: o.summary || o.admin_note || (o.order_type === "cinema" ? "Pesanan Tiket Bioskop" : "Pesanan MTStore"),
+              }));
+            } else if (isLoggedIn) {
+              const { data: wData } = await sb.rpc("track_orders_by_whatsapp", { p_whatsapp: raw });
+              if (Array.isArray(wData) && wData.length) {
+                res = wData.map(o => ({
+                  ...o,
+                  status: o.order_status || o.status || "pending_payment",
+                  total: (o.total_amount !== undefined && o.total_amount !== null) ? Number(o.total_amount) : Number(o.total || 0),
+                  summary: o.summary || o.admin_note || (o.order_type === "cinema" ? "Pesanan Tiket Bioskop" : "Pesanan MTStore"),
+                }));
+              }
+            }
           } catch {}
         }
         state.trackResults = res;
