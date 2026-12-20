@@ -382,6 +382,31 @@ body::before {
   .btn-ghost { background: #F5F7FB !important; border: 1px solid #DCE3F0 !important; color: #0B162C !important; box-shadow: none !important; }
   .hero-cloud { background: linear-gradient(145deg, #002566 0%, #003DA5 100%) !important; box-shadow: none !important; }
 
+
+  /* Cute Synced MTStore Cobalt Admin Polish */
+  body { background: #F2F6FF !important; color: #0F2147 !important; }
+  .glass-card { background: #FFFFFF !important; border: 1px solid #D5E2FA !important; border-radius: 22px !important; box-shadow: 0 8px 22px rgba(0, 61, 165, 0.06) !important; }
+  .pipeline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  @media (min-width: 640px) { .pipeline-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pipe-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 10px 12px; border-radius: 16px; background: #FFFFFF;
+    border: 1px solid #D5E2FA; font-size: 11.5px; font-weight: 700; color: #0F2147;
+    cursor: pointer; transition: all 0.15s ease; text-align: left;
+  }
+  .pipe-pill.active { background: #003DA5; border-color: #003DA5; color: #FFFFFF; }
+  .pipe-count {
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+    background: #E8F0FF; color: #003DA5; font-size: 11px; font-weight: 800;
+    display: inline-grid; place-items: center; font-variant-numeric: tabular-nums;
+  }
+  .pipe-pill.active .pipe-count { background: rgba(255,255,255,0.22); color: #FFFFFF; }
+  .admin-sync-err {
+    background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
+    border-radius: 16px; padding: 10px 14px; font-size: 12px; font-weight: 600;
+    margin-bottom: 12px;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -725,14 +750,25 @@ window.__MTSTORE_DEFAULT_COFFEE__ = [];
   async function loadAdminOrdersFromSupabase() {
     const sb = getSupabase();
     if (!sb || !isAdminUser()) return;
+    state.adminLoadError = "";
     try {
-      const { data, error } = await sb
+      let res = await sb
         .from("orders")
         .select("*, order_items(*), cinema_orders(*)")
         .order("created_at", { ascending: false })
         .limit(100);
+      if (res.error) {
+        res = await sb
+          .from("orders")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(100);
+      }
+      const { data, error } = res;
       if (error) {
+        state.adminLoadError = error.message || "Gagal memuat pesanan dari Supabase";
         console.warn("Supabase load orders:", error.message);
+        render();
         return;
       }
       if (Array.isArray(data)) {
@@ -2038,8 +2074,8 @@ window.__MTSTORE_DEFAULT_COFFEE__ = [];
                 <i class="fas fa-shield-halved"></i>
                 ${isBackendConnected() ? "Supabase Auth & RLS Aktif" : "Mode Preview Lokal • Payment Manual Penuh"}
               </span>
-              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Executive Admin Console</h1>
-              <p class="text-xs sm:text-sm text-sky-50/90 mt-1">Pusat kendali pesanan, tiket bioskop manual, katalog digital, Jasdor Coffee &amp; voucher.</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kelola MTStore</h1>
+              <p class="text-xs sm:text-sm text-sky-50/90 mt-1">Cek pesanan masuk, ubah status &amp; garansi, serta atur katalog digital, Jasdor Coffee &amp; voucher.</p>
             </div>
             <div class="relative z-10 flex flex-wrap gap-2">
               <button onclick="MT.exportJson('digital')" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-3.5 py-2 rounded-xl text-xs font-bold backdrop-blur-md transition">
@@ -2176,17 +2212,38 @@ window.__MTSTORE_DEFAULT_COFFEE__ = [];
     const filterBar = `
       <div class="glass-card rounded-2xl p-3.5 flex flex-col sm:flex-row gap-2.5 mb-4">
         <input type="text" value="${esc(state.adminOrderSearch)}" oninput="MT.setAdminOrderSearch(this.value)" placeholder="Cari Order ID, nama, WA, atau judul film..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-blue-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-400">
-        <select onchange="MT.setAdminOrderStatusFilter(this.value)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold">
+        <select onchange="MT.async reloadAdminOrders() { await loadAdminOrdersFromSupabase(); render(); toast("Pesanan dimuat ulang"); },
+    toggleAdminStatusFilter(val) { state.adminOrderStatusFilter = state.adminOrderStatusFilter === val ? "all" : val; render(); },
+    setAdminOrderStatusFilter(this.value)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold">
           <option value="all" ${sf === "all" ? "selected" : ""}>Semua Status (${list.length})</option>
           ${Object.entries(ORDER_STATUS_META).map(([k, v]) => `<option value="${k}" ${sf === k ? "selected" : ""}>${esc(v.label)}</option>`).join("")}
         </select>
       </div>
     `;
 
+    const countBy = (st) => (state.orders || []).filter((o) => o.order_status === st).length;
+    const pipelineHtml = `
+      ${state.adminLoadError ? `<div class="admin-sync-err"><i class="fas fa-triangle-exclamation mr-1"></i> Error Supabase: ${esc(state.adminLoadError)}</div>` : ""}
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-bold text-slate-700">Status Pesanan &amp; Garansi</span>
+        <button type="button" onclick="MT.reloadAdminOrders()" class="px-3 py-1.5 rounded-full bg-white border border-blue-200 text-blue-700 text-xs font-bold hover:bg-blue-50">
+          <i class="fas fa-rotate mr-1"></i> Muat Ulang
+        </button>
+      </div>
+      <div class="pipeline-grid">
+        <button type="button" class="pipe-pill ${sf === 'pending_payment' ? 'active' : ''}" onclick="MT.toggleAdminStatusFilter('pending_payment')"><span>Konfirmasi</span><span class="pipe-count">${countBy('pending_payment')}</span></button>
+        <button type="button" class="pipe-pill ${sf === 'awaiting_admin_verification' ? 'active' : ''}" onclick="MT.toggleAdminStatusFilter('awaiting_admin_verification')"><span>Tinjau</span><span class="pipe-count">${countBy('awaiting_admin_verification')}</span></button>
+        <button type="button" class="pipe-pill ${sf === 'completed' ? 'active' : ''}" onclick="MT.toggleAdminStatusFilter('completed')"><span>Selesai</span><span class="pipe-count">${countBy('completed')}</span></button>
+        <button type="button" class="pipe-pill ${sf === 'warranty_requested' ? 'active' : ''}" onclick="MT.toggleAdminStatusFilter('warranty_requested')"><span>Minta Garansi</span><span class="pipe-count">${countBy('warranty_requested')}</span></button>
+        <button type="button" class="pipe-pill ${sf === 'warranty_processing' ? 'active' : ''}" onclick="MT.toggleAdminStatusFilter('warranty_processing')"><span>Garansi Proses</span><span class="pipe-count">${countBy('warranty_processing')}</span></button>
+        <button type="button" class="pipe-pill ${sf === 'warranty_completed' ? 'active' : ''}" onclick="MT.toggleAdminStatusFilter('warranty_completed')"><span>Garansi Selesai</span><span class="pipe-count">${countBy('warranty_completed')}</span></button>
+      </div>
+    `;
     if (!filtered.length) {
-      return `${filterBar}<div class="glass-card rounded-3xl p-8 text-center text-xs text-slate-500">${cinemaOnly ? "Belum ada permintaan tiket bioskop yang cocok." : "Belum ada pesanan yang cocok."}</div>`;
+      return `${pipelineHtml}${filterBar}<div class="glass-card rounded-3xl p-8 text-center text-xs text-slate-500">${cinemaOnly ? "Belum ada permintaan tiket bioskop yang cocok." : "Belum ada pesanan yang cocok."}<div class="mt-2 text-slate-400">Tap <b>Muat Ulang</b> di atas untuk tarik pesanan terbaru dari Supabase.</div></div>`;
     }
     return `
+      ${pipelineHtml}
       ${filterBar}
       <div class="space-y-4">
         ${filtered.slice().reverse().map((o) => {
