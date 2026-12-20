@@ -3188,14 +3188,43 @@
           toast(text);
         }
       },
-      trackById(orderId) {
+      async trackById(orderId) {
         closeSheet();
         state.view = "track";
-        state.trackResults = state.orders.filter(o => String(o.order_number || "").toLowerCase() === String(orderId || "").toLowerCase());
+        const q = String(orderId || "").trim();
+        let localMatch = state.orders.filter(o => String(o.order_number || "").toLowerCase() === q.toLowerCase());
+        state.trackResults = localMatch;
         render();
         const inp = document.getElementById("trackQuery");
-        if (inp) inp.value = orderId;
+        if (inp) inp.value = q;
         window.scrollTo({ top: 0, behavior: "smooth" });
+        const sb = getSb();
+        if (sb && q) {
+          try {
+            const { data } = await sb.rpc("track_order_public", { p_order_number: q.toUpperCase() });
+            if (Array.isArray(data) && data.length) {
+              const live = data.map(o => ({
+                ...o,
+                status: o.order_status || o.status || "pending_payment",
+                total: (o.total_amount !== undefined && o.total_amount !== null) ? Number(o.total_amount) : Number(o.total || 0),
+                summary: (localMatch[0] && localMatch[0].summary) || o.summary || o.admin_note || (o.order_type === "cinema" ? "Pesanan Tiket Bioskop" : "Pesanan MTStore"),
+                admin_note: o.admin_note || "",
+              }));
+              // Sync fresh status back into local state.orders
+              live.forEach(lo => {
+                const idx = state.orders.findIndex(x => String(x.order_number || "").toUpperCase() === String(lo.order_number || "").toUpperCase());
+                if (idx >= 0) {
+                  state.orders[idx] = { ...state.orders[idx], status: lo.status, total: lo.total, admin_note: lo.admin_note };
+                }
+              });
+              writeJSON(KEY_ORDERS, state.orders);
+              state.trackResults = live;
+              render();
+              const inp2 = document.getElementById("trackQuery");
+              if (inp2) inp2.value = q;
+            }
+          } catch {}
+        }
       },
             quickOrderDigital(id) {
         const p = state.digitalProducts.find(x => x.id === id);
@@ -3349,16 +3378,26 @@
           ? state.orders.filter(o => `${o.order_number} ${o.whatsapp}`.toLowerCase().includes(q))
           : state.orders.filter(o => String(o.order_number || "").toLowerCase() === q);
         const sb = getSb();
-        if (sb && res.length === 0) {
+        if (sb) {
           try {
             const { data } = await sb.rpc("track_order_public", { p_order_number: raw.toUpperCase() });
             if (Array.isArray(data) && data.length) {
-              res = data.map(o => ({
-                ...o,
-                status: o.order_status || o.status || "pending_payment",
-                total: (o.total_amount !== undefined && o.total_amount !== null) ? Number(o.total_amount) : Number(o.total || 0),
-                summary: o.summary || o.admin_note || (o.order_type === "cinema" ? "Pesanan Tiket Bioskop" : "Pesanan MTStore"),
-              }));
+              res = data.map(o => {
+                const localObj = state.orders.find(x => String(x.order_number || "").toUpperCase() === String(o.order_number || "").toUpperCase());
+                const merged = {
+                  ...(localObj || {}),
+                  ...o,
+                  status: o.order_status || o.status || "pending_payment",
+                  total: (o.total_amount !== undefined && o.total_amount !== null) ? Number(o.total_amount) : Number(o.total || 0),
+                  summary: (localObj && localObj.summary) || o.summary || o.admin_note || (o.order_type === "cinema" ? "Pesanan Tiket Bioskop" : "Pesanan MTStore"),
+                };
+                if (localObj) {
+                  const idx = state.orders.indexOf(localObj);
+                  if (idx >= 0) state.orders[idx] = merged;
+                }
+                return merged;
+              });
+              writeJSON(KEY_ORDERS, state.orders);
             } else if (isLoggedIn) {
               const { data: wData } = await sb.rpc("track_orders_by_whatsapp", { p_whatsapp: raw });
               if (Array.isArray(wData) && wData.length) {
