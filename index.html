@@ -2615,9 +2615,9 @@
         </div>
         <div style="display:grid;gap:8px;">
           <button class="btn-primary" onclick="MT.addDigitalToCart('${esc(p.id)}')"><i class="fa-solid fa-bag-shopping"></i> Tambah ke Keranjang</button>
-          <a class="btn-wa" target="_blank" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo Admin MTStore, saya mau pesan:\nProduk: ${p.brand} - ${p.name}\nDurasi: ${p.duration}\nHarga: ${rp(p.price)}`)}">
+          <button type="button" class="btn-wa" onclick="MT.quickOrderDigital('${esc(p.id)}')">
             <i class="fa-brands fa-whatsapp"></i> Pesan Langsung via WA
-          </a>
+          </button>
         </div>
       `);
     }
@@ -3196,6 +3196,47 @@
         const inp = document.getElementById("trackQuery");
         if (inp) inp.value = orderId;
         window.scrollTo({ top: 0, behavior: "smooth" });
+      },
+            quickOrderDigital(id) {
+        const p = state.digitalProducts.find(x => x.id === id);
+        if (!p) return;
+        const orderNo = "MT-" + Date.now().toString().slice(-6);
+        const buyerName = (state.profile && state.profile.name) || "Tamu MTStore";
+        const buyerWa = (state.profile && state.profile.whatsapp) || "0800000000";
+        const price = Number(p.price || 0);
+        const orderObj = {
+          order_number: orderNo,
+          order_type: "catalog",
+          buyer_name: buyerName,
+          whatsapp: buyerWa,
+          payment: "QRIS Manual via WhatsApp",
+          summary: `1x ${p.brand} - ${p.name} (${p.duration})`,
+          total: price,
+          status: "pending_payment",
+          created_at: new Date().toISOString(),
+          items: [{
+            id: p.id,
+            title: `${p.brand} - ${p.name}`,
+            brand: p.brand || "",
+            duration: p.duration || "-",
+            detail: p.warranty || "",
+            price: price,
+            qty: 1,
+          }],
+        };
+        state.orders.unshift(orderObj);
+        writeJSON(KEY_ORDERS, state.orders);
+        syncOrder(orderObj);
+        const msg = [
+          `Halo Admin MTStore, saya mau pesan:`,
+          `Order ID: ${orderNo}`,
+          `Produk: ${p.brand} - ${p.name}`,
+          `Durasi: ${p.duration}`,
+          `Harga: ${rp(price)}`,
+          buyerName !== "Tamu MTStore" ? `Nama: ${buyerName}` : "",
+        ].filter(Boolean).join("\n");
+        this.showOrderSuccessSheet(orderObj, msg);
+        toast("Order ID dibuat: " + orderNo);
       },
       checkoutCart(e) {
         e.preventDefault();
