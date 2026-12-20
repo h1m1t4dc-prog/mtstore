@@ -2496,6 +2496,18 @@
           <input id="trackQuery" type="text" placeholder="${isLoggedIn ? 'Cek status pakai Order ID atau No. WA' : 'Masukkan Order ID (contoh: MT-...)'}">
           <button type="submit" class="link-action" style="color:var(--accent);font-weight:600;padding:0 4px;">Cek</button>
         </form>
+        ${(() => {
+          let lastId = "";
+          try { lastId = localStorage.getItem("mtstore_last_order_id_v1") || ""; } catch {}
+          if (!lastId) return "";
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px;padding:8px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12px;">
+            <span style="color:var(--ink-2);">Order terakhir: <b style="color:var(--accent);">${esc(lastId)}</b></span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-ghost-pill" onclick="MT.copyText('${esc(lastId)}','Order ID disalin!')">Salin</button>
+              <button type="button" class="btn-ghost-pill" onclick="MT.trackById('${esc(lastId)}')">Cek</button>
+            </div>
+          </div>`;
+        })()}
 
         <section class="flow-card" style="margin-top:0;margin-bottom:14px;">
           <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:2px;">Tahapan Pesanan &amp; Garansi</div>
@@ -3126,6 +3138,47 @@
         updateNavChrome();
         openCart();
       },
+            showOrderSuccessSheet(orderObj, waMsg) {
+        try { localStorage.setItem("mtstore_last_order_id_v1", orderObj.order_number); } catch {}
+        const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        openSheet(`
+          <div class="sheet-head">
+            <div>
+              <div class="eyebrow">Pesanan Dibuat</div>
+              <div class="sheet-title">Simpan Order ID Kamu</div>
+            </div>
+            <button class="sheet-close" onclick="MT.closeSheet()" aria-label="Tutup">&times;</button>
+          </div>
+          <div style="background:var(--accent-soft);border:1.5px dashed var(--accent);border-radius:20px;padding:16px;text-align:center;margin-bottom:14px;">
+            <div style="font-size:11.5px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Order ID Kamu</div>
+            <div style="font-size:26px;font-weight:800;letter-spacing:0.04em;color:var(--accent);font-variant-numeric:tabular-nums;" id="createdOrderId">${esc(orderObj.order_number)}</div>
+            <div style="font-size:11.5px;color:var(--ink-2);margin-top:6px;">Pakai kode ini di tab <b>Pesanan</b> untuk cek status kapan saja.</div>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <button type="button" class="btn-secondary" onclick="MT.copyText('${esc(orderObj.order_number)}','Order ID disalin!')"><i class="fa-regular fa-copy"></i> Salin Order ID</button>
+            <button type="button" class="btn-primary" onclick="MT.trackById('${esc(orderObj.order_number)}')"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</button>
+          </div>
+          <a class="btn-wa" style="width:100%;justify-content:center;" target="_blank" rel="noopener" href="${waUrl}">
+            <i class="fa-brands fa-whatsapp"></i> Kirim Pesanan ke WhatsApp
+          </a>
+        `);
+      },
+      copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(msg || "Disalin!")).catch(() => toast(text));
+        } else {
+          toast(text);
+        }
+      },
+      trackById(orderId) {
+        closeSheet();
+        state.view = "track";
+        state.trackResults = state.orders.filter(o => String(o.order_number || "").toLowerCase() === String(orderId || "").toLowerCase());
+        render();
+        const inp = document.getElementById("trackQuery");
+        if (inp) inp.value = orderId;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      },
       checkoutCart(e) {
         e.preventDefault();
         const fd = new FormData(e.target);
@@ -3164,10 +3217,10 @@
         ].join("\n");
         state.cart = [];
         writeJSON(KEY_CART, state.cart);
-        closeSheet();
         updateNavChrome();
-        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-        toast("Pesanan dibuat: " + orderNo);
+        render();
+        this.showOrderSuccessSheet(orderObj, msg);
+        toast("Order ID dibuat: " + orderNo);
       },
       submitBioskop(e) {
         e.preventDefault();
@@ -3204,7 +3257,7 @@
           `Catatan: ${note || "-"}`,
           `Mohon konfirmasi ketersediaan & harga finalnya ya.`,
         ].join("\n");
-        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+        this.showOrderSuccessSheet(orderObj, msg);
         toast("Permintaan bioskop dibuat: " + orderNo);
         e.target.reset();
       },
