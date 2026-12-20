@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <style>
 /* ==========================================================================
    MTStore v2 — Ultra-Premium Sky & Cloud Glassmorphism Design System
@@ -361,6 +361,27 @@ body::before {
   }
 }
 
+
+  /* Final MTStore Cobalt Admin Refinement */
+  body { background: #F5F7FB !important; color: #0B162C !important; font-family: 'Inter', -apple-system, sans-serif !important; }
+  .glass-nav, header { background: rgba(255,255,255,0.92) !important; border-bottom: 1px solid #DCE3F0 !important; box-shadow: none !important; }
+  .glass-card, .soft-card, .kpi-card, .admin-sidebar {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3F0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(11,22,44,0.04) !important;
+    backdrop-filter: none !important;
+  }
+  .btn-primary, .admin-nav-btn.active {
+    background: #003DA5 !important;
+    color: #FFFFFF !important;
+    border-color: #003DA5 !important;
+    box-shadow: none !important;
+  }
+  .btn-primary:hover, .admin-nav-btn.active:hover { background: #002F80 !important; }
+  .btn-ghost { background: #F5F7FB !important; border: 1px solid #DCE3F0 !important; color: #0B162C !important; box-shadow: none !important; }
+  .hero-cloud { background: linear-gradient(145deg, #002566 0%, #003DA5 100%) !important; box-shadow: none !important; }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -422,8 +443,7 @@ body::before {
   <main id="appMain" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
   <div id="toast" class="hidden"></div>
 
-  <script>window.__MTSTORE_BOOTSTRAP_DATA__ = {"updatedAt": 1797601918224, "logoUrl": "", "announcementText": "Official Digital Subscription Catalog", "storeStatusMode": "open", "products": [{"id": "custom-1793633001409-478", "category": "design", "brand": "Alight Motion", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Tahun", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633580329-396", "category": "design", "brand": "Alight Motion", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Tahun", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli"}, {"id": "custom-1793633701580-110", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 1500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invit"}, {"id": "custom-1793633753589-241", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Indplan", "duration": "1 Bulan", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633773762-495", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "famhead", "duration": "1 Bulan", "price": 5500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633825300-765", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633847273-335", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "3 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633858978-503", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633891625-393", "category": "utility", "brand": "CamScanner", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 14000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633914990-460", "category": "utility", "brand": "CamScanner", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634022720-395", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro member", "duration": "1 Bulan", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite email pembeli"}, {"id": "custom-1793634058139-807", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro member", "duration": "3 Bulan", "price": 1500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite akun pembeli"}, {"id": "custom-1793634088639-867", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "lifetime edu", "duration": "Lifetime", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite akun pembeli"}, {"id": "custom-1793634155112-93", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro famhead", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bisa invite member"}, {"id": "custom-1793634197883-687", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 17000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634209477-186", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 27000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634225094-892", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 3500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634234315-949", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634262393-232", "category": "ai-edu", "brand": "ChatGPT", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "go sharing", "duration": "1 Bulan", "price": 9500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634276239-938", "category": "ai-edu", "brand": "ChatGPT", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "plus sharing", "duration": "1 Bulan", "price": 25000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634313432-239", "category": "streaming", "brand": "Catchplay+", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634351698-116", "category": "design", "brand": "Dazzcam", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "Lifetime", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634367647-934", "category": "streaming", "brand": "Disney", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing 3u", "duration": "1 Bulan", "price": 22000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634379800-998", "category": "streaming", "brand": "Disney", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing 6u", "duration": "1 Bulan", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634488294-649", "category": "ai-edu", "brand": "Duolingo", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 2500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual (plan super)"}, {"id": "custom-1793634537834-181", "category": "ai-edu", "brand": "Duolingo", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invite email"}, {"id": "custom-1793634598302-678", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan pro via invite email"}, {"id": "custom-1793634616554-228", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan plus via invite email"}, {"id": "custom-1793634646088-393", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "18 bulan", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan pro via invite email"}, {"id": "custom-1793634692352-297", "category": "utility", "brand": "Getcontact", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "cek", "duration": "-", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "send nomor yang mau di cek ke admin"}, {"id": "custom-1793634716980-792", "category": "utility", "brand": "Getcontact", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "nomor pembeli"}, {"id": "custom-1793634771885-579", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "7 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634796984-515", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "14 hari", "price": 6000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634815491-56", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual renew 2x"}, {"id": "custom-1793634851134-757", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 2500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invite email"}, {"id": "custom-1793634897885-582", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bebas pilih plan (famhead/indplan)"}, {"id": "custom-1793634917587-723", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "jaspay-bawa gmail trial sendiri bebas pilih plan"}, {"id": "custom-1793634949503-657", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634960221-647", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "3 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634971839-280", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635018095-83", "category": "design", "brand": "Wink", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private andro", "duration": "7 Hari", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635036908-278", "category": "design", "brand": "Wink", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private ios", "duration": "7 Hari", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635062468-240", "category": "streaming", "brand": "WeTV", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635074332-478", "category": "streaming", "brand": "WeTV", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 25000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635105668-961", "category": "ai-edu", "brand": "Wattpad", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635119620-153", "category": "ai-edu", "brand": "Wattpad", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635148238-415", "category": "design", "brand": "VSCO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 12500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635187718-288", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "3 Bulan", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635202718-991", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Tahun", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635212098-172", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "Lifetime", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635244264-921", "category": "streaming", "brand": "Viki", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635307195-215", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing mobile", "duration": "1 Bulan", "price": 19500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635322725-524", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing alldev", "duration": "1 Bulan", "price": 22500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635342935-405", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private mobile", "duration": "1 Bulan", "price": 33000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635353938-594", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private alldev", "duration": "1 Bulan", "price": 39000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635461540-247", "category": "ai-edu", "brand": "Grammarly", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635469901-275", "category": "ai-edu", "brand": "Grammarly", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 23000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635506461-192", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Bulan", "price": 6500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635524020-513", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing ultimate", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635538923-319", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private std", "duration": "1 Bulan", "price": 23000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635559192-138", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private ultimate", "duration": "1 Bulan", "price": 42000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635587158-839", "category": "design", "brand": "Ibis Paint", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635622405-664", "category": "design", "brand": "Ibis Paint", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635663186-620", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635682423-410", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "3 Bulan", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635698458-306", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Tahun", "price": 19000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635728437-574", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing prem", "duration": "1 Bulan", "price": 6000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635772385-767", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private std", "duration": "1 Bulan", "price": 27500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635805705-885", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private prem", "duration": "1 Bulan", "price": 30500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636006175-994", "category": "design", "brand": "Lightroom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636051475-348", "category": "streaming", "brand": "Loklok", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing basic", "duration": "1 Bulan", "price": 16000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636065975-607", "category": "streaming", "brand": "Loklok", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing alldev", "duration": "1 Bulan", "price": 18500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636113390-888", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip", "duration": "7 Hari", "price": 3500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636136291-234", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip+", "duration": "7 Hari", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636160799-406", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip", "duration": "1 Bulan", "price": 16000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636184475-524", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private vip", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636195792-986", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private vip+", "duration": "7 Hari", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636274910-837", "category": "utility", "brand": "MS365", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite email"}, {"id": "custom-1793636292358-702", "category": "utility", "brand": "MS365", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "famhead", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636351848-664", "category": "streaming", "brand": "Sushiroll", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636391893-596", "category": "streaming", "brand": "Stremio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 15000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636429074-688", "category": "utility", "brand": "Strava", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636442941-328", "category": "utility", "brand": "Strava", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 6000, "stock": "Ready Stock", "warranty": "No Garansi", "desc": "akun penjual"}, {"id": "custom-1793636501400-659", "category": "music", "brand": "Spotify", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Indplan", "duration": "1 Bulan", "price": 16500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual/akun pembeli harga sama"}, {"id": "custom-1793636524115-76", "category": "music", "brand": "Spotify", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 18500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual/akun pembeli harga sama"}, {"id": "custom-1793636565399-68", "category": "ai-edu", "brand": "Scribd", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636573755-262", "category": "ai-edu", "brand": "Scribd", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636626230-406", "category": "design", "brand": "Remini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun andro", "price": 15000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636683826-508", "category": "design", "brand": "Remini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private web", "duration": "2 minggu", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636712493-881", "category": "ai-edu", "brand": "Quillbot", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636724965-970", "category": "ai-edu", "brand": "Quillbot", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 30000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636748226-424", "category": "streaming", "brand": "Prime", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636756162-121", "category": "streaming", "brand": "Prime", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636790448-616", "category": "design", "brand": "Polarr", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636839422-850", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing gold pro", "duration": "1 Bulan", "price": 10500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636855381-208", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "7 Hari", "price": 6500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636876473-4", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636914431-477", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Sharing 1P1U", "duration": "1 Bulan", "price": 27000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636928691-628", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Sharing 1P2U", "duration": "1 Bulan", "price": 22000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636948538-730", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Semi Private", "duration": "1 Bulan", "price": 32000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bisa log 2 device"}, {"id": "custom-1793636996029-127", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 145000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "Akun pembeli"}, {"id": "custom-1794641074378-0", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "1 Bulan", "price": 20000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641094917-331", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641104253-560", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "3 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641117870-374", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "1 Hari", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}], "snkList": []};</script>
-<script>
+  <script>
 /**
  * MTStore — Konfigurasi Publik Frontend (100% Payment Manual via WhatsApp)
  *
@@ -451,7 +471,10 @@ window.MTSTORE_CONFIG = {
 };
 
 </script>
-<script>
+  <script>
+window.__MTSTORE_BOOTSTRAP_DATA__ = {"updatedAt": 1797601918224, "logoUrl": "", "announcementText": "Official Digital Subscription Catalog", "storeStatusMode": "open", "products": [{"id": "custom-1793633001409-478", "category": "design", "brand": "Alight Motion", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Tahun", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633580329-396", "category": "design", "brand": "Alight Motion", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Tahun", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli"}, {"id": "custom-1793633701580-110", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 1500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invit"}, {"id": "custom-1793633753589-241", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Indplan", "duration": "1 Bulan", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633773762-495", "category": "music", "brand": "Appmus", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "famhead", "duration": "1 Bulan", "price": 5500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633825300-765", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633847273-335", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "3 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633858978-503", "category": "streaming", "brand": "Bstation", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633891625-393", "category": "utility", "brand": "CamScanner", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 14000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793633914990-460", "category": "utility", "brand": "CamScanner", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634022720-395", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro member", "duration": "1 Bulan", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite email pembeli"}, {"id": "custom-1793634058139-807", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro member", "duration": "3 Bulan", "price": 1500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite akun pembeli"}, {"id": "custom-1793634088639-867", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "lifetime edu", "duration": "Lifetime", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite akun pembeli"}, {"id": "custom-1793634155112-93", "category": "design", "brand": "Canva", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "pro famhead", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bisa invite member"}, {"id": "custom-1793634197883-687", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 17000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634209477-186", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 27000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634225094-892", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 3500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634234315-949", "category": "design", "brand": "CapCut", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634262393-232", "category": "ai-edu", "brand": "ChatGPT", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "go sharing", "duration": "1 Bulan", "price": 9500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634276239-938", "category": "ai-edu", "brand": "ChatGPT", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "plus sharing", "duration": "1 Bulan", "price": 25000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634313432-239", "category": "streaming", "brand": "Catchplay+", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634351698-116", "category": "design", "brand": "Dazzcam", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "Lifetime", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634367647-934", "category": "streaming", "brand": "Disney", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing 3u", "duration": "1 Bulan", "price": 22000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634379800-998", "category": "streaming", "brand": "Disney", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing 6u", "duration": "1 Bulan", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634488294-649", "category": "ai-edu", "brand": "Duolingo", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 2500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual (plan super)"}, {"id": "custom-1793634537834-181", "category": "ai-edu", "brand": "Duolingo", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invite email"}, {"id": "custom-1793634598302-678", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan pro via invite email"}, {"id": "custom-1793634616554-228", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan plus via invite email"}, {"id": "custom-1793634646088-393", "category": "ai-edu", "brand": "Gemini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "18 bulan", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "plan pro via invite email"}, {"id": "custom-1793634692352-297", "category": "utility", "brand": "Getcontact", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "cek", "duration": "-", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "send nomor yang mau di cek ke admin"}, {"id": "custom-1793634716980-792", "category": "utility", "brand": "Getcontact", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "nomor pembeli"}, {"id": "custom-1793634771885-579", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "7 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634796984-515", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "14 hari", "price": 6000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634815491-56", "category": "utility", "brand": "Zoom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual renew 2x"}, {"id": "custom-1793634851134-757", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 2500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun pembeli via invite email"}, {"id": "custom-1793634897885-582", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bebas pilih plan (famhead/indplan)"}, {"id": "custom-1793634917587-723", "category": "streaming", "brand": "YouTube", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "jaspay-bawa gmail trial sendiri bebas pilih plan"}, {"id": "custom-1793634949503-657", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634960221-647", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "3 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793634971839-280", "category": "streaming", "brand": "Youku", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635018095-83", "category": "design", "brand": "Wink", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private andro", "duration": "7 Hari", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635036908-278", "category": "design", "brand": "Wink", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private ios", "duration": "7 Hari", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635062468-240", "category": "streaming", "brand": "WeTV", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635074332-478", "category": "streaming", "brand": "WeTV", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 25000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635105668-961", "category": "ai-edu", "brand": "Wattpad", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635119620-153", "category": "ai-edu", "brand": "Wattpad", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635148238-415", "category": "design", "brand": "VSCO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 12500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635187718-288", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "3 Bulan", "price": 500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635202718-991", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Tahun", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635212098-172", "category": "streaming", "brand": "Viu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "Lifetime", "price": 2000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635244264-921", "category": "streaming", "brand": "Viki", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635307195-215", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing mobile", "duration": "1 Bulan", "price": 19500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635322725-524", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing alldev", "duration": "1 Bulan", "price": 22500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635342935-405", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private mobile", "duration": "1 Bulan", "price": 33000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635353938-594", "category": "streaming", "brand": "Vidio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private alldev", "duration": "1 Bulan", "price": 39000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635461540-247", "category": "ai-edu", "brand": "Grammarly", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635469901-275", "category": "ai-edu", "brand": "Grammarly", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 23000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635506461-192", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Bulan", "price": 6500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635524020-513", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing ultimate", "duration": "1 Bulan", "price": 10000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635538923-319", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private std", "duration": "1 Bulan", "price": 23000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635559192-138", "category": "streaming", "brand": "HBO", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private ultimate", "duration": "1 Bulan", "price": 42000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635587158-839", "category": "design", "brand": "Ibis Paint", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 5000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635622405-664", "category": "design", "brand": "Ibis Paint", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 13000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635663186-620", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635682423-410", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "3 Bulan", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635698458-306", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing std", "duration": "1 Tahun", "price": 19000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635728437-574", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing prem", "duration": "1 Bulan", "price": 6000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635772385-767", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private std", "duration": "1 Bulan", "price": 27500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793635805705-885", "category": "streaming", "brand": "iQIYI", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private prem", "duration": "1 Bulan", "price": 30500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636006175-994", "category": "design", "brand": "Lightroom", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636051475-348", "category": "streaming", "brand": "Loklok", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing basic", "duration": "1 Bulan", "price": 16000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636065975-607", "category": "streaming", "brand": "Loklok", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing alldev", "duration": "1 Bulan", "price": 18500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636113390-888", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip", "duration": "7 Hari", "price": 3500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636136291-234", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip+", "duration": "7 Hari", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636160799-406", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing vip", "duration": "1 Bulan", "price": 16000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636184475-524", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private vip", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636195792-986", "category": "design", "brand": "Meitu", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private vip+", "duration": "7 Hari", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636274910-837", "category": "utility", "brand": "MS365", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 4500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "via invite email"}, {"id": "custom-1793636292358-702", "category": "utility", "brand": "MS365", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "famhead", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636351848-664", "category": "streaming", "brand": "Sushiroll", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636391893-596", "category": "streaming", "brand": "Stremio", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 15000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636429074-688", "category": "utility", "brand": "Strava", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 12000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636442941-328", "category": "utility", "brand": "Strava", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 6000, "stock": "Ready Stock", "warranty": "No Garansi", "desc": "akun penjual"}, {"id": "custom-1793636501400-659", "category": "music", "brand": "Spotify", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Indplan", "duration": "1 Bulan", "price": 16500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual/akun pembeli harga sama"}, {"id": "custom-1793636524115-76", "category": "music", "brand": "Spotify", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Famplan", "duration": "1 Bulan", "price": 18500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual/akun pembeli harga sama"}, {"id": "custom-1793636565399-68", "category": "ai-edu", "brand": "Scribd", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636573755-262", "category": "ai-edu", "brand": "Scribd", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636626230-406", "category": "design", "brand": "Remini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun andro", "price": 15000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636683826-508", "category": "design", "brand": "Remini", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private web", "duration": "2 minggu", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636712493-881", "category": "ai-edu", "brand": "Quillbot", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636724965-970", "category": "ai-edu", "brand": "Quillbot", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 30000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636748226-424", "category": "streaming", "brand": "Prime", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "1 Bulan", "price": 8000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636756162-121", "category": "streaming", "brand": "Prime", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Bulan", "price": 4000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636790448-616", "category": "design", "brand": "Polarr", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "1 Tahun", "price": 9000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636839422-850", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing gold pro", "duration": "1 Bulan", "price": 10500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636855381-208", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "private", "duration": "7 Hari", "price": 6500, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636876473-4", "category": "design", "brand": "Picsart", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "sharing", "duration": "7 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636914431-477", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Sharing 1P1U", "duration": "1 Bulan", "price": 27000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636928691-628", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Sharing 1P2U", "duration": "1 Bulan", "price": 22000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual"}, {"id": "custom-1793636948538-730", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Semi Private", "duration": "1 Bulan", "price": 32000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "akun penjual bisa log 2 device"}, {"id": "custom-1793636996029-127", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "Private", "duration": "1 Bulan", "price": 145000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": "Akun pembeli"}, {"id": "custom-1794641074378-0", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "1 Bulan", "price": 20000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641094917-331", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "7 Hari", "price": 7000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641104253-560", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "3 Hari", "price": 3000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}, {"id": "custom-1794641117870-374", "category": "streaming", "brand": "Netflix", "brandClass": "brand-general", "brandIcon": "fas fa-cube", "name": "link", "duration": "1 Hari", "price": 1000, "stock": "Ready Stock", "warranty": "Bergaransi", "desc": ""}], "snkList": []};
+window.__MTSTORE_DEFAULT_COFFEE__ = [];
+
 /* ==========================================================================
    MTStore v2 — Modular Storefront & Admin Application
    ========================================================================== */
@@ -465,7 +488,7 @@ window.MTSTORE_CONFIG = {
   const STORAGE_KEYS = {
     CART: "mtstore_v2_cart",
     ORDERS: "mtstore_v2_orders",
-    COFFEE: "mtstore_v2_coffee",
+    COFFEE: "mtstore_coffee_menu_v3",
     VOUCHERS: "mtstore_v2_vouchers",
     DIGITAL_OVERRIDE: "mtstore_v2_digital_override",
     SETTINGS: "mtstore_v2_settings",
@@ -484,12 +507,15 @@ window.MTSTORE_CONFIG = {
   ];
 
   const ORDER_STATUS_META = {
-    awaiting_admin_verification: { label: "Menunggu Verifikasi Admin", cls: "bg-amber-50 text-amber-700 border border-amber-200", icon: "fa-clock" },
+    pending_payment: { label: "Konfirmasi Pesanan", cls: "bg-blue-50 text-blue-700 border border-blue-200", icon: "fa-check" },
+    awaiting_admin_verification: { label: "Tinjau Pesanan", cls: "bg-amber-50 text-amber-700 border border-amber-200", icon: "fa-magnifying-glass" },
     price_confirmed: { label: "Harga & Kursi Dikonfirmasi", cls: "bg-sky-50 text-sky-700 border border-sky-200", icon: "fa-circle-check" },
-    pending_payment: { label: "Menunggu Pembayaran", cls: "bg-blue-50 text-blue-700 border border-blue-200", icon: "fa-wallet" },
-    paid_verified: { label: "Pembayaran Terverifikasi", cls: "bg-emerald-50 text-emerald-700 border border-emerald-200", icon: "fa-shield-check" },
-    processing: { label: "Sedang Diproses", cls: "bg-indigo-50 text-indigo-700 border border-indigo-200", icon: "fa-gear fa-spin" },
-    completed: { label: "Selesai", cls: "bg-emerald-100 text-emerald-800 border border-emerald-300", icon: "fa-check-double" },
+    paid_verified: { label: "Pembayaran Terverifikasi", cls: "bg-emerald-50 text-emerald-700 border border-emerald-200", icon: "fa-shield-halved" },
+    processing: { label: "Sedang Diproses", cls: "bg-indigo-50 text-indigo-700 border border-indigo-200", icon: "fa-gear" },
+    completed: { label: "Pesanan Selesai", cls: "bg-emerald-100 text-emerald-800 border border-emerald-300", icon: "fa-check-double" },
+    warranty_requested: { label: "Minta Garansi", cls: "bg-amber-50 text-amber-800 border border-amber-300", icon: "fa-shield-halved" },
+    warranty_processing: { label: "Garansi Diproses", cls: "bg-blue-50 text-blue-800 border border-blue-300", icon: "fa-rotate" },
+    warranty_completed: { label: "Garansi Selesai", cls: "bg-emerald-50 text-emerald-800 border border-emerald-300", icon: "fa-circle-check" },
     cancelled: { label: "Dibatalkan", cls: "bg-rose-50 text-rose-700 border border-rose-200", icon: "fa-ban" },
   };
 
@@ -538,6 +564,12 @@ window.MTSTORE_CONFIG = {
     adminProductSearch: "",
     editingProduct: null,
     activeCoffeeDraft: null,
+    coffeeBrandFilter: "all",
+    coffeeSelectedBrand: null, // null = pilih brand grid (ala PromoHolicc), string = masuk halaman brand
+    coffeeOutlet: "",
+    coffeeTypeFilter: "all",
+    coffeeSort: "default",
+    coffeeHideSoldOut: false,
     selectedProduct: null,
     supabaseClient: null,
   };
@@ -603,6 +635,36 @@ window.MTSTORE_CONFIG = {
     return "from-sky-500 to-blue-700";
   }
 
+  function getBrandIconHtml(brand) {
+    const b = String(brand || "").toLowerCase();
+    // Crisp bespoke SVG badges for top apps
+    if (b.includes("netflix")) return `<span class="font-black text-lg tracking-tighter" style="font-family:'Plus Jakarta Sans',sans-serif">N</span>`;
+    if (b.includes("canva")) return `<span class="font-extrabold italic text-lg leading-none">C</span>`;
+    if (b.includes("gemini")) return `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M12 2c.3 5.2 4.8 9.7 10 10-5.2.3-9.7 4.8-10 10-.3-5.2-4.8-9.7-10-10 5.2-.3 9.7-4.8 10-10z"/></svg>`;
+    if (b.includes("lightroom")) return `<span class="font-extrabold text-sm tracking-tight">Lr</span>`;
+    // Authentic FontAwesome 6 Free icons
+    if (b.includes("spotify")) return `<i class="fab fa-spotify text-lg"></i>`;
+    if (b.includes("youtube")) return `<i class="fab fa-youtube text-lg"></i>`;
+    if (b.includes("appmus") || b.includes("apple")) return `<i class="fab fa-apple text-lg"></i>`;
+    if (b.includes("ms365") || b.includes("microsoft")) return `<i class="fab fa-microsoft text-base"></i>`;
+    if (b.includes("strava")) return `<i class="fab fa-strava text-lg"></i>`;
+    if (b.includes("chatgpt") || b.includes("gpt") || b.includes("openai")) return `<i class="fas fa-robot text-base"></i>`;
+    if (b.includes("disney")) return `<i class="fas fa-wand-magic-sparkles text-base"></i>`;
+    if (b.includes("capcut")) return `<i class="fas fa-scissors text-base"></i>`;
+    if (b.includes("zoom")) return `<i class="fas fa-video text-base"></i>`;
+    if (b.includes("grammarly")) return `<i class="fas fa-spell-check text-base"></i>`;
+    if (b.includes("duolingo")) return `<i class="fas fa-language text-base"></i>`;
+    if (b.includes("picsart") || b.includes("ibis") || b.includes("polarr")) return `<i class="fas fa-palette text-base"></i>`;
+    if (b.includes("dazzcam") || b.includes("vsco") || b.includes("remini") || b.includes("meitu")) return `<i class="fas fa-camera text-base"></i>`;
+    if (b.includes("alight") || b.includes("wink")) return `<i class="fas fa-sparkles fa-wand-magic-sparkles text-base"></i>`;
+    if (b.includes("camscanner")) return `<i class="fas fa-file-pdf text-base"></i>`;
+    if (b.includes("scribd") || b.includes("wattpad")) return `<i class="fas fa-book-open text-base"></i>`;
+    if (b.includes("quillbot")) return `<i class="fas fa-feather text-base"></i>`;
+    if (b.includes("getcontact")) return `<i class="fas fa-phone-volume text-base"></i>`;
+    if (b.includes("hbo") || b.includes("prime") || b.includes("vidio") || b.includes("viu") || b.includes("iqiyi") || b.includes("wetv") || b.includes("youku") || b.includes("bstation") || b.includes("loklok") || b.includes("catchplay") || b.includes("viki") || b.includes("sushiroll") || b.includes("stremio")) return `<i class="fas fa-circle-play text-lg"></i>`;
+    return esc(getBrandInitials(brand));
+  }
+
   function getBrandInitials(brand) {
     const words = String(brand || "MT").trim().split(/\s+/);
     if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
@@ -623,6 +685,89 @@ window.MTSTORE_CONFIG = {
 
   function isAdminUser() {
     return Boolean(state.currentUser && state.currentUser.role === "admin");
+  }
+
+  let _sbClient = null;
+  function getSupabase() {
+    if (_sbClient) return _sbClient;
+    if (window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) {
+      _sbClient = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    }
+    return _sbClient;
+  }
+
+  async function syncOrderToSupabase(order) {
+    const sb = getSupabase();
+    if (!sb) return { synced: false };
+    try {
+      const { data, error } = await sb.rpc("create_order_public", {
+        p_order_number: order.order_number,
+        p_order_type: order.order_type || "catalog",
+        p_customer_name: order.customer_name,
+        p_customer_whatsapp: order.customer_whatsapp,
+        p_customer_note: order.customer_note || "",
+        p_payment_method: order.payment_method || "qris_wa",
+        p_total_amount: Math.max(0, Number(order.total_amount || 0)),
+        p_items: Array.isArray(order.items) ? order.items : [],
+        p_cinema: order.cinema || null,
+      });
+      if (error) {
+        console.warn("Supabase create_order_public:", error.message);
+        return { synced: false, error: error.message };
+      }
+      return { synced: true, data };
+    } catch (e) {
+      console.warn("Supabase order sync error:", e);
+      return { synced: false };
+    }
+  }
+
+  async function loadAdminOrdersFromSupabase() {
+    const sb = getSupabase();
+    if (!sb || !isAdminUser()) return;
+    try {
+      const { data, error } = await sb
+        .from("orders")
+        .select("*, order_items(*), cinema_orders(*)")
+        .order("created_at", { ascending: false })
+        .limit(100);
+      if (error) {
+        console.warn("Supabase load orders:", error.message);
+        return;
+      }
+      if (Array.isArray(data)) {
+        state.orders = data.map((o) => ({
+          id: o.id,
+          order_number: o.order_number,
+          order_type: o.order_type,
+          customer_name: o.customer_name,
+          customer_email: o.customer_email || "",
+          customer_whatsapp: o.customer_whatsapp,
+          customer_note: o.customer_note || "",
+          total_amount: Number(o.total_amount || 0),
+          payment_method: o.payment_method || "qris_wa",
+          payment_status: o.payment_status || "unpaid",
+          order_status: o.order_status || "pending_payment",
+          admin_note: o.admin_note || "",
+          created_at: o.created_at,
+          items: Array.isArray(o.order_items) ? o.order_items.map((it) => ({
+            id: it.product_id || "",
+            name: it.product_name,
+            brand: it.brand || "",
+            duration: it.duration || "-",
+            unitPrice: Number(it.unit_price || 0),
+            qty: Number(it.quantity || 1),
+            note: it.variant_detail?.note || "",
+          })) : [],
+          cinema: Array.isArray(o.cinema_orders) && o.cinema_orders[0] ? o.cinema_orders[0] : (o.cinema_orders || null),
+          history: [],
+        }));
+        writeJson(STORAGE_KEYS.ORDERS, state.orders);
+        renderApp();
+      }
+    } catch (e) {
+      console.warn("Gagal memuat pesanan dari Supabase:", e);
+    }
   }
 
   // ---------- Operating Hours WIB ----------
@@ -673,6 +818,7 @@ window.MTSTORE_CONFIG = {
     state.orders = readJson(STORAGE_KEYS.ORDERS, []);
     state.session = readJson(STORAGE_KEYS.SESSION, null);
     state.currentUser = state.session || null;
+    if (isAdminUser()) setTimeout(() => loadAdminOrdersFromSupabase(), 400);
 
     const savedSettings = readJson(STORAGE_KEYS.SETTINGS, null);
     if (savedSettings) state.settings = { ...state.settings, ...savedSettings };
@@ -699,21 +845,23 @@ window.MTSTORE_CONFIG = {
       },
     ];
 
-    // 1. Digital Products: cek inline bootstrap (mode preview standalone) -> fetch data/store_data.json
+    // 1. Digital Products: cek localStorage (jika tidak kosong) -> inline bootstrap -> fetch store_data.json
     const localDigital = readJson(STORAGE_KEYS.DIGITAL_OVERRIDE, null);
-    if (localDigital && Array.isArray(localDigital)) {
+    const bootstrapData = window.__MTSTORE_BOOTSTRAP_DATA__ || window.__MTSTORE_INITIAL_DATA__ || null;
+    if (localDigital && Array.isArray(localDigital) && localDigital.length > 0) {
       state.digitalProducts = localDigital;
-    } else if (window.__MTSTORE_BOOTSTRAP_DATA__?.products) {
-      state.digitalProducts = window.__MTSTORE_BOOTSTRAP_DATA__.products;
-      if (window.__MTSTORE_BOOTSTRAP_DATA__.announcementText && !savedSettings) {
-        state.settings.announcementText = window.__MTSTORE_BOOTSTRAP_DATA__.announcementText;
+    } else if (bootstrapData && Array.isArray(bootstrapData.products) && bootstrapData.products.length > 0) {
+      state.digitalProducts = bootstrapData.products;
+      if (bootstrapData.announcementText && !savedSettings) {
+        state.settings.announcementText = bootstrapData.announcementText;
       }
-      if (window.__MTSTORE_BOOTSTRAP_DATA__.storeStatusMode && !savedSettings) {
-        state.settings.storeStatusMode = window.__MTSTORE_BOOTSTRAP_DATA__.storeStatusMode;
+      if (bootstrapData.storeStatusMode && !savedSettings) {
+        state.settings.storeStatusMode = bootstrapData.storeStatusMode;
       }
     } else {
       try {
-        const res = await fetch("data/store_data.json?v=" + Date.now());
+        let res = await fetch("data/store_data.json?v=" + Date.now());
+        if (!res.ok) res = await fetch("store_data.json?v=" + Date.now());
         if (res.ok) {
           const json = await res.json();
           state.digitalProducts = json.products || [];
@@ -721,7 +869,7 @@ window.MTSTORE_CONFIG = {
           if (json.storeStatusMode && !savedSettings) state.settings.storeStatusMode = json.storeStatusMode;
         }
       } catch (e) {
-        console.warn("Gagal memuat data/store_data.json:", e);
+        console.warn("Gagal memuat store_data.json:", e);
       }
     }
 
@@ -866,31 +1014,31 @@ window.MTSTORE_CONFIG = {
 
     return `
       <!-- Promo Slider Hero (ala alur storefront modern) -->
-      <section class="hero-cloud rounded-3xl p-6 sm:p-9 text-white mb-5 fade-in">
+      <section class="hero-cloud rounded-3xl p-5 sm:p-8 text-white mb-4 fade-in">
         <div class="relative z-10 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/18 backdrop-blur-md border border-white/25 text-[11px] font-bold tracking-wide mb-3">
             <i class="fas fa-cloud"></i>
             <span>${esc(s.badge)}</span>
           </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2.5">
+          <h1 class="text-[22px] sm:text-4xl font-extrabold tracking-tight leading-[1.15] mb-2">
             ${esc(s.title)}
           </h1>
-          <p class="text-xs sm:text-base text-sky-50/95 leading-relaxed mb-5">
+          <p class="text-xs sm:text-[15px] text-white/85 leading-relaxed mb-4 line-clamp-2 sm:line-clamp-none">
             ${esc(s.subtitle)}
           </p>
 
           <!-- Search Bar -->
           <form onsubmit="MT.submitSearch(event)" class="flex items-center gap-2 bg-white/95 rounded-2xl p-1.5 shadow-xl max-w-xl mb-4">
             <i class="fas fa-magnifying-glass text-sky-600 pl-3"></i>
-            <input id="heroSearchInput" type="text" value="${esc(state.searchQuery)}" placeholder="Cari Netflix, Canva, ChatGPT, atau layanan..." class="w-full bg-transparent text-slate-800 placeholder:text-slate-400 text-sm py-2 focus:outline-none">
+            <input id="heroSearchInput" type="text" value="${esc(state.searchQuery)}" placeholder="Cari Netflix, Canva, AI..." class="w-full bg-transparent text-slate-800 placeholder:text-slate-400 text-sm py-2 focus:outline-none">
             <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shrink-0">Cari</button>
           </form>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="MT.navigate('${s.ctaView}')" class="bg-white text-blue-700 hover:bg-sky-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md transition">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <button onclick="MT.navigate('${s.ctaView}')" class="bg-white text-blue-700 hover:bg-sky-50 px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition text-center truncate">
               ${esc(s.ctaText)}
             </button>
-            <button onclick="${s.secView === "__guide__" ? "MT.openGuideModal()" : `MT.navigate('${s.secView}')`}" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold backdrop-blur-md transition">
+            <button onclick="${s.secView === "__guide__" ? "MT.openGuideModal()" : `MT.navigate('${s.secView}')`}" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold backdrop-blur-md transition text-center truncate">
               ${esc(s.secText)}
             </button>
           </div>
@@ -909,27 +1057,27 @@ window.MTSTORE_CONFIG = {
         </svg>
       </section>
 
-      <!-- Quick Info Strip (ala PromoHolicc trust bar) -->
-      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-        <button onclick="MT.openGuideModal()" class="glass-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-blue-300 transition">
-          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i class="fab fa-whatsapp text-lg"></i></div>
+      <!-- Compact Trust Strip -->
+      <section class="glass-card rounded-2xl mb-6 grid grid-cols-3 divide-x divide-slate-200/70 overflow-hidden">
+        <button onclick="MT.openGuideModal()" class="p-3 sm:p-3.5 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-3 text-center sm:text-left hover:bg-sky-50/60 transition">
+          <div class="w-8 h-8 rounded-lg bg-blue-100/90 text-blue-700 flex items-center justify-center shrink-0"><i class="fab fa-whatsapp text-sm"></i></div>
           <div class="min-w-0">
-            <div class="text-xs font-extrabold text-slate-900">Pesan Mudah via WA</div>
-            <div class="text-[11px] text-slate-500 truncate">Konfirmasi &amp; bayar manual aman</div>
+            <div class="text-[11px] sm:text-xs font-bold text-slate-900 leading-tight">Pesan WA</div>
+            <div class="hidden sm:block text-[11px] text-slate-500 truncate">Konfirmasi cepat &amp; aman</div>
           </div>
         </button>
-        <button onclick="MT.navigate('track')" class="glass-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-blue-300 transition">
-          <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i class="fas fa-receipt"></i></div>
+        <button onclick="MT.navigate('track')" class="p-3 sm:p-3.5 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-3 text-center sm:text-left hover:bg-sky-50/60 transition">
+          <div class="w-8 h-8 rounded-lg bg-sky-100/90 text-sky-700 flex items-center justify-center shrink-0"><i class="fas fa-receipt text-xs"></i></div>
           <div class="min-w-0">
-            <div class="text-xs font-extrabold text-slate-900">Lacak Status Pesanan</div>
-            <div class="text-[11px] text-slate-500 truncate">Pakai Order ID atau Nomor WA</div>
+            <div class="text-[11px] sm:text-xs font-bold text-slate-900 leading-tight">Lacak Order</div>
+            <div class="hidden sm:block text-[11px] text-slate-500 truncate">Order ID / Nomor WA</div>
           </div>
         </button>
-        <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fas fa-shield-check"></i></div>
+        <div class="p-3 sm:p-3.5 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-3 text-center sm:text-left">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100/90 text-emerald-700 flex items-center justify-center shrink-0"><i class="fas fa-shield-halved text-xs"></i></div>
           <div class="min-w-0">
-            <div class="text-xs font-extrabold text-slate-900">Semua Bayar Manual</div>
-            <div class="text-[11px] text-slate-500 truncate">QRIS / Transfer diverifikasi admin</div>
+            <div class="text-[11px] sm:text-xs font-bold text-slate-900 leading-tight">Bayar Manual</div>
+            <div class="hidden sm:block text-[11px] text-slate-500 truncate">QRIS / Transfer admin</div>
           </div>
         </div>
       </section>
@@ -986,6 +1134,105 @@ window.MTSTORE_CONFIG = {
         </div>
       </section>
 
+      
+      <!-- Flash Sale / Promo Bundling -->
+      ${state.coffeeItems.length ? `
+      <section class="mb-7">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i class="fas fa-bolt text-amber-500"></i>Promo Jasdor Coffee
+            </h2>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 tabular-nums">
+              Hari Ini
+            </span>
+          </div>
+          <button onclick="MT.setCoffeeFilter('brand','all'); MT.navigate('coffee')" class="text-xs font-bold text-blue-700 hover:underline">Lihat semua</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${state.coffeeItems.slice(0, 3).map((c) => {
+            const orig = Number(c.original_price || 0);
+            const disc = orig > c.price && orig > 0 ? Math.round(((orig - c.price) / orig) * 100) : 0;
+            return `
+            <button onclick="MT.navigate('coffee'); setTimeout(() => MT.openCoffeeModal('${esc(c.id)}'), 60)" class="soft-card p-3.5 text-left flex items-center gap-3 hover:border-blue-300 transition">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-blue-700 flex items-center justify-center text-lg shrink-0"><i class="fas fa-mug-hot"></i></div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-sky-50 text-blue-700 border border-blue-100">${esc(c.brand || "Jasdor")}</span>
+                  ${disc > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500 text-white">-${disc}%</span>` : ""}
+                </div>
+                <div class="font-extrabold text-slate-900 text-xs truncate">${esc(c.name)}</div>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="font-extrabold text-blue-700 text-xs tabular-nums">${formatRupiah(c.price)}</span>
+                  ${orig > c.price ? `<span class="text-[10px] text-slate-400 line-through tabular-nums">${formatRupiah(orig)}</span>` : ""}
+                </div>
+              </div>
+            </button>`;
+          }).join("")}
+        </div>
+      </section>
+      ` : ""}
+
+      <!-- Brand Kopi & Hiburan (ala PromoHolicc) -->
+      <section class="mb-7">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Coffee &amp; Hiburan</h2>
+          <button onclick="MT.setCoffeeFilter('brand','all'); MT.navigate('coffee')" class="text-xs font-bold text-blue-700 hover:underline">Menu Jasdor</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <button onclick="MT.setCoffeeFilter('brand','Kopi Kenangan'); MT.navigate('coffee')" class="soft-card p-3.5 text-left flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center shadow-sm"><i class="fas fa-mug-hot"></i></div>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Ready</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs">Kopi Kenangan</div>
+              <div class="text-[10px] text-slate-500">6 paket bundling</div>
+            </div>
+          </button>
+          <button onclick="MT.setCoffeeFilter('brand','Starbucks'); MT.navigate('coffee')" class="soft-card p-3.5 text-left flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-700 to-emerald-600 text-white flex items-center justify-center shadow-sm"><i class="fas fa-mug-saucer"></i></div>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Ready</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs">Starbucks</div>
+              <div class="text-[10px] text-slate-500">Flat Rp45.000</div>
+            </div>
+          </button>
+          <button onclick="MT.navigate('coffee')" class="soft-card p-3.5 text-left flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-sm"><i class="fas fa-leaf"></i></div>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Admin</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs">Fore Coffee</div>
+              <div class="text-[10px] text-slate-500">Tanya / via Admin</div>
+            </div>
+          </button>
+          <button onclick="MT.navigate('coffee')" class="soft-card p-3.5 text-left flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 text-white flex items-center justify-center shadow-sm"><i class="fas fa-coffee"></i></div>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Admin</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs">Tomoro Coffee</div>
+              <div class="text-[10px] text-slate-500">Tanya / via Admin</div>
+            </div>
+          </button>
+          <button onclick="MT.navigate('bioskop')" class="soft-card p-3.5 text-left flex flex-col gap-2 col-span-2 sm:col-span-1">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-sm"><i class="fas fa-film"></i></div>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">Manual</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs">Bioskop</div>
+              <div class="text-[10px] text-slate-500">CGV / XXI / Cinepolis</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
       <!-- Brand Favorit Grid (ala PromoHolicc) -->
       <section class="mb-8">
         <div class="flex items-center justify-between mb-3.5">
@@ -997,7 +1244,7 @@ window.MTSTORE_CONFIG = {
             <button onclick="MT.openBrandInDigital('${esc(f.brand)}')" class="soft-card p-4 text-left flex flex-col gap-2.5">
               <div class="flex items-center justify-between">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${getBrandGradient(f.brand)} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
-                  ${esc(getBrandInitials(f.brand))}
+                  ${getBrandIconHtml(f.brand)}
                 </div>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Ready</span>
               </div>
@@ -1056,7 +1303,7 @@ window.MTSTORE_CONFIG = {
                   <div class="flex items-center justify-between gap-3 mb-3.5">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${getBrandGradient(g.brand)} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
-                        ${esc(getBrandInitials(g.brand))}
+                        ${getBrandIconHtml(g.brand)}
                       </div>
                       <div class="min-w-0">
                         <h3 class="font-extrabold text-slate-900 text-base truncate">${esc(g.brand)}</h3>
@@ -1203,59 +1450,278 @@ window.MTSTORE_CONFIG = {
     `;
   }
 
+  function parseOptionList(raw) {
+    if (!raw || !String(raw).trim()) return [];
+    return String(raw).split(",").map((s) => {
+      const [label, delta] = s.split(":");
+      return { label: (label || "").trim(), price_delta: Math.max(0, Number(String(delta || 0).replace(/[^0-9]/g, "")) || 0) };
+    }).filter((x) => x.label);
+  }
+  const JASDOR_BRANDS = [
+    {
+      name: "Kopi Kenangan",
+      initials: "KK",
+      gradient: "from-rose-500 to-amber-500",
+      tagline: "Promo & bundling favorit",
+      notice: "",
+      status: "Buka"
+    },
+    {
+      name: "Tomoro Coffee",
+      initials: "TC",
+      gradient: "from-orange-500 to-amber-400",
+      tagline: "Menu kopi kekinian",
+      notice: "Pickup / Dine-in Only. Tulis nama menu & ukuran jika belum ada di katalog.",
+      status: "Manual"
+    },
+    {
+      name: "Fore Coffee",
+      initials: "FC",
+      gradient: "from-emerald-600 to-teal-500",
+      tagline: "Kopi premium berkualitas",
+      notice: "Untuk request tambahan lainnya (topping, dll), tulis di catatan. Harga dikonfirmasi admin via WA.",
+      status: "Manual"
+    },
+    {
+      name: "Janji Jiwa",
+      initials: "JJ",
+      gradient: "from-amber-700 to-orange-600",
+      tagline: "Kopi signature spesial",
+      notice: "Tulis menu & outlet Janji Jiwa pilihanmu. Konfirmasi harga & ketersediaan via WA.",
+      status: "Manual"
+    },
+    {
+      name: "Starbucks",
+      initials: "SB",
+      gradient: "from-green-700 to-emerald-600",
+      tagline: "Semua menu flat Rp45.000",
+      notice: "Harga flat Rp45.000 (sudah termasuk biaya jasa). Tulis nama menu & ukuran di catatan.",
+      status: "Buka"
+    }
+  ];
+
+  function getJasdorBrandCatalog() {
+    const map = new Map();
+    JASDOR_BRANDS.forEach((b) => map.set(b.name, { ...b }));
+    state.coffeeItems.forEach((c) => {
+      const name = (c.brand || "Lainnya").trim();
+      if (!map.has(name)) {
+        map.set(name, {
+          name,
+          initials: name.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase() || "JC",
+          gradient: "from-sky-500 to-blue-600",
+          tagline: "Menu Jasdor Coffee",
+          notice: "Pickup / Dine-in Only. Konfirmasi pembayaran manual via WhatsApp.",
+          status: "Buka"
+        });
+      }
+    });
+    return Array.from(map.values()).map((b) => {
+      const brandItems = state.coffeeItems.filter((c) => (c.brand || "Lainnya").trim() === b.name);
+      const minPrice = brandItems.length ? Math.min(...brandItems.map((x) => Number(x.price || 0))) : 0;
+      const readyCount = brandItems.filter((x) => (x.stock || "Ready Stock") !== "Habis").length;
+      return { ...b, count: brandItems.length, readyCount, minPrice };
+    });
+  }
+
   function renderCoffeeView() {
+    const brands = getJasdorBrandCatalog();
+    const selectedName = state.coffeeSelectedBrand;
+
+    // STEP 1: Brand Grid (persis seperti PromoHolicc — pisah per brand)
+    if (!selectedName) {
+      return `
+        <div class="fade-in">
+          <div class="hero-cloud rounded-3xl p-6 sm:p-8 text-white mb-5">
+            <div class="relative z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold mb-3">
+                <i class="fas fa-mug-hot"></i> Jasdor Coffee • Pickup / Dine-in Only
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold">Pilih Brand Kopi Favoritmu</h1>
+              <p class="text-sm text-sky-50 mt-1.5">Alur pemesanan rapi per brand: pilih brand → isi outlet &amp; pilih menu → checkout manual via WhatsApp.</p>
+              <div class="flex flex-wrap items-center gap-2 mt-4 text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-full bg-white text-blue-700">1. Pilih Brand</span>
+                <span class="opacity-70">→</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/20">2. Pilih Menu</span>
+                <span class="opacity-70">→</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/20">3. Checkout WA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-3.5 mb-5 flex items-center gap-3 text-xs text-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i class="fas fa-circle-info"></i></div>
+            <div>
+              <span class="font-extrabold text-slate-900">Info Sebelum Order:</span> Pickup / Dine-in Only • Jika menu di outlet kosong akan diinfokan admin sebelum pembayaran.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${brands.map((b) => `
+              <button onclick="MT.selectCoffeeBrand('${esc(b.name).replace(/'/g, "\\'")}')" class="soft-card p-5 text-left flex flex-col gap-3 hover:border-blue-300 transition group">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${b.gradient} text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                    <i class="fas fa-mug-hot text-lg"></i>
+                  </div>
+                  <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${b.count > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
+                    ${b.count > 0 ? `${b.count} Menu` : 'Manual WA'}
+                  </span>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-slate-900 text-base">${esc(b.name)}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${esc(b.tagline)}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 mt-auto">
+                  <span class="text-xs font-extrabold text-blue-700 tabular-nums">${b.minPrice > 0 ? `Mulai ${formatRupiah(b.minPrice)}` : 'Tanya Harga Admin'}</span>
+                  <span class="text-xs font-bold text-slate-600 group-hover:text-blue-700">Pilih <i class="fas fa-arrow-right ml-1"></i></span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Cara Order 5-Langkah (ala PromoHolicc) -->
+          <div class="glass-card rounded-2xl p-5 mt-6">
+            <h3 class="font-extrabold text-slate-900 text-sm mb-3 flex items-center gap-2">
+              <i class="fas fa-list-check text-blue-600"></i>Cara Order Jasdor Coffee
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-[11px]">
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-blue-100"><span class="font-extrabold text-blue-700">1. Pilih Brand</span><p class="text-slate-600 mt-0.5">Klik brand kopi favoritmu di atas.</p></div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-blue-100"><span class="font-extrabold text-blue-700">2. Pilih Menu</span><p class="text-slate-600 mt-0.5">Klik menu favorit &amp; bundling.</p></div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-blue-100"><span class="font-extrabold text-blue-700">3. Pilih Opsi</span><p class="text-slate-600 mt-0.5">Atur suhu, ukuran, es, gula &amp; topping.</p></div>
+              <div class="p-3 rounded-xl bg-sky-50/70 border border-blue-100"><span class="font-extrabold text-blue-700">4. Checkout</span><p class="text-slate-600 mt-0.5">Isi nama, WA &amp; jam pickup.</p></div>
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100"><span class="font-extrabold text-emerald-700">5. Kirim ke WA</span><p class="text-slate-600 mt-0.5">Bayar manual QRIS/TF via admin.</p></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // STEP 2: Menu khusus brand yang dipilih
+    const activeBrand = brands.find((b) => b.name === selectedName) || brands[0];
+    let items = state.coffeeItems.filter((c) => (c.brand || "Lainnya").trim() === activeBrand.name);
+    if (state.coffeeTypeFilter !== "all") items = items.filter((c) => (c.menu_type || "satuan") === state.coffeeTypeFilter);
+    if (state.coffeeHideSoldOut) items = items.filter((c) => (c.stock || "Ready Stock") !== "Habis");
+    if (state.coffeeSort === "cheap") items.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+    if (state.coffeeSort === "expensive") items.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+
     return `
       <div class="fade-in">
-        <div class="hero-cloud rounded-3xl p-6 sm:p-8 text-white mb-6">
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold mb-3">
-              <i class="fas fa-mug-hot"></i> Jasdor Coffee
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold">Katalog Menu Jasdor Coffee</h1>
-            <p class="text-sm text-sky-50 mt-2">Pilih menu favoritmu lengkap dengan opsi ukuran atau topping jika tersedia.</p>
+        <!-- Brand Switcher Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-3">
+          <button onclick="MT.selectCoffeeBrand(null)" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-white border border-blue-200 text-slate-700 whitespace-nowrap shrink-0 hover:bg-sky-50">
+            <i class="fas fa-arrow-left mr-1"></i>Semua Brand
+          </button>
+          ${brands.map((b) => `
+            <button onclick="MT.selectCoffeeBrand('${esc(b.name).replace(/'/g, "\\'")}')" class="pill-tab ${b.name === activeBrand.name ? 'active' : ''} px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0">
+              ${esc(b.name)}
+            </button>
+          `).join("")}
+        </div>
+
+        <!-- Brand Header Card (Compact Premium) -->
+        <div class="hero-cloud brand-hero-compact rounded-2xl text-white mb-4">
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur border border-white/25 text-white flex items-center justify-center shrink-0">
+                <i class="fas fa-mug-hot text-base"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h1 class="text-lg sm:text-xl font-bold truncate">${esc(activeBrand.name)}</h1>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 shrink-0">${activeBrand.count > 0 ? `${activeBrand.count} Menu` : 'Manual'}</span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-white/80 truncate">${esc(activeBrand.tagline)}</p>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-[10px] font-semibold shrink-0">
+              <div class="brand-progress-track">
+                <span class="brand-progress-dot"></span>
+                <span class="brand-progress-dot active"></span>
+                <span class="brand-progress-dot"></span>
+              </div>
+              <span>Pilih Menu</span>
+            </div>
           </div>
         </div>
 
-        ${state.coffeeItems.length === 0 ? `
-          <div class="glass-card rounded-3xl p-10 text-center">
-            <div class="w-16 h-16 rounded-3xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mx-auto mb-4">
-              <i class="fas fa-mug-hot"></i>
+        ${activeBrand.count === 0 ? `
+          <div class="glass-card rounded-3xl p-8 sm:p-10 text-center">
+            <div class="w-16 h-16 rounded-3xl bg-gradient-to-br ${activeBrand.gradient} text-white flex items-center justify-center text-2xl font-extrabold mx-auto mb-4 shadow-sm">
+              ${esc(activeBrand.initials)}
             </div>
-            <h3 class="font-extrabold text-slate-900 text-lg">Menu Jasdor Coffee Sedang Disiapkan</h3>
+            <h3 class="font-extrabold text-slate-900 text-lg">Katalog ${esc(activeBrand.name)} Masih Disiapkan</h3>
             <p class="text-sm text-slate-600 max-w-md mx-auto mt-2">
-              Daftar menu Jasdor Coffee sedang diperbarui. Silakan hubungi kami lewat WhatsApp untuk menanyakan ketersediaan menu terbaru.
+              Admin belum menginput daftar menu ${esc(activeBrand.name)} ke katalog, tapi kamu tetap bisa pesan langsung lewat WhatsApp — sebutkan outlet &amp; menu yang kamu mau.
             </p>
             <div class="flex flex-wrap justify-center gap-2.5 mt-5">
-              <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin MTStore, saya ingin menanyakan menu Jasdor Coffee yang tersedia.")}" target="_blank" class="btn-ghost px-4 py-2.5 rounded-xl text-xs font-bold">
-                <i class="fab fa-whatsapp mr-1.5 text-emerald-600"></i>Tanya Admin via WA
+              <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo Admin MTStore, saya mau pesan Jasdor ${activeBrand.name}.\nOutlet: ${state.coffeeOutlet || '(belum diisi)'}\nMenu: `)}" target="_blank" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold">
+                <i class="fab fa-whatsapp mr-1.5"></i>Pesan ${esc(activeBrand.name)} via WA
               </a>
+              <button onclick="MT.selectCoffeeBrand(null)" class="btn-ghost px-4 py-2.5 rounded-xl text-xs font-bold">Pilih Brand Lain</button>
             </div>
           </div>
         ` : `
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${state.coffeeItems.map((c) => `
-              <article class="soft-card overflow-hidden flex flex-col">
-                ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" class="w-full h-44 object-cover bg-sky-50">` : `
-                  <div class="w-full h-40 bg-gradient-to-br from-sky-100 to-blue-100 flex items-center justify-center text-sky-500 text-4xl">
-                    <i class="fas fa-mug-hot"></i>
-                  </div>
-                `}
-                <div class="p-4 flex-1 flex flex-col">
-                  <div class="flex items-start justify-between gap-2">
-                    <h3 class="font-extrabold text-slate-900">${esc(c.name)}</h3>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${esc(c.stock || "Ready")}</span>
-                  </div>
-                  <p class="text-xs text-slate-500 mt-1 flex-1">${esc(c.description || "Menu Jasdor Coffee")}</p>
-                  <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
-                    <span class="font-extrabold text-blue-700 tabular-nums">${formatRupiah(c.price)}</span>
-                    <button onclick="MT.openCoffeeModal('${esc(c.id)}')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold">
-                      <i class="fas fa-plus mr-1"></i>Tambah
-                    </button>
-                  </div>
-                </div>
-              </article>
-            `).join("")}
+          <!-- Filter Bar khusus brand -->
+          <div class="glass-card rounded-2xl p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-1.5">
+              <button onclick="MT.setCoffeeFilter('type','all')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border ${state.coffeeTypeFilter === 'all' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-blue-200'}">Semua</button>
+              <button onclick="MT.setCoffeeFilter('type','satuan')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border ${state.coffeeTypeFilter === 'satuan' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-blue-200'}">Menu Satuan</button>
+              <button onclick="MT.setCoffeeFilter('type','bundling')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border ${state.coffeeTypeFilter === 'bundling' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-blue-200'}">Paket Bundling</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="MT.setCoffeeFilter('sort', this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-blue-200 text-[11px] font-semibold text-slate-700">
+                <option value="default" ${state.coffeeSort === 'default' ? 'selected' : ''}>Urutkan: Default</option>
+                <option value="cheap" ${state.coffeeSort === 'cheap' ? 'selected' : ''}>Termurah dulu ↑</option>
+                <option value="expensive" ${state.coffeeSort === 'expensive' ? 'selected' : ''}>Termahal dulu ↓</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" ${state.coffeeHideSoldOut ? 'checked' : ''} onchange="MT.setCoffeeFilter('hideSoldOut', this.checked)">
+                Sembunyikan habis
+              </label>
+            </div>
           </div>
+
+          ${items.length === 0 ? `
+            <div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-500">Menu ${esc(activeBrand.name)} yang sesuai filter tidak ditemukan.</div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${items.map((c) => {
+                const orig = Number(c.original_price || 0);
+                const discPct = orig > c.price && orig > 0 ? Math.round(((orig - c.price) / orig) * 100) : 0;
+                const isSoldOut = (c.stock || "Ready Stock") === "Habis";
+                return `
+                <article class="soft-card overflow-hidden flex flex-col ${isSoldOut ? 'opacity-65' : ''}">
+                  <div class="p-4 pb-0 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${activeBrand.gradient} text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fas fa-mug-hot text-sm"></i>
+                      </div>
+                      <div class="flex flex-wrap gap-1">
+                        ${c.menu_type === 'bundling' ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Bundling</span>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-blue-700 border border-blue-100">Satuan</span>`}
+                        ${discPct > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">-${discPct}%</span>` : ""}
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isSoldOut ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'}">${esc(c.stock || "Ready")}</span>
+                  </div>
+                  <div class="p-4 pt-3 flex-1 flex flex-col">
+                    <h3 class="font-bold text-slate-900 leading-snug text-[15px]">${esc(c.name)}</h3>
+                    <p class="text-xs text-slate-500 mt-1 flex-1">${esc(c.description || "Menu " + activeBrand.name)}</p>
+                    <div class="flex items-end justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+                      <div>
+                        ${orig > c.price ? `<div class="text-[11px] text-slate-400 line-through tabular-nums">${formatRupiah(orig)}</div>` : ""}
+                        <div class="font-extrabold text-blue-700 tabular-nums text-base leading-tight">${formatRupiah(c.price)}</div>
+                        ${orig > c.price ? `<span class="inline-flex items-center mt-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Hemat ${formatRupiah(orig - c.price)}</span>` : ""}
+                      </div>
+                      <button ${isSoldOut ? 'disabled' : `onclick="MT.openCoffeeModal('${esc(c.id)}')"`} class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-sliders mr-1"></i>${isSoldOut ? 'Habis' : 'Pilih Opsi'}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+              }).join("")}
+            </div>
+          `}
         `}
       </div>
     `;
@@ -1849,26 +2315,120 @@ window.MTSTORE_CONFIG = {
   function renderAdminCoffeePanel() {
     return `
       <div class="space-y-4">
-        <div class="flex justify-end">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm">Kelola Menu Jasdor Coffee</h3>
+            <p class="text-[11px] text-slate-500">Format opsi sesuai alur PromoHolicc: brand, satuan/bundling, suhu, ukuran, es, gula, beans/shot, syrup &amp; topping.</p>
+          </div>
           <button onclick="MT.exportJson('coffee')" class="btn-ghost px-3 py-2 rounded-xl text-xs font-bold"><i class="fas fa-download mr-1"></i>Export coffee_menu.json</button>
         </div>
+
         <form onsubmit="MT.adminAddCoffee(event)" class="glass-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input name="name" required placeholder="Nama Menu Kopi" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
-          <input name="price" type="number" min="0" required placeholder="Harga Dasar (Rp)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
-          <input name="image_url" placeholder="URL Foto Produk (opsional)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
-          <input name="sizes" placeholder="Variasi ukuran (mis: Regular:0, Large:5000)" class="px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
-          <textarea name="description" rows="2" placeholder="Deskripsi menu" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs"></textarea>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Brand Kopi</label>
+            <input name="brand" list="coffeeBrandSuggestions" placeholder="Mis: Kopi Kenangan, Fore, Tomoro" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+            <datalist id="coffeeBrandSuggestions">
+              <option value="Kopi Kenangan"></option>
+              <option value="Tomoro Coffee"></option>
+              <option value="Fore Coffee"></option>
+              <option value="Janji Jiwa"></option>
+              <option value="Starbucks"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Tipe Menu</label>
+            <select name="menu_type" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold">
+              <option value="satuan">Menu Satuan</option>
+              <option value="bundling">Paket Bundling</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Menu Kopi *</label>
+            <input name="name" required placeholder="Mis: Kopi Kenangan Mantan / 2 Spanish Latte Large" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Harga Promo / Jual (Rp) *</label>
+            <input name="price" type="number" min="0" required placeholder="Mis: 38000 (harga modal / PromoHolicc)" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 mt-1 cursor-pointer">
+              <input type="checkbox" name="apply_markup_3k" value="1" checked> Otomatis tambah laba +Rp3.000
+            </label>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Harga Normal / Coret (Rp, opsional)</label>
+            <input name="original_price" type="number" min="0" placeholder="Mis: 50000 (untuk label Hemat)" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Foto Produk (opsional)</label>
+            <input name="image_url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Status Stok</label>
+            <select name="stock" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold">
+              <option value="Ready Stock">Ready Stock</option>
+              <option value="Habis">Habis</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Variasi Ukuran (Nama:TambahHarga)</label>
+            <input name="sizes" placeholder="Mis: Normal:0, Large:5000, Jumbo:9000" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+
+          <div class="sm:col-span-2 p-3 rounded-xl bg-sky-50/70 border border-blue-100 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-700">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="temp_ice" value="1" checked> Suhu Ice</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="temp_hot" value="1" checked> Suhu Hot</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="allow_ice_level" value="1" checked> Opsi Es (Normal/Less/No)</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="allow_sugar_level" value="1" checked> Opsi Gula (Normal/Less/No)</label>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Beans / Shot Espresso (opsional, Nama:TambahHarga)</label>
+            <input name="extras" placeholder="Mis: Kenangan Blend:0, Juwara Beans:4000, +1 Shot:7000, +2 Shot:14000" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Syrup (opsional, multi-pilih)</label>
+            <input name="syrups" placeholder="Mis: Vanilla:6000, Hazelnut:6000, Caramel:6000" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Topping (opsional, multi-pilih)</label>
+            <input name="toppings" placeholder="Mis: Boba:6000, Grass Jelly:6000, Oreo:6000" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Catatan Outlet / Syarat Order (opsional)</label>
+            <input name="outlet_note" placeholder="Mis: Pickup / Dine-in Only • Minimal 2 item" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+
+          <textarea name="description" rows="2" placeholder="Deskripsi singkat menu" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs"></textarea>
           <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold sm:col-span-2"><i class="fas fa-plus mr-1"></i>Tambah Menu Jasdor Coffee</button>
         </form>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${state.coffeeItems.length === 0 ? `<div class="glass-card rounded-2xl p-6 text-xs text-slate-500 sm:col-span-2 text-center">Belum ada menu Jasdor Coffee yang ditambahkan.</div>` : state.coffeeItems.map((c) => `
-            <div class="soft-card p-4 flex items-center justify-between gap-3">
-              <div>
-                <div class="font-bold text-slate-900 text-sm">${esc(c.name)}</div>
-                <div class="text-xs text-blue-700 font-bold">${formatRupiah(c.price)}</div>
+            <div class="soft-card p-4 flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap gap-1 mb-1">
+                  ${c.brand ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-blue-700 border border-blue-100">${esc(c.brand)}</span>` : ""}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${c.menu_type === 'bundling' ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-slate-50 text-slate-600 border border-slate-200'}">${c.menu_type === 'bundling' ? 'Bundling' : 'Satuan'}</span>
+                </div>
+                <div class="font-bold text-slate-900 text-sm truncate">${esc(c.name)}</div>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="text-xs text-blue-700 font-bold">${formatRupiah(c.price)}</span>
+                  ${c.markup ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">Modal ${formatRupiah(c.base_cost || (c.price - c.markup))} • Laba +${formatRupiah(c.markup)}</span>` : ""}
+                  ${Number(c.original_price || 0) > c.price ? `<span class="text-[10px] text-slate-400 line-through">${formatRupiah(c.original_price)}</span>` : ""}
+                </div>
+                <div class="text-[10px] text-slate-500 mt-1">
+                  ${(c.sizes || []).length} ukuran • ${(c.syrups || []).length} syrup • ${(c.toppings || []).length} topping
+                </div>
               </div>
-              <button onclick="MT.adminDeleteCoffee('${esc(c.id)}')" class="text-rose-600 text-xs font-bold hover:underline">Hapus</button>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <button onclick="MT.adminToggleCoffeeStock('${esc(c.id)}')" class="text-[10px] font-bold px-2 py-1 rounded-lg ${(c.stock || 'Ready Stock') === 'Habis' ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${esc(c.stock || "Ready Stock")}</button>
+                <button onclick="MT.adminDeleteCoffee('${esc(c.id)}')" class="text-rose-600 text-xs font-bold hover:underline">Hapus</button>
+              </div>
             </div>
           `).join("")}
         </div>
@@ -2091,8 +2651,11 @@ window.MTSTORE_CONFIG = {
         history: [{ to_status: "pending_payment", note: "Pesanan dibuat, menunggu pembayaran.", created_at: new Date().toISOString() }],
       };
 
-      state.orders.push(order);
+      state.orders.unshift(order);
       writeJson(STORAGE_KEYS.ORDERS, state.orders);
+      syncOrderToSupabase(order).then((res) => {
+        if (res.synced) console.log("Order synced to Supabase:", order.order_number);
+      });
       state.cart = [];
       writeJson(STORAGE_KEYS.CART, []);
       closeCart();
@@ -2134,8 +2697,11 @@ window.MTSTORE_CONFIG = {
         created_at: new Date().toISOString(),
         history: [{ to_status: "awaiting_admin_verification", note: "Permintaan tiket bioskop dikirim pelanggan.", created_at: new Date().toISOString() }],
       };
-      state.orders.push(order);
+      state.orders.unshift(order);
       writeJson(STORAGE_KEYS.ORDERS, state.orders);
+      syncOrderToSupabase(order).then((res) => {
+        if (res.synced) console.log("Cinema order synced to Supabase:", order.order_number);
+      });
       const waText = `Halo Admin MTStore!\n\nPermintaan Tiket Bioskop Manual:\n*${order.order_number}*\nNama: ${order.customer_name}\nFilm: ${cinema.movie_title}\nLokasi: ${cinema.cinema_location} (${cinema.city})\nJadwal: ${cinema.show_date} • ${cinema.show_time} WIB\nJumlah: ${cinema.ticket_qty} tiket${cinema.seat_preference ? `\nKursi: ${cinema.seat_preference}` : ""}${order.customer_note ? `\nCatatan: ${order.customer_note}` : ""}\n\nMohon cek ketersediaan kursi & konfirmasi total harga. Terima kasih!`;
       showToast(`Permintaan ${order.order_number} berhasil dibuat!`);
       this.openOrderSuccess(order, waText);
@@ -2255,8 +2821,20 @@ window.MTSTORE_CONFIG = {
         o.cinema.ticket_delivery_info = String(fd.get("ticket_delivery_info") || "").trim();
         o.cinema.availability_confirmed = ["price_confirmed", "paid_verified", "processing", "completed"].includes(newStatus);
       }
-      o.history.push({ to_status: newStatus, note: note || "Diperbarui admin", created_at: new Date().toISOString() });
+      if (Array.isArray(o.history)) o.history.push({ to_status: newStatus, note: note || "Diperbarui admin", created_at: new Date().toISOString() });
       writeJson(STORAGE_KEYS.ORDERS, state.orders);
+      const sb = getSupabase();
+      if (sb && isAdminUser()) {
+        sb.from("orders").update({
+          order_status: newStatus,
+          total_amount: newTotal,
+          payment_status: o.payment_status,
+          admin_note: note,
+          updated_at: new Date().toISOString(),
+        }).eq("order_number", orderNumber).then(({ error }) => {
+          if (error) console.warn("Supabase update order error:", error.message);
+        });
+      }
       showToast(`Pesanan ${orderNumber} diperbarui`);
       renderApp();
     },
@@ -2307,26 +2885,72 @@ window.MTSTORE_CONFIG = {
       showToast("Produk dihapus");
       renderApp();
     },
+    selectCoffeeBrand(brandName) {
+      state.coffeeSelectedBrand = brandName || null;
+      state.coffeeTypeFilter = "all";
+      state.coffeeSort = "default";
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    setCoffeeOutlet(val) {
+      state.coffeeOutlet = val;
+      try { localStorage.setItem("mtstore_v2_outlet", val); } catch (e) {}
+    },
+    loadSavedOutlet() {
+      try {
+        const saved = localStorage.getItem("mtstore_v2_outlet") || "";
+        if (saved) { state.coffeeOutlet = saved; showToast("Outlet tersimpan dimuat"); renderApp(); }
+        else showToast("Belum ada outlet tersimpan — ketik nama cabangmu dulu");
+      } catch (e) {}
+    },
+    setCoffeeFilter(key, value) {
+      if (key === "brand") {
+        state.coffeeBrandFilter = value;
+        state.coffeeSelectedBrand = (value === "all" ? null : value);
+      }
+      if (key === "type") state.coffeeTypeFilter = value;
+      if (key === "sort") state.coffeeSort = value;
+      if (key === "hideSoldOut") state.coffeeHideSoldOut = Boolean(value);
+      renderApp();
+    },
     adminAddCoffee(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const sizesRaw = String(fd.get("sizes") || "").trim();
-      const sizes = sizesRaw ? sizesRaw.split(",").map((s) => {
-        const [label, delta] = s.split(":");
-        return { label: (label || "").trim(), price_delta: Number(delta || 0) };
-      }).filter((x) => x.label) : [];
+      const temps = [];
+      if (fd.get("temp_ice")) temps.push("Ice");
+      if (fd.get("temp_hot")) temps.push("Hot");
       state.coffeeItems.unshift({
         id: "coffee-" + Date.now(),
         category: "coffee",
+        brand: String(fd.get("brand") || "").trim(),
+        menu_type: String(fd.get("menu_type") || "satuan"),
         name: String(fd.get("name") || "").trim(),
-        price: Number(fd.get("price") || 0),
+        base_cost: Math.max(0, Number(fd.get("price") || 0)),
+        markup: fd.get("apply_markup_3k") ? 3000 : 0,
+        price: Math.max(0, Number(fd.get("price") || 0)) + (fd.get("apply_markup_3k") ? 3000 : 0),
+        original_price: Math.max(0, Number(fd.get("original_price") || 0)),
         image_url: String(fd.get("image_url") || "").trim(),
         description: String(fd.get("description") || "").trim(),
-        sizes,
-        stock: "Ready Stock",
+        outlet_note: String(fd.get("outlet_note") || "").trim(),
+        sizes: parseOptionList(fd.get("sizes")),
+        temps,
+        allow_ice_level: Boolean(fd.get("allow_ice_level")),
+        allow_sugar_level: Boolean(fd.get("allow_sugar_level")),
+        extras: parseOptionList(fd.get("extras")),
+        syrups: parseOptionList(fd.get("syrups")),
+        toppings: parseOptionList(fd.get("toppings")),
+        stock: String(fd.get("stock") || "Ready Stock"),
       });
       writeJson(STORAGE_KEYS.COFFEE, state.coffeeItems);
       showToast("Menu Jasdor Coffee ditambahkan");
+      renderApp();
+    },
+    adminToggleCoffeeStock(id) {
+      const item = state.coffeeItems.find((x) => x.id === id);
+      if (!item) return;
+      item.stock = (item.stock || "Ready Stock") === "Habis" ? "Ready Stock" : "Habis";
+      writeJson(STORAGE_KEYS.COFFEE, state.coffeeItems);
+      showToast(`Stok ${item.name}: ${item.stock}`);
       renderApp();
     },
     adminDeleteCoffee(id) {
@@ -2409,27 +3033,106 @@ window.MTSTORE_CONFIG = {
     openCoffeeModal(id) {
       const c = state.coffeeItems.find((x) => x.id === id);
       if (!c) return;
-      const sizes = Array.isArray(c.sizes) && c.sizes.length ? c.sizes : [{ label: "Regular", price_delta: 0 }];
+      const sizes = Array.isArray(c.sizes) && c.sizes.length ? c.sizes : [{ label: "Normal", price_delta: 0 }];
+      const temps = Array.isArray(c.temps) && c.temps.length ? c.temps : [];
+      const extras = Array.isArray(c.extras) ? c.extras : [];
+      const syrups = Array.isArray(c.syrups) ? c.syrups : [];
       const toppings = Array.isArray(c.toppings) ? c.toppings : [];
-      state.activeCoffeeDraft = { item: c, size: sizes[0], toppings: [], qty: 1, note: "" };
+      state.activeCoffeeDraft = { item: c, qty: 1 };
+
       $("coffeeModalBody").innerHTML = `
-        <h3 class="text-lg font-extrabold text-slate-900 mb-0.5">${esc(c.name)}</h3>
-        <p class="text-xs text-slate-500 mb-4">${esc(c.description || "Jasdor Coffee")}</p>
-        <form onsubmit="MT.confirmCoffeeToCart(event)" class="space-y-4">
+        <div class="mb-3">
+          <div class="flex flex-wrap gap-1.5 mb-1">
+            ${c.brand ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-50 text-blue-700 border border-blue-100">${esc(c.brand)}</span>` : ""}
+            ${c.menu_type === 'bundling' ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Bundling</span>` : ""}
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${esc(c.name)}</h3>
+          <p class="text-xs text-slate-500 mt-0.5">${esc(c.description || "Jasdor Coffee")}</p>
+          ${c.outlet_note ? `<div class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200/70 rounded-xl px-2.5 py-1.5 mt-2 font-semibold"><i class="fas fa-info-circle mr-1"></i>${esc(c.outlet_note)}</div>` : ""}
+        </div>
+
+        <form id="coffeeCustomForm" onsubmit="MT.confirmCoffeeToCart(event)" onchange="MT.updateCoffeeModalTotal()" oninput="MT.updateCoffeeModalTotal()" class="space-y-4">
+          ${temps.length ? `
           <div>
-            <div class="text-xs font-bold text-slate-700 mb-2">Ukuran</div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Suhu</div>
             <div class="grid grid-cols-2 gap-2">
+              ${temps.map((t, idx) => `
+                <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-blue-200 bg-sky-50/40 text-xs font-bold cursor-pointer">
+                  <input type="radio" name="temp" value="${esc(t)}" ${idx === 0 ? "checked" : ""}> ${esc(t)}
+                </label>
+              `).join("")}
+            </div>
+          </div>` : ""}
+
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Ukuran</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               ${sizes.map((s, idx) => `
-                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-blue-200 bg-sky-50/40 text-xs cursor-pointer">
-                  <span class="flex items-center gap-2"><input type="radio" name="size_idx" value="${idx}" ${idx === 0 ? "checked" : ""}><strong>${esc(s.label)}</strong></span>
-                  <span class="text-blue-700 font-bold">${s.price_delta > 0 ? "+" + formatRupiah(s.price_delta) : "Dasar"}</span>
+                <label class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl border border-blue-200 bg-sky-50/40 text-xs cursor-pointer">
+                  <span class="flex items-center gap-1.5"><input type="radio" name="size_idx" value="${idx}" ${idx === 0 ? "checked" : ""}><strong>${esc(s.label)}</strong></span>
+                  <span class="text-blue-700 font-bold text-[10px]">${s.price_delta > 0 ? "+" + formatRupiah(s.price_delta) : "Dasar"}</span>
                 </label>
               `).join("")}
             </div>
           </div>
+
+          ${c.allow_ice_level !== false ? `
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Es</div>
+            <div class="grid grid-cols-3 gap-2">
+              ${["Normal", "Less Ice", "No Ice"].map((opt, idx) => `
+                <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-blue-100 bg-white text-[11px] font-semibold cursor-pointer">
+                  <input type="radio" name="ice_level" value="${opt}" ${idx === 0 ? "checked" : ""}> ${opt}
+                </label>
+              `).join("")}
+            </div>
+          </div>` : ""}
+
+          ${c.allow_sugar_level !== false ? `
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Gula</div>
+            <div class="grid grid-cols-3 gap-2">
+              ${["Normal", "Less Sugar", "No Sugar"].map((opt, idx) => `
+                <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-blue-100 bg-white text-[11px] font-semibold cursor-pointer">
+                  <input type="radio" name="sugar_level" value="${opt}" ${idx === 0 ? "checked" : ""}> ${opt}
+                </label>
+              `).join("")}
+            </div>
+          </div>` : ""}
+
+          ${extras.length ? `
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Beans / Shot Espresso (Opsional)</div>
+            <div class="space-y-1.5">
+              <label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-blue-100 text-xs cursor-pointer">
+                <span class="flex items-center gap-2"><input type="radio" name="extra_idx" value="-1" checked>Default / Normal</span>
+                <span class="text-slate-400 font-semibold text-[10px]">+Rp0</span>
+              </label>
+              ${extras.map((ex, idx) => `
+                <label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-blue-100 text-xs cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="radio" name="extra_idx" value="${idx}">${esc(ex.label)}</span>
+                  <span class="text-blue-700 font-bold">+${formatRupiah(ex.price_delta || 0)}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>` : ""}
+
+          ${syrups.length ? `
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Syrup Opsional <span class="text-slate-400 font-normal">• bisa pilih lebih dari satu</span></div>
+            <div class="space-y-1.5">
+              ${syrups.map((t, idx) => `
+                <label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-blue-100 text-xs cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" name="syrup_idx" value="${idx}">${esc(t.label)}</span>
+                  <span class="text-blue-700 font-bold">+${formatRupiah(t.price_delta || 0)}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>` : ""}
+
           ${toppings.length ? `
           <div>
-            <div class="text-xs font-bold text-slate-700 mb-2">Topping (Opsional)</div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Topping Opsional <span class="text-slate-400 font-normal">• bisa pilih lebih dari satu</span></div>
             <div class="space-y-1.5">
               ${toppings.map((t, idx) => `
                 <label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-blue-100 text-xs cursor-pointer">
@@ -2439,20 +3142,121 @@ window.MTSTORE_CONFIG = {
               `).join("")}
             </div>
           </div>` : ""}
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Catatan (Es / Gula / Permintaan)</label>
-            <input name="note" placeholder="Contoh: Less ice, less sugar" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
-          </div>
-          <div class="flex items-center justify-between gap-3 pt-2 border-t border-blue-100">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-slate-600">Qty:</span>
-              <input name="qty" type="number" min="1" max="50" value="1" class="w-16 px-2.5 py-1.5 rounded-xl border border-blue-200 text-xs font-bold text-center">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-blue-100">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Outlet / Cabang (opsional)</label>
+              <input name="outlet" value="${esc(state.coffeeOutlet || "")}" placeholder="Mis: ${esc(c.brand || "Kopi")} Mall X" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
             </div>
-            <button type="submit" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-extrabold">Tambah ke Keranjang</button>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Jam Pickup (opsional)</label>
+              <input name="pickup_time" placeholder="Mis: Sekarang / 19:00 WIB" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Catatan Tambahan</label>
+            <input name="note" placeholder="Contoh: minta sedotan kertas, tanpa whip cream" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-blue-100">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="MT.stepCoffeeQty(-1)" class="w-8 h-8 rounded-xl border border-blue-200 bg-white font-extrabold text-blue-700">−</button>
+              <input id="coffeeModalQty" name="qty" type="number" min="1" max="50" value="1" class="w-12 px-1 py-1.5 rounded-xl border border-blue-200 text-xs font-bold text-center">
+              <button type="button" onclick="MT.stepCoffeeQty(1)" class="w-8 h-8 rounded-xl border border-blue-200 bg-white font-extrabold text-blue-700">+</button>
+            </div>
+            <button type="submit" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-extrabold">
+              + Keranjang • <span id="coffeeModalTotal">${formatRupiah(c.price)}</span>
+            </button>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-sky-50/80 border border-blue-100 space-y-2">
+            <div class="text-[11px] font-extrabold text-slate-700 flex items-center justify-between">
+              <span><i class="fas fa-file-lines mr-1 text-blue-600"></i>Format Order Otomatis</span>
+              <span class="text-[10px] font-semibold text-slate-500">Ikut pilihan di atas</span>
+            </div>
+            <pre id="coffeeFormatPreview" class="text-[11px] leading-[1.55] whitespace-pre-wrap font-mono bg-white border border-dashed border-slate-300 rounded-xl p-3 text-slate-800"></pre>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="MT.copyCoffeeFormat()" class="btn-ghost py-2 rounded-xl text-[11px] font-bold">
+                <i class="fas fa-copy mr-1"></i>Salin Format
+              </button>
+              <button type="button" onclick="MT.sendCoffeeFormatWA()" class="py-2 rounded-xl text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                <i class="fab fa-whatsapp mr-1"></i>Kirim ke WA
+              </button>
+            </div>
           </div>
         </form>
       `;
       $("coffeeModal")?.classList.remove("hidden");
+      this.updateCoffeeModalTotal();
+    },
+    stepCoffeeQty(delta) {
+      const el = $("coffeeModalQty");
+      if (!el) return;
+      el.value = Math.max(1, Math.min(50, (Number(el.value) || 1) + delta));
+      this.updateCoffeeModalTotal();
+    },
+    updateCoffeeModalTotal() {
+      const draft = state.activeCoffeeDraft;
+      const form = $("coffeeCustomForm");
+      if (!draft || !form) return;
+      const c = draft.item;
+      const fd = new FormData(form);
+      const sizes = Array.isArray(c.sizes) && c.sizes.length ? c.sizes : [{ label: "Normal", price_delta: 0 }];
+      const chosenSize = sizes[Number(fd.get("size_idx") || 0)] || sizes[0];
+      const extraIdx = Number(fd.get("extra_idx"));
+      const chosenExtra = (!isNaN(extraIdx) && extraIdx >= 0 && Array.isArray(c.extras)) ? c.extras[extraIdx] : null;
+      const syrupIdxs = fd.getAll("syrup_idx").map(Number);
+      const chosenSyrups = (Array.isArray(c.syrups) ? c.syrups : []).filter((_, idx) => syrupIdxs.includes(idx));
+      const toppingIdxs = fd.getAll("topping_idx").map(Number);
+      const chosenToppings = (Array.isArray(c.toppings) ? c.toppings : []).filter((_, idx) => toppingIdxs.includes(idx));
+      const qty = Math.max(1, Number(fd.get("qty") || 1));
+      const unitDelta = Number(chosenSize.price_delta || 0)
+        + Number(chosenExtra?.price_delta || 0)
+        + chosenSyrups.reduce((s, t) => s + Number(t.price_delta || 0), 0)
+        + chosenToppings.reduce((s, t) => s + Number(t.price_delta || 0), 0);
+      const grandTotal = (Number(c.price || 0) + unitDelta) * qty;
+      const totalEl = $("coffeeModalTotal");
+      if (totalEl) totalEl.textContent = formatRupiah(grandTotal);
+
+      const outlet = String(fd.get("outlet") || "").trim();
+      const pickup = String(fd.get("pickup_time") || "").trim();
+      const note = String(fd.get("note") || "").trim();
+      const extrasText = [
+        chosenExtra ? chosenExtra.label : "",
+        ...chosenSyrups.map((t) => t.label),
+        ...chosenToppings.map((t) => t.label),
+      ].filter(Boolean).join(", ");
+      const formatLines = [
+        "*FORMAT ORDER JASDOR COFFEE — MTSTORE*",
+        `Brand: ${c.brand || "Jasdor Coffee"}`,
+        `Outlet: ${outlet || "(isi cabang / mall)"}`,
+        `Menu: ${c.name}`,
+        `Ukuran: ${chosenSize.label} | Suhu: ${String(fd.get("temp") || "-")}`,
+        `Es: ${String(fd.get("ice_level") || "Normal")} | Gula: ${String(fd.get("sugar_level") || "Normal")}`,
+        `Syrup/Topping: ${extrasText || "-"}`,
+        `Qty: ${qty}`,
+        `Jam Pickup: ${pickup || "Sekarang / Konfirmasi Admin"}`,
+        `Catatan: ${note || "-"}`,
+        `Estimasi Total: ${formatRupiah(grandTotal)}`,
+      ];
+      state.activeCoffeeFormatText = formatLines.join("\n");
+      const previewEl = $("coffeeFormatPreview");
+      if (previewEl) previewEl.textContent = state.activeCoffeeFormatText;
+    },
+    copyCoffeeFormat() {
+      const txt = state.activeCoffeeFormatText || "";
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Format order disalin!")).catch(() => showToast("Gagal salin, tekan & tahan teksnya"));
+      } else {
+        showToast("Tekan & tahan teks format untuk menyalin");
+      }
+    },
+    sendCoffeeFormatWA() {
+      const txt = state.activeCoffeeFormatText || "";
+      if (!txt) return;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`, "_blank");
     },
     closeCoffeeModal() { $("coffeeModal")?.classList.add("hidden"); },
     confirmCoffeeToCart(e) {
@@ -2461,18 +3265,56 @@ window.MTSTORE_CONFIG = {
       if (!draft) return;
       const c = draft.item;
       const fd = new FormData(e.target);
-      const sizes = Array.isArray(c.sizes) && c.sizes.length ? c.sizes : [{ label: "Regular", price_delta: 0 }];
+      const sizes = Array.isArray(c.sizes) && c.sizes.length ? c.sizes : [{ label: "Normal", price_delta: 0 }];
       const chosenSize = sizes[Number(fd.get("size_idx") || 0)] || sizes[0];
+      const temp = String(fd.get("temp") || "").trim();
+      const iceLevel = String(fd.get("ice_level") || "").trim();
+      const sugarLevel = String(fd.get("sugar_level") || "").trim();
+      const extraIdx = Number(fd.get("extra_idx"));
+      const chosenExtra = (!isNaN(extraIdx) && extraIdx >= 0 && Array.isArray(c.extras)) ? c.extras[extraIdx] : null;
+      const syrupIdxs = fd.getAll("syrup_idx").map(Number);
+      const chosenSyrups = (Array.isArray(c.syrups) ? c.syrups : []).filter((_, idx) => syrupIdxs.includes(idx));
       const toppingIdxs = fd.getAll("topping_idx").map(Number);
       const chosenToppings = (Array.isArray(c.toppings) ? c.toppings : []).filter((_, idx) => toppingIdxs.includes(idx));
-      const note = String(fd.get("note") || "").trim();
+      const outlet = String(fd.get("outlet") || "").trim();
+      const pickupTime = String(fd.get("pickup_time") || "").trim();
+      const rawNote = String(fd.get("note") || "").trim();
       const qty = Math.max(1, Number(fd.get("qty") || 1));
-      const delta = Number(chosenSize.price_delta || 0) + chosenToppings.reduce((s, t) => s + Number(t.price_delta || 0), 0);
-      const labelDesc = chosenSize.label + (chosenToppings.length ? " + " + chosenToppings.map((t) => t.label).join(", ") : "");
+
+      const delta = Number(chosenSize.price_delta || 0)
+        + Number(chosenExtra?.price_delta || 0)
+        + chosenSyrups.reduce((s, t) => s + Number(t.price_delta || 0), 0)
+        + chosenToppings.reduce((s, t) => s + Number(t.price_delta || 0), 0);
+
+      const parts = [chosenSize.label];
+      if (temp) parts.push(temp);
+      if (iceLevel && iceLevel !== "Normal") parts.push(iceLevel);
+      if (sugarLevel && sugarLevel !== "Normal") parts.push(sugarLevel);
+      if (chosenExtra) parts.push(chosenExtra.label);
+      if (chosenSyrups.length) parts.push("Syrup: " + chosenSyrups.map((t) => t.label).join(", "));
+      if (chosenToppings.length) parts.push("Topping: " + chosenToppings.map((t) => t.label).join(", "));
+      const labelDesc = parts.join(" • ");
+
+      const noteParts = [];
+      if (outlet) noteParts.push("Outlet: " + outlet);
+      if (pickupTime) noteParts.push("Pickup: " + pickupTime);
+      if (rawNote) noteParts.push(rawNote);
+      const note = noteParts.join(" | ");
+
       const cartKey = `coffee:${c.id}:${labelDesc}:${note}`;
       const existing = state.cart.find((x) => x.cartKey === cartKey);
       if (existing) existing.qty += qty;
-      else state.cart.push({ cartKey, id: c.id, type: "coffee", brand: "Jasdor Coffee", name: c.name, duration: labelDesc, note, unitPrice: c.price + delta, qty });
+      else state.cart.push({
+        cartKey,
+        id: c.id,
+        type: "coffee",
+        brand: c.brand || "Jasdor Coffee",
+        name: c.name,
+        duration: labelDesc,
+        note,
+        unitPrice: Number(c.price || 0) + delta,
+        qty,
+      });
       writeJson(STORAGE_KEYS.CART, state.cart);
       updateHeaderAndNav();
       this.closeCoffeeModal();
