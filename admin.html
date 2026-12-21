@@ -407,6 +407,10 @@ body::before {
     margin-bottom: 12px;
   }
 
+
+  .kpi-card { background: #FFFFFF !important; border: 1px solid #D5E2FA !important; border-radius: 22px !important; box-shadow: 0 8px 22px rgba(0, 61, 165, 0.06) !important; }
+  .kpi-card::before, .kpi-card::after { display: none !important; content: none !important; }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2380,6 +2384,35 @@ window.__MTSTORE_DEFAULT_COFFEE__ = [];
           <button onclick="MT.exportJson('coffee')" class="btn-ghost px-3 py-2 rounded-xl text-xs font-bold"><i class="fas fa-download mr-1"></i>Export coffee_menu.json</button>
         </div>
 
+        <form onsubmit="MT.adminBulkAddCoffee(event)" class="glass-card rounded-2xl p-5 space-y-3 mb-4 border-2 border-blue-200">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">⚡ Tambah Banyak Sekaligus</div>
+              <div class="text-[11px] text-slate-500">Isi 1 brand, lalu paste semua menu (1 baris = 1 menu) — jauh lebih cepat dari input satu-satu.</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Brand Kopi</label>
+              <input name="brand" required list="coffeeBrandSuggestions" placeholder="Mis: Kopi Kenangan" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Ukuran Default (opsional)</label>
+              <input name="sizes" value="normal:0,large:6000" placeholder="normal:0,large:6000" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Daftar Menu (format: <code>Nama Menu | Harga</code>)</label>
+            <textarea name="bulk_list" rows="5" required placeholder="Kopi Kenangan Mantan | 18000&#10;Americano | 15000&#10;Caramel Macchiato | 22000" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-mono"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-700">
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="temp_ice" checked> Ice</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="temp_hot" checked> Hot</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="allow_ice_level" checked> Opsi Es</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="allow_sugar_level" checked> Opsi Gula</label>
+          </div>
+          <button type="submit" class="btn-primary w-full px-4 py-2.5 rounded-xl text-xs font-bold"><i class="fas fa-bolt mr-1"></i>Tambahkan Semua Menu Sekaligus</button>
+        </form>
         <form onsubmit="MT.adminAddCoffee(event)" class="glass-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Brand Kopi</label>
@@ -2968,6 +3001,61 @@ window.__MTSTORE_DEFAULT_COFFEE__ = [];
       if (key === "type") state.coffeeTypeFilter = value;
       if (key === "sort") state.coffeeSort = value;
       if (key === "hideSoldOut") state.coffeeHideSoldOut = Boolean(value);
+      renderApp();
+    },
+    adminBulkAddCoffee(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const brand = String(fd.get("brand") || "").trim();
+      const rawLines = String(fd.get("bulk_list") || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!brand || !rawLines.length) {
+        showToast("Isi brand & minimal 1 baris menu");
+        return;
+      }
+      const temps = [];
+      if (fd.get("temp_ice")) temps.push("Ice");
+      if (fd.get("temp_hot")) temps.push("Hot");
+      const defaultSizes = parseOptionList(fd.get("sizes"));
+      const allowIce = Boolean(fd.get("allow_ice_level"));
+      const allowSugar = Boolean(fd.get("allow_sugar_level"));
+      let added = 0;
+      const now = Date.now();
+      rawLines.forEach((line, idx) => {
+        const parts = line.split("|").map((p) => p.trim());
+        const name = parts[0] || "";
+        const price = Math.max(0, Number(String(parts[1] || "0").replace(/[^0-9]/g, "")) || 0);
+        const sizes = parts[2] ? parseOptionList(parts[2]) : defaultSizes;
+        if (!name) return;
+        state.coffeeItems.unshift({
+          id: `coffee-${now}-${idx}`,
+          category: "coffee",
+          brand,
+          menu_type: "satuan",
+          name,
+          base_cost: price,
+          markup: 0,
+          price,
+          original_price: 0,
+          image_url: "",
+          description: "",
+          outlet_note: "",
+          sizes,
+          temps,
+          allow_ice_level: allowIce,
+          allow_sugar_level: allowSugar,
+          extras: [],
+          syrups: [],
+          toppings: [],
+          stock: "Ready Stock",
+        });
+        added++;
+      });
+      if (!added) {
+        showToast("Format belum cocok — pakai: Nama Menu | Harga");
+        return;
+      }
+      writeJson(STORAGE_KEYS.COFFEE, state.coffeeItems);
+      showToast(`${added} menu ${brand} berhasil ditambahkan!`);
       renderApp();
     },
     adminAddCoffee(e) {
