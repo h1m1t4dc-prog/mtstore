@@ -1521,7 +1521,7 @@
     }
     .wa-fab:active { transform: scale(0.95); }
     .wa-fab i { font-size: 22px; line-height: 1; }
-    .wa-fab.lifted { bottom: calc(144px + env(safe-area-inset-bottom, 0px)); }
+    .wa-fab.lifted { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); }
 
   
     /* Cute Login / Guest UI */
@@ -1954,6 +1954,8 @@
       const qty = state.cart.reduce((s, i) => s + Number(i.qty || 1), 0);
       const total = state.cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       $("cartCount").textContent = qty;
+      const waFabEl = document.getElementById("waFab");
+      if (waFabEl) waFabEl.classList.toggle("lifted", qty > 0);
       document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === state.view));
       document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === state.view));
       const fcw = $("floatingCartWrap");
@@ -2868,6 +2870,60 @@
       }
     }
 
+
+    function normalizeTrackRows(data) {
+      if (!data) return [];
+      if (Array.isArray(data)) return data;
+      if (data.order && typeof data.order === "object") return [data.order];
+      if (Array.isArray(data.orders)) return data.orders;
+      if (data.order_number || data.order_status) return [data];
+      return [];
+    }
+
+    async function fetchLiveOrderStatus(orderNo) {
+      const sb = getSb();
+      if (!sb || !orderNo) return null;
+      try {
+        const { data, error } = await sb.rpc("track_order_public", { p_order_number: String(orderNo).trim().toUpperCase() });
+        if (error) return null;
+        const rows = normalizeTrackRows(data);
+        return rows.length ? rows[0] : null;
+      } catch {
+        return null;
+      }
+    }
+
+    let _syncingAll = false;
+    async function syncAllLocalOrderStatuses() {
+      if (_syncingAll || !state.orders || !state.orders.length) return;
+      const sb = getSb();
+      if (!sb) return;
+      _syncingAll = true;
+      let changed = false;
+      try {
+        const subset = state.orders.slice(0, 15);
+        await Promise.all(subset.map(async (localObj) => {
+          const live = await fetchLiveOrderStatus(localObj.order_number);
+          if (!live) return;
+          const nextStatus = live.order_status || live.status || localObj.status;
+          const nextTotal = (live.total_amount !== undefined && live.total_amount !== null) ? Number(live.total_amount) : localObj.total;
+          const nextNote = live.admin_note !== undefined ? (live.admin_note || "") : (localObj.admin_note || "");
+          if (nextStatus !== localObj.status || nextTotal !== localObj.total || nextNote !== (localObj.admin_note || "")) {
+            localObj.status = nextStatus;
+            localObj.total = nextTotal;
+            localObj.admin_note = nextNote;
+            changed = true;
+          }
+        }));
+        if (changed) {
+          writeJSON(KEY_ORDERS, state.orders);
+          if (state.view === "track") render();
+        }
+      } finally {
+        _syncingAll = false;
+      }
+    }
+
     window.MT = {
       render,
       setSlide(i) { state.heroSlide = i; render(); },
@@ -2880,6 +2936,7 @@
         }
         if (v !== "track") state.trackResults = null;
         render();
+        if (v === "track") syncAllLocalOrderStatuses();
         window.scrollTo({ top: 0, behavior: "smooth" });
       },
       submitSearch(e) { e.preventDefault(); state.view = "digital"; state.cat = "all"; state.brandFilter = null; render(); window.scrollTo({ top: 0, behavior: "smooth" }); },
@@ -3059,7 +3116,7 @@
           `Produk: ${String(fd.get("product") || "-").trim() || "-"}`,
           `Akun/Email: ${String(fd.get("account_email") || "-").trim() || "-"}`,
           `Kendala: ${String(fd.get("issue") || "-").trim() || "-"}`,
-          "Status: Garansi Diproses",
+          "Status: Minta Garansi",
         ].join("\n");
         state.activeWarrantyText = txt;
         const pre = $("warrantyPreview");
@@ -3074,33 +3131,38 @@
           toast("Tekan & tahan teks untuk menyalin");
         }
       },
-      sendWarrantyWA() {
+      async sendWarrantyWA() {
+        this.refreshWarrantyFormat();
         const f = $("warrantyForm");
-        if (f) {
-          const fd = new FormData(f);
-          const orderId = String(fd.get("order_id") || "").trim();
-          const product = String(fd.get("product") || "").trim();
-          const wa = String(fd.get("wa") || "").trim();
-          const claimNo = orderId || ("GRN-" + Date.now().toString().slice(-6));
-          const existing = state.orders.find(o => o.order_number === claimNo);
-          if (existing) {
-            existing.status = "warranty_processing";
-          } else {
-            state.orders.unshift({
-              order_number: claimNo,
-              whatsapp: wa,
-              summary: `Garansi: ${product || "Produk MTStore"}`,
-              status: "warranty_processing",
-              total: 0,
-              created_at: new Date().toISOString(),
-            });
+        const fd = f ? new FormData(f) : null;
+        const orderId = fd ? String(fd.get("order_id") || "").trim().toUpperCase() : "";
+        const issue = fd ? String(fd.get("issue") || "").trim() : "";
+        const acct = fd ? String(fd.get("account_email") || "").trim() : "";
+        const noteText = [acct ? `Akun: ${acct}` : "", issue ? `Kendala: ${issue}` : ""].filter(Boolean).join(" | ");
+        if (orderId && orderId !== "-") {
+          const localIdx = state.orders.findIndex(o => String(o.order_number || "").toUpperCase() === orderId);
+          if (localIdx >= 0) {
+            state.orders[localIdx].status = "warranty_requested";
+            writeJSON(KEY_ORDERS, state.orders);
+            render();
           }
-          writeJSON(KEY_ORDERS, state.orders);
+          const sb = getSb();
+          if (sb) {
+            try {
+              const { error } = await sb.rpc("request_warranty_public", {
+                p_order_number: orderId,
+                p_note: noteText || "Klaim garansi dari storefront"
+              });
+              if (error) {
+                console.warn("Warranty sync:", error.message);
+                toast("Sync garansi: " + error.message);
+              } else {
+                toast("Klaim garansi masuk ke admin!");
+              }
+            } catch {}
+          }
         }
-        if (state.activeWarrantyText) {
-          window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(state.activeWarrantyText)}`, "_blank");
-          toast("Format garansi dibuka di WA");
-        }
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(state.activeWarrantyText || "")}`, "_blank");
       },
       openCoffee,
       openCart,
@@ -3202,8 +3264,9 @@
         if (sb && q) {
           try {
             const { data } = await sb.rpc("track_order_public", { p_order_number: q.toUpperCase() });
-            if (Array.isArray(data) && data.length) {
-              const live = data.map(o => ({
+            const _rows = normalizeTrackRows(data);
+            if (_rows.length) {
+              const live = _rows.map(o => ({
                 ...o,
                 status: o.order_status || o.status || "pending_payment",
                 total: (o.total_amount !== undefined && o.total_amount !== null) ? Number(o.total_amount) : Number(o.total || 0),
@@ -3381,8 +3444,9 @@
         if (sb) {
           try {
             const { data } = await sb.rpc("track_order_public", { p_order_number: raw.toUpperCase() });
-            if (Array.isArray(data) && data.length) {
-              res = data.map(o => {
+            const _sRows = normalizeTrackRows(data);
+            if (_sRows.length) {
+              res = _sRows.map(o => {
                 const localObj = state.orders.find(x => String(x.order_number || "").toUpperCase() === String(o.order_number || "").toUpperCase());
                 const merged = {
                   ...(localObj || {}),
